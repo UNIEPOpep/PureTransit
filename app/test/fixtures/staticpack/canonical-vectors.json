@@ -1,0 +1,122 @@
+[
+  {
+    "payload": {
+      "a": 1,
+      "b": "贵阳市"
+    },
+    "expect": "canonical",
+    "canonical": "{\"a\":1,\"b\":\"贵阳市\"}",
+    "digest_hex": "5eb66a5be1fe1bd2f5820a9bd4da6128bbab6e8c465c615f0a3314b62f9730b7"
+  },
+  {
+    "payload": {
+      "z": [
+        1,
+        2,
+        {
+          "y": null
+        }
+      ],
+      "a": true
+    },
+    "expect": "canonical",
+    "canonical": "{\"a\":true,\"z\":[1,2,{\"y\":null}]}",
+    "digest_hex": "c803b0d78e59310a9d4f450aa5660417abe7534f909f4a6edcb483b7bac88cd3"
+  },
+  {
+    "payload": {
+      "version": "2026.10.31",
+      "coverage": {
+        "from": "2026-10-01",
+        "to": "2026-10-31"
+      }
+    },
+    "expect": "canonical",
+    "canonical": "{\"coverage\":{\"from\":\"2026-10-01\",\"to\":\"2026-10-31\"},\"version\":\"2026.10.31\"}",
+    "digest_hex": "306d7ce148ec7a37719b1ac4741826bfcbb96b7587b0ae39a99976df7a47b2eb"
+  },
+  {
+    "payload": {
+      "files": [
+        {
+          "path": "stats/punctuality.json",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bytes": 0
+        }
+      ]
+    },
+    "expect": "canonical",
+    "canonical": "{\"files\":[{\"bytes\":0,\"path\":\"stats/punctuality.json\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+    "digest_hex": "001191db59328df7e2d416abc932029413da85e3a9521fc2b1b898a6334b545b"
+  },
+  {
+    "payload": {
+      "中文键": "值",
+      "空": "",
+      "零": 0
+    },
+    "expect": "canonical",
+    "canonical": "{\"中文键\":\"值\",\"空\":\"\",\"零\":0}",
+    "digest_hex": "c446fd7867c2d4bca4dbba93be1ba1ab9115a04e4d50e5f2a266883d360f28dc"
+  },
+  {
+    "payload": {
+      "int": 0,
+      "neg": -7,
+      "big": 9007199254740993
+    },
+    "expect": "canonical",
+    "canonical": "{\"big\":9007199254740993,\"int\":0,\"neg\":-7}",
+    "digest_hex": "a1eb845c88d573a2dc95279bc2bfed32d3bbb1d5b6f2be7495a0cb88ebf71c65"
+  },
+  {
+    "payload": {
+      "esc": "a\"b\\c\nd\te/f",
+      "del": "xy",
+      "ctrl": "\u0001"
+    },
+    "expect": "canonical",
+    "canonical": "{\"ctrl\":\"\\u0001\",\"del\":\"xy\",\"esc\":\"a\\\"b\\\\c\\nd\\te/f\"}",
+    "digest_hex": "6a27adba185944f98b7016670a2a975150da1bde8bdf6bc66ff94532fa50dbf6"
+  },
+  {
+    "payload": {
+      "b": 1,
+      "A": 2,
+      "_": 3,
+      "中": 4,
+      "a": 5,
+      "0": 6
+    },
+    "expect": "canonical",
+    "canonical": "{\"0\":6,\"A\":2,\"_\":3,\"a\":5,\"b\":1,\"中\":4}",
+    "digest_hex": "19c45c1cd7d9a783f40c2e51e645af08f14489e7d3f1f112058faee3ad0245b1"
+  },
+  {
+    "payload": {
+      "f": 1.0,
+      "tenth": 0.1,
+      "lat": 26.5682,
+      "negzero": -0.0
+    },
+    "expect": "rejects_float"
+  },
+  {
+    "payload": {
+      "small": 0.0001,
+      "tiny": 1e-05,
+      "huge": 1e+16
+    },
+    "expect": "rejects_float"
+  },
+  {
+    "payload": {
+      "nested": [
+        {
+          "v": 2.5e-10
+        }
+      ]
+    },
+    "expect": "rejects_float"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "version": "2026.12.26",
+  "generated_at": "2026-12-26T10:45:34Z",
+  "coverage": {
+    "from": "2026-12-09",
+    "to": "2026-12-09"
+  },
+  "source": {
+    "city_name": "贵阳市",
+    "commands": [
+      "103",
+      "104",
+      "116"
+    ]
+  },
+  "samples": {
+    "days": 1,
+    "direction_rounds": 1561,
+    "observations": 8401,
+    "vehicles": 304
+  },
+  "min_samples": 30
+}

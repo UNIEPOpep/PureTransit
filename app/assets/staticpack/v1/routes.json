@@ -1,0 +1,3069 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "10路",
+      "name": "10路",
+      "display_name": "10",
+      "first_stop": "园林路口",
+      "last_stop": "园林路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "40路",
+      "name": "40路",
+      "display_name": "40",
+      "first_stop": "花果园中央公园",
+      "last_stop": "黄山冲",
+      "id_is_fallback": true
+    },
+    {
+      "id": "50路",
+      "name": "50路",
+      "display_name": "50",
+      "first_stop": "一八三厂首末站",
+      "last_stop": "北京路②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "60路",
+      "name": "60路",
+      "display_name": "60",
+      "first_stop": "白云西站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "60路大站快车",
+      "name": "60路大站快车",
+      "display_name": "60路大站快车",
+      "first_stop": "白云西站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "70路",
+      "name": "70路",
+      "display_name": "70",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "大营坡②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "100路",
+      "name": "100路",
+      "display_name": "100",
+      "first_stop": "米兰春天",
+      "last_stop": "钻石广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "101路快巴",
+      "name": "101路快巴",
+      "display_name": "101路快巴",
+      "first_stop": "高新北路口",
+      "last_stop": "金阳客站（站外）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "102路",
+      "name": "102路",
+      "display_name": "102",
+      "first_stop": "云环中路",
+      "last_stop": "百花湖",
+      "id_is_fallback": true
+    },
+    {
+      "id": "103路",
+      "name": "103路",
+      "display_name": "103",
+      "first_stop": "幸福里小区",
+      "last_stop": "友谊路①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "202路",
+      "name": "202路",
+      "display_name": "202",
+      "first_stop": "洛平公交枢纽",
+      "last_stop": "煤矿村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "203路",
+      "name": "203路",
+      "display_name": "203",
+      "first_stop": "火车站",
+      "last_stop": "青岩",
+      "id_is_fallback": true
+    },
+    {
+      "id": "204路",
+      "name": "204路",
+      "display_name": "204",
+      "first_stop": "洛平公交枢纽",
+      "last_stop": "油榨街口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "207路",
+      "name": "207路",
+      "display_name": "207",
+      "first_stop": "大学城",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "208路",
+      "name": "208路",
+      "display_name": "208",
+      "first_stop": "金阳客站",
+      "last_stop": "大营坡①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "210路",
+      "name": "210路",
+      "display_name": "210",
+      "first_stop": "花果园双子塔（北）",
+      "last_stop": "青岩",
+      "id_is_fallback": true
+    },
+    {
+      "id": "220路",
+      "name": "220路",
+      "display_name": "220",
+      "first_stop": "观山西路首末站①",
+      "last_stop": "小河平桥",
+      "id_is_fallback": true
+    },
+    {
+      "id": "230路",
+      "name": "230路",
+      "display_name": "230",
+      "first_stop": "米兰春天",
+      "last_stop": "延安西路③",
+      "id_is_fallback": true
+    },
+    {
+      "id": "230路大站快车",
+      "name": "230路大站快车",
+      "display_name": "230路大站快车",
+      "first_stop": "龙滩坝路",
+      "last_stop": "延安西路③",
+      "id_is_fallback": true
+    },
+    {
+      "id": "240路",
+      "name": "240路",
+      "display_name": "240",
+      "first_stop": "双龙实验中学",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "250路",
+      "name": "250路",
+      "display_name": "250",
+      "first_stop": "花溪碧桂园",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "250路区间快线",
+      "name": "250路区间快线",
+      "display_name": "250路区间快线",
+      "first_stop": "八公里①",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "280路",
+      "name": "280路",
+      "display_name": "280",
+      "first_stop": "甜蜜小镇",
+      "last_stop": "丹云路（北）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "290路",
+      "name": "290路",
+      "display_name": "290",
+      "first_stop": "万科城首末站",
+      "last_stop": "润都路（中）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "301路",
+      "name": "301路",
+      "display_name": "301",
+      "first_stop": "百峰巷",
+      "last_stop": "贝地卢加诺小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "302路",
+      "name": "302路",
+      "display_name": "302",
+      "first_stop": "兰馨苑",
+      "last_stop": "王家桥②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "303路",
+      "name": "303路",
+      "display_name": "303",
+      "first_stop": "金阳站（起点站）",
+      "last_stop": "龙泉苑街口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "306路",
+      "name": "306路",
+      "display_name": "306",
+      "first_stop": "阿栗花卉世界",
+      "last_stop": "邮电大楼③",
+      "id_is_fallback": true
+    },
+    {
+      "id": "307路",
+      "name": "307路",
+      "display_name": "307",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "中天未来方舟",
+      "id_is_fallback": true
+    },
+    {
+      "id": "308路",
+      "name": "308路",
+      "display_name": "308",
+      "first_stop": "贵工路首末站",
+      "last_stop": "邮电大楼③",
+      "id_is_fallback": true
+    },
+    {
+      "id": "310路",
+      "name": "310路",
+      "display_name": "310",
+      "first_stop": "市交校",
+      "last_stop": "钻石广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "320路",
+      "name": "320路",
+      "display_name": "320",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "北京路②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "501路",
+      "name": "501路",
+      "display_name": "501",
+      "first_stop": "马场坝",
+      "last_stop": "马场坝",
+      "id_is_fallback": true
+    },
+    {
+      "id": "502路",
+      "name": "502路",
+      "display_name": "502",
+      "first_stop": "西门湾",
+      "last_stop": "西门湾",
+      "id_is_fallback": true
+    },
+    {
+      "id": "503路",
+      "name": "503路",
+      "display_name": "503",
+      "first_stop": "北门桥客运站",
+      "last_stop": "梨安村委会广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "504路",
+      "name": "504路",
+      "display_name": "504",
+      "first_stop": "柏香山村",
+      "last_stop": "息烽火车站（高铁站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "505路",
+      "name": "505路",
+      "display_name": "505",
+      "first_stop": "北门桥客运站",
+      "last_stop": "团圆山小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "506路",
+      "name": "506路",
+      "display_name": "506",
+      "first_stop": "西门湾",
+      "last_stop": "黑神庙转盘",
+      "id_is_fallback": true
+    },
+    {
+      "id": "600路",
+      "name": "600路",
+      "display_name": "600",
+      "first_stop": "市一医龙洞堡住院部",
+      "last_stop": "双龙御景新城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "602路",
+      "name": "602路",
+      "display_name": "602",
+      "first_stop": "金阳客站",
+      "last_stop": "头桥①",
+      "id_is_fallback": true
+    },
+    {
+      "id": "603路",
+      "name": "603路",
+      "display_name": "603",
+      "first_stop": "贵钢花鸟市场",
+      "last_stop": "森林公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "605路",
+      "name": "605路",
+      "display_name": "605",
+      "first_stop": "大营坡①分站",
+      "last_stop": "〇八三厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "606路",
+      "name": "606路",
+      "display_name": "606",
+      "first_stop": "黔灵村委会",
+      "last_stop": "黔灵村委会",
+      "id_is_fallback": true
+    },
+    {
+      "id": "607路",
+      "name": "607路",
+      "display_name": "607",
+      "first_stop": "尚礼西路",
+      "last_stop": "尚礼西路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "609路",
+      "name": "609路",
+      "display_name": "609",
+      "first_stop": "山水黔城（一组团）",
+      "last_stop": "甘荫塘（广东中医院贵州医院）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "610路",
+      "name": "610路",
+      "display_name": "610",
+      "first_stop": "山水黔城（一组团）",
+      "last_stop": "轨道长江路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "610路区间快线",
+      "name": "610路区间快线",
+      "display_name": "610路区间快线",
+      "first_stop": "山水黔城（一组团）",
+      "last_stop": "轨道长江路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "620路",
+      "name": "620路",
+      "display_name": "620",
+      "first_stop": "贵阳北站④站台",
+      "last_stop": "贵阳北站④站台",
+      "id_is_fallback": true
+    },
+    {
+      "id": "701路",
+      "name": "701路",
+      "display_name": "701",
+      "first_stop": "数谷大道公交枢纽",
+      "last_stop": "轨道八鸽岩站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "702路",
+      "name": "702路",
+      "display_name": "702",
+      "first_stop": "泫水路公交枢纽",
+      "last_stop": "贵阳北站④站台下客点",
+      "id_is_fallback": true
+    },
+    {
+      "id": "703路",
+      "name": "703路",
+      "display_name": "703",
+      "first_stop": "贵安站",
+      "last_stop": "贵安站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "710路",
+      "name": "710路",
+      "display_name": "710",
+      "first_stop": "贵州省实验中学贵安校区",
+      "last_stop": "大学城②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "750路",
+      "name": "750路",
+      "display_name": "750",
+      "first_stop": "双龙汽车小镇",
+      "last_stop": "双龙汽车小镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "801路",
+      "name": "801路",
+      "display_name": "801",
+      "first_stop": "世纪城（龙泉苑街中）",
+      "last_stop": "清镇客车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "802路",
+      "name": "802路",
+      "display_name": "802",
+      "first_stop": "贵阳北站②站台",
+      "last_stop": "清镇客车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "803路",
+      "name": "803路",
+      "display_name": "803",
+      "first_stop": "龙洞堡机场",
+      "last_stop": "龙里新客运站（龙里北站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "804路",
+      "name": "804路",
+      "display_name": "804",
+      "first_stop": "中铁国际生态城",
+      "last_stop": "市南路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "805路",
+      "name": "805路",
+      "display_name": "805",
+      "first_stop": "新寨路首末站",
+      "last_stop": "星华柏樾龙山",
+      "id_is_fallback": true
+    },
+    {
+      "id": "807路",
+      "name": "807路",
+      "display_name": "807",
+      "first_stop": "延安南路口①分站",
+      "last_stop": "贵州理工学院②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "808路",
+      "name": "808路",
+      "display_name": "808",
+      "first_stop": "贵阳北站②站台",
+      "last_stop": "大学城②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "809路龙溪专线",
+      "name": "809路龙溪专线",
+      "display_name": "809路龙溪专线",
+      "first_stop": "龙里新客运站（龙里北站）",
+      "last_stop": "洛平公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云10路",
+      "name": "白云10路",
+      "display_name": "白云10路",
+      "first_stop": "绿地花都",
+      "last_stop": "新能源产业园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线10路",
+      "name": "贵轮定制专线10路",
+      "display_name": "贵轮定制专线10路",
+      "first_stop": "金关老厂",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制10号线",
+      "name": "贵在甲秀定制10号线",
+      "display_name": "贵在甲秀定制10号线",
+      "first_stop": "烟厂老厂",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云20路",
+      "name": "白云20路",
+      "display_name": "白云20路",
+      "first_stop": "白云北站",
+      "last_stop": "白云北站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当104路",
+      "name": "乌当104路",
+      "display_name": "乌当104路",
+      "first_stop": "乌当区国税局",
+      "last_stop": "后所新村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当106路A线",
+      "name": "乌当106路A线",
+      "display_name": "乌当106路A线",
+      "first_stop": "新九分校",
+      "last_stop": "车辆厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当106路B线",
+      "name": "乌当106路B线",
+      "display_name": "乌当106路B线",
+      "first_stop": "新九分校",
+      "last_stop": "高铁东站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当107路",
+      "name": "乌当107路",
+      "display_name": "乌当107路",
+      "first_stop": "新添寨（商业街）",
+      "last_stop": "宋家坝",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当108路",
+      "name": "乌当108路",
+      "display_name": "乌当108路",
+      "first_stop": "温泉花园",
+      "last_stop": "铁二局考试中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "乌当109路",
+      "name": "乌当109路",
+      "display_name": "乌当109路",
+      "first_stop": "永乐乡政府",
+      "last_stop": "贵阳学院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "支203路",
+      "name": "支203路",
+      "display_name": "支203路",
+      "first_stop": "火车站",
+      "last_stop": "田园南路（中）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "支207路",
+      "name": "支207路",
+      "display_name": "支207路",
+      "first_stop": "花果园双子塔",
+      "last_stop": "党武",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪401路",
+      "name": "花溪401路",
+      "display_name": "花溪401路",
+      "first_stop": "贵州大学",
+      "last_stop": "理工学院（大学城）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪402路",
+      "name": "花溪402路",
+      "display_name": "花溪402路",
+      "first_stop": "贵州大学",
+      "last_stop": "城市学院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪403路",
+      "name": "花溪403路",
+      "display_name": "花溪403路",
+      "first_stop": "翁刚安置房",
+      "last_stop": "贵州大学东校区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪404路",
+      "name": "花溪404路",
+      "display_name": "花溪404路",
+      "first_stop": "碧桂园贵阳1号",
+      "last_stop": "城市学院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "支602路",
+      "name": "支602路",
+      "display_name": "支602路",
+      "first_stop": "金关电商产业园",
+      "last_stop": "大坪路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "K802路",
+      "name": "K802路",
+      "display_name": "K802",
+      "first_stop": "贵阳北站②站台",
+      "last_stop": "乡愁贵州",
+      "id_is_fallback": true
+    },
+    {
+      "id": "1路",
+      "name": "1路",
+      "display_name": "1",
+      "first_stop": "火车站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "11路",
+      "name": "11路",
+      "display_name": "11",
+      "first_stop": "珺睿府",
+      "last_stop": "优山美诗",
+      "id_is_fallback": true
+    },
+    {
+      "id": "12路",
+      "name": "12路",
+      "display_name": "12",
+      "first_stop": "园林路口",
+      "last_stop": "园林路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "13路",
+      "name": "13路",
+      "display_name": "13",
+      "first_stop": "中兴世家",
+      "last_stop": "瑞北路口①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "14路",
+      "name": "14路",
+      "display_name": "14",
+      "first_stop": "月亮岩教师新村②",
+      "last_stop": "宅吉小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "15路",
+      "name": "15路",
+      "display_name": "15",
+      "first_stop": "天誉城",
+      "last_stop": "王家桥②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "16路",
+      "name": "16路",
+      "display_name": "16",
+      "first_stop": "油榨街③（16路起点）",
+      "last_stop": "黔灵山公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "18路",
+      "name": "18路",
+      "display_name": "18",
+      "first_stop": "丽景阳天",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "41路",
+      "name": "41路",
+      "display_name": "41",
+      "first_stop": "乌江路口",
+      "last_stop": "黔灵山公园②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "51路",
+      "name": "51路",
+      "display_name": "51",
+      "first_stop": "保利春天",
+      "last_stop": "北京西路口③",
+      "id_is_fallback": true
+    },
+    {
+      "id": "61路",
+      "name": "61路",
+      "display_name": "61",
+      "first_stop": "五眼桥",
+      "last_stop": "黄山冲",
+      "id_is_fallback": true
+    },
+    {
+      "id": "71路",
+      "name": "71路",
+      "display_name": "71",
+      "first_stop": "白云西站",
+      "last_stop": "轨道喷水池站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "81路",
+      "name": "81路",
+      "display_name": "81",
+      "first_stop": "南惠立交",
+      "last_stop": "南惠立交",
+      "id_is_fallback": true
+    },
+    {
+      "id": "91路",
+      "name": "91路",
+      "display_name": "91",
+      "first_stop": "金阳医院",
+      "last_stop": "观府壹号",
+      "id_is_fallback": true
+    },
+    {
+      "id": "211路",
+      "name": "211路",
+      "display_name": "211",
+      "first_stop": "花果园中央公园",
+      "last_stop": "天河潭",
+      "id_is_fallback": true
+    },
+    {
+      "id": "211路大站快车",
+      "name": "211路大站快车",
+      "display_name": "211路大站快车",
+      "first_stop": "石板镇（茨凹村）",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "214路",
+      "name": "214路",
+      "display_name": "214",
+      "first_stop": "瑞北路口②分站",
+      "last_stop": "云计算中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "216路",
+      "name": "216路",
+      "display_name": "216",
+      "first_stop": "火车站",
+      "last_stop": "机场航北工作区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "217路",
+      "name": "217路",
+      "display_name": "217",
+      "first_stop": "金阳站（起点站）",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "217路大站快车",
+      "name": "217路大站快车",
+      "display_name": "217路大站快车",
+      "first_stop": "贵黄交警支队",
+      "last_stop": "金阳站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "218路",
+      "name": "218路",
+      "display_name": "218",
+      "first_stop": "新世界花园",
+      "last_stop": "邮电大楼②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "219路",
+      "name": "219路",
+      "display_name": "219",
+      "first_stop": "金阳客站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "219路大站快车",
+      "name": "219路大站快车",
+      "display_name": "219路大站快车",
+      "first_stop": "金阳客站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "221路",
+      "name": "221路",
+      "display_name": "221",
+      "first_stop": "小车河路首末站①",
+      "last_stop": "大凹",
+      "id_is_fallback": true
+    },
+    {
+      "id": "231路",
+      "name": "231路",
+      "display_name": "231",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "威清路②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "261路",
+      "name": "261路",
+      "display_name": "261",
+      "first_stop": "贵阳北站③站台",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "271路",
+      "name": "271路",
+      "display_name": "271",
+      "first_stop": "车辆厂",
+      "last_stop": "北京路①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "291路",
+      "name": "291路",
+      "display_name": "291",
+      "first_stop": "省科学城",
+      "last_stop": "福州街口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "311路",
+      "name": "311路",
+      "display_name": "311",
+      "first_stop": "世纪城（龙泉苑街中）",
+      "last_stop": "小十字（蔡家街口）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "312路",
+      "name": "312路",
+      "display_name": "312",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "阿哈湖湿地公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "313路",
+      "name": "313路",
+      "display_name": "313",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "阿哈湖湿地公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "314路",
+      "name": "314路",
+      "display_name": "314",
+      "first_stop": "百峰巷",
+      "last_stop": "圣泉流云花园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "315路",
+      "name": "315路",
+      "display_name": "315",
+      "first_stop": "八公里①",
+      "last_stop": "淮河路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "316路",
+      "name": "316路",
+      "display_name": "316",
+      "first_stop": "友邻路",
+      "last_stop": "圣泉流云花园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "317路",
+      "name": "317路",
+      "display_name": "317",
+      "first_stop": "云计算中心",
+      "last_stop": "轨道白云北路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "318路",
+      "name": "318路",
+      "display_name": "318",
+      "first_stop": "米兰春天",
+      "last_stop": "沙农",
+      "id_is_fallback": true
+    },
+    {
+      "id": "319路",
+      "name": "319路",
+      "display_name": "319",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "轨道贵钢站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "321路",
+      "name": "321路",
+      "display_name": "321",
+      "first_stop": "观府壹号",
+      "last_stop": "石操村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "611路",
+      "name": "611路",
+      "display_name": "611",
+      "first_stop": "轨道百花大道站",
+      "last_stop": "省医云岩院区门诊部",
+      "id_is_fallback": true
+    },
+    {
+      "id": "612路",
+      "name": "612路",
+      "display_name": "612",
+      "first_stop": "甘荫塘①（广东中医院贵州医院）",
+      "last_stop": "中坝幸福小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "613路",
+      "name": "613路",
+      "display_name": "613",
+      "first_stop": "世纪园首末站",
+      "last_stop": "轨道南垭路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "614路",
+      "name": "614路",
+      "display_name": "614",
+      "first_stop": "黄山冲",
+      "last_stop": "大坡路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "615路",
+      "name": "615路",
+      "display_name": "615",
+      "first_stop": "鹿冲关公园西门",
+      "last_stop": "黔灵山公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "617路",
+      "name": "617路",
+      "display_name": "617",
+      "first_stop": "轨道南垭路站",
+      "last_stop": "轨道大营坡站②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "618路",
+      "name": "618路",
+      "display_name": "618",
+      "first_stop": "金石五金机电城",
+      "last_stop": "金石五金机电城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "619路",
+      "name": "619路",
+      "display_name": "619",
+      "first_stop": "金石五金机电城",
+      "last_stop": "金石五金机电城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "621路",
+      "name": "621路",
+      "display_name": "621",
+      "first_stop": "贵阳俊发城",
+      "last_stop": "阳关大道口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "751路",
+      "name": "751路",
+      "display_name": "751",
+      "first_stop": "双龙汽车小镇",
+      "last_stop": "双龙汽车小镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V1路",
+      "name": "V1路",
+      "display_name": "V1",
+      "first_stop": "三家村",
+      "last_stop": "三家村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B1路",
+      "name": "B1路",
+      "display_name": "B1",
+      "first_stop": "贵阳北站①站台(BRT)",
+      "last_stop": "贵阳北站①站台(BRT)",
+      "id_is_fallback": true
+    },
+    {
+      "id": "开阳1路",
+      "name": "开阳1路",
+      "display_name": "开阳1路",
+      "first_stop": "启钤广场",
+      "last_stop": "启钤广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇1路",
+      "name": "清镇1路",
+      "display_name": "清镇1路",
+      "first_stop": "体育公园",
+      "last_stop": "体育公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "修文1路",
+      "name": "修文1路",
+      "display_name": "修文1路",
+      "first_stop": "阳明牌坊",
+      "last_stop": "新世纪实验学校",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪1路",
+      "name": "花溪1路",
+      "display_name": "花溪1路",
+      "first_stop": "党武站",
+      "last_stop": "贵大附中",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云1路",
+      "name": "白云1路",
+      "display_name": "白云1路",
+      "first_stop": "大山洞",
+      "last_stop": "大山洞",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安1路",
+      "name": "贵安1路",
+      "display_name": "贵安1路",
+      "first_stop": "贵安站",
+      "last_stop": "贵安综合保税区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添1路",
+      "name": "新添1路",
+      "display_name": "新添1路",
+      "first_stop": "洛湾",
+      "last_stop": "保利温泉新城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开1路",
+      "name": "经开1路",
+      "display_name": "经开1路",
+      "first_stop": "忠辉重工",
+      "last_stop": "望城坡地铁站（小城故事）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "地铁1号线",
+      "name": "地铁1号线",
+      "display_name": "地铁1号线",
+      "first_stop": "小孟工业园（地铁站）",
+      "last_stop": "窦官（地铁站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "地铁S1线",
+      "name": "地铁S1线",
+      "display_name": "地铁S1线",
+      "first_stop": "望城坡（地铁站）",
+      "last_stop": "皂角坝（地铁站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大学城1路",
+      "name": "大学城1路",
+      "display_name": "大学城1路",
+      "first_stop": "花溪大学城站",
+      "last_stop": "花溪大学城站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城1路A线",
+      "name": "大科城1路A线",
+      "display_name": "大科城1路A线",
+      "first_stop": "民安路（南）",
+      "last_stop": "民安路（南）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线1路",
+      "name": "贵轮定制专线1路",
+      "display_name": "贵轮定制专线1路",
+      "first_stop": "金关老厂",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安综保区环线1路",
+      "name": "贵安综保区环线1路",
+      "display_name": "贵安综保区环线1路",
+      "first_stop": "富贵安康小镇",
+      "last_stop": "富贵安康小镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制1号线",
+      "name": "贵在甲秀定制1号线",
+      "display_name": "贵在甲秀定制1号线",
+      "first_stop": "贵州日报社",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "中医二附院定制1号线",
+      "name": "中医二附院定制1号线",
+      "display_name": "中医二附院定制1号线",
+      "first_stop": "中医二附院红岩院区",
+      "last_stop": "中医大二附院（飞山院区）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城1路B线（支线）",
+      "name": "大科城1路B线（支线）",
+      "display_name": "大科城1路B线（支线）",
+      "first_stop": "民安路（南）",
+      "last_stop": "民安路（南）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "G1路（甜蜜社区专线一）",
+      "name": "G1路（甜蜜社区专线一）",
+      "display_name": "G1路（甜蜜社区专线一）",
+      "first_stop": "云岩五小",
+      "last_stop": "轨道喷水池站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪11路1线",
+      "name": "花溪11路1线",
+      "display_name": "花溪11路1线",
+      "first_stop": "荟溪城",
+      "last_stop": "平寨",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪11路2线",
+      "name": "花溪11路2线",
+      "display_name": "花溪11路2线",
+      "first_stop": "贵州省实验中学贵安校区",
+      "last_stop": "老文化宫（花溪）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制11号线",
+      "name": "贵在甲秀定制11号线",
+      "display_name": "贵在甲秀定制11号线",
+      "first_stop": "金顶路口",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云12路",
+      "name": "白云12路",
+      "display_name": "白云12路",
+      "first_stop": "摆茅村",
+      "last_stop": "老干活动中心（白云）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪13路",
+      "name": "花溪13路",
+      "display_name": "花溪13路",
+      "first_stop": "板桥艺术村",
+      "last_stop": "花溪公园①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇14路",
+      "name": "清镇14路",
+      "display_name": "清镇14路",
+      "first_stop": "房屋交易所（清镇）",
+      "last_stop": "林东医院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云14路",
+      "name": "白云14路",
+      "display_name": "白云14路",
+      "first_stop": "沈官",
+      "last_stop": "云顶壹品",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V15路",
+      "name": "V15路",
+      "display_name": "V15",
+      "first_stop": "贝地卢加诺（虚拟）",
+      "last_stop": "贝地卢加诺（虚拟）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "K15路",
+      "name": "K15路",
+      "display_name": "K15",
+      "first_stop": "天誉城",
+      "last_stop": "钻石广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇15路",
+      "name": "清镇15路",
+      "display_name": "清镇15路",
+      "first_stop": "快巴车站（清镇）",
+      "last_stop": "后午菜场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪15路",
+      "name": "花溪15路",
+      "display_name": "花溪15路",
+      "first_stop": "燕楼客运站",
+      "last_stop": "花溪公园①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云15路",
+      "name": "白云15路",
+      "display_name": "白云15路",
+      "first_stop": "白云车站",
+      "last_stop": "白云车站（云环路）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V16路",
+      "name": "V16路",
+      "display_name": "V16",
+      "first_stop": "顺海苑",
+      "last_stop": "顺海苑",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪16路",
+      "name": "花溪16路",
+      "display_name": "花溪16路",
+      "first_stop": "车田景区东门",
+      "last_stop": "贵筑路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开16路",
+      "name": "经开16路",
+      "display_name": "经开16路",
+      "first_stop": "大兴星城二号门",
+      "last_stop": "市六医",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云16路",
+      "name": "白云16路",
+      "display_name": "白云16路",
+      "first_stop": "白云车站",
+      "last_stop": "白云车站（云环路）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开18路",
+      "name": "经开18路",
+      "display_name": "经开18路",
+      "first_stop": "一鸣宽城",
+      "last_stop": "万科金域华府B区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪18路1号线",
+      "name": "花溪18路1号线",
+      "display_name": "花溪18路1号线",
+      "first_stop": "花溪车站",
+      "last_stop": "青岩南门停车场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪18路2号线",
+      "name": "花溪18路2号线",
+      "display_name": "花溪18路2号线",
+      "first_stop": "花溪车站",
+      "last_stop": "青岩小学",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪19路",
+      "name": "花溪19路",
+      "display_name": "花溪19路",
+      "first_stop": "花溪车站",
+      "last_stop": "党武车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云19路",
+      "name": "白云19路",
+      "display_name": "白云19路",
+      "first_stop": "白云北站",
+      "last_stop": "白云北站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开19路",
+      "name": "经开19路",
+      "display_name": "经开19路",
+      "first_stop": "杨中小区",
+      "last_stop": "小孟工业园地铁站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇31路",
+      "name": "清镇31路",
+      "display_name": "清镇31路",
+      "first_stop": "大转盘（清镇）",
+      "last_stop": "大转盘（清镇）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "支211路",
+      "name": "支211路",
+      "display_name": "支211路",
+      "first_stop": "花果园中央公园",
+      "last_stop": "蔡冲",
+      "id_is_fallback": true
+    },
+    {
+      "id": "支214路",
+      "name": "支214路",
+      "display_name": "支214路",
+      "first_stop": "瑞北路口②分站",
+      "last_stop": "牛场乡（蓬莱仙界）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "省医观山湖院区接驳专线（616路）",
+      "name": "省医观山湖院区接驳专线（616路）",
+      "display_name": "省医观山湖院区接驳专线（616路）",
+      "first_stop": "石标路北（省医观山湖院区）",
+      "last_stop": "轨道林城西路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "2路",
+      "name": "2路",
+      "display_name": "2",
+      "first_stop": "火车站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "22路",
+      "name": "22路",
+      "display_name": "22",
+      "first_stop": "五眼桥",
+      "last_stop": "黔灵山公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "25路",
+      "name": "25路",
+      "display_name": "25",
+      "first_stop": "中天花园",
+      "last_stop": "富华松竹苑",
+      "id_is_fallback": true
+    },
+    {
+      "id": "26路",
+      "name": "26路",
+      "display_name": "26",
+      "first_stop": "八公里②",
+      "last_stop": "大营坡",
+      "id_is_fallback": true
+    },
+    {
+      "id": "27路",
+      "name": "27路",
+      "display_name": "27",
+      "first_stop": "水电九局宿舍区",
+      "last_stop": "宅吉小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "29路",
+      "name": "29路",
+      "display_name": "29",
+      "first_stop": "西南家居城",
+      "last_stop": "邮电大楼①",
+      "id_is_fallback": true
+    },
+    {
+      "id": "32路",
+      "name": "32路",
+      "display_name": "32",
+      "first_stop": "金关电商产业园",
+      "last_stop": "王家桥②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "42路",
+      "name": "42路",
+      "display_name": "42",
+      "first_stop": "南惠立交",
+      "last_stop": "贵州日报社",
+      "id_is_fallback": true
+    },
+    {
+      "id": "52路",
+      "name": "52路",
+      "display_name": "52",
+      "first_stop": "铁建城",
+      "last_stop": "贵钢花鸟市场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "62路",
+      "name": "62路",
+      "display_name": "62",
+      "first_stop": "万科城首末站",
+      "last_stop": "东新路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "72路",
+      "name": "72路",
+      "display_name": "72",
+      "first_stop": "轨道南垭路站",
+      "last_stop": "黔灵山公园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "82路",
+      "name": "82路",
+      "display_name": "82",
+      "first_stop": "南惠立交",
+      "last_stop": "南惠立交",
+      "id_is_fallback": true
+    },
+    {
+      "id": "223路",
+      "name": "223路",
+      "display_name": "223",
+      "first_stop": "金阳客站",
+      "last_stop": "花溪平桥",
+      "id_is_fallback": true
+    },
+    {
+      "id": "226路",
+      "name": "226路",
+      "display_name": "226",
+      "first_stop": "瑞北路口③分站",
+      "last_stop": "林东医院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "226路大站快车",
+      "name": "226路大站快车",
+      "display_name": "226路大站快车",
+      "first_stop": "牛场乡（蓬莱仙界）",
+      "last_stop": "北京西路口①",
+      "id_is_fallback": true
+    },
+    {
+      "id": "227路",
+      "name": "227路",
+      "display_name": "227",
+      "first_stop": "金阳客站",
+      "last_stop": "敖凡冲",
+      "id_is_fallback": true
+    },
+    {
+      "id": "228路",
+      "name": "228路",
+      "display_name": "228",
+      "first_stop": "金阳客站",
+      "last_stop": "金华镇站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "229路",
+      "name": "229路",
+      "display_name": "229",
+      "first_stop": "龙洞堡客站",
+      "last_stop": "宾阳大道（中）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "232路",
+      "name": "232路",
+      "display_name": "232",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "威清路③分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "237路",
+      "name": "237路",
+      "display_name": "237",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "239路",
+      "name": "239路",
+      "display_name": "239",
+      "first_stop": "花溪碧桂园",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "242路",
+      "name": "242路",
+      "display_name": "242",
+      "first_stop": "新寨路首末站①",
+      "last_stop": "涟江厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "245路",
+      "name": "245路",
+      "display_name": "245",
+      "first_stop": "小车河路首末站①",
+      "last_stop": "轨道中兴路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "246路",
+      "name": "246路",
+      "display_name": "246",
+      "first_stop": "金阳客站",
+      "last_stop": "〇八三厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "248路",
+      "name": "248路",
+      "display_name": "248",
+      "first_stop": "洛平公交枢纽",
+      "last_stop": "新添大道南段",
+      "id_is_fallback": true
+    },
+    {
+      "id": "252路",
+      "name": "252路",
+      "display_name": "252",
+      "first_stop": "大营坡①分站",
+      "last_stop": "市公卫中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "252路喇平惠农专线",
+      "name": "252路喇平惠农专线",
+      "display_name": "252路喇平惠农专线",
+      "first_stop": "喇平村委会",
+      "last_stop": "盈佳农贸市场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "253路",
+      "name": "253路",
+      "display_name": "253",
+      "first_stop": "景云山",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "253路大站快车",
+      "name": "253路大站快车",
+      "display_name": "253路大站快车",
+      "first_stop": "景云山",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "254路",
+      "name": "254路",
+      "display_name": "254",
+      "first_stop": "甘荫塘①（广东中医院贵州医院）",
+      "last_stop": "龙洞堡机场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "255路",
+      "name": "255路",
+      "display_name": "255",
+      "first_stop": "大学城",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "256路",
+      "name": "256路",
+      "display_name": "256",
+      "first_stop": "省科学城",
+      "last_stop": "西南商贸城（小商品广场）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "257路",
+      "name": "257路",
+      "display_name": "257",
+      "first_stop": "省科学城",
+      "last_stop": "合肥路南口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "258路",
+      "name": "258路",
+      "display_name": "258",
+      "first_stop": "龙洞堡客站",
+      "last_stop": "乐湾国际城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "263路",
+      "name": "263路",
+      "display_name": "263",
+      "first_stop": "贵阳北站③站台",
+      "last_stop": "贵州商学院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "264路",
+      "name": "264路",
+      "display_name": "264",
+      "first_stop": "观山西路首末站",
+      "last_stop": "省委",
+      "id_is_fallback": true
+    },
+    {
+      "id": "265路",
+      "name": "265路",
+      "display_name": "265",
+      "first_stop": "贵阳北站③站台",
+      "last_stop": "金湖路西口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "266路",
+      "name": "266路",
+      "display_name": "266",
+      "first_stop": "贵阳北站②站台",
+      "last_stop": "贵阳北站④站台下客点",
+      "id_is_fallback": true
+    },
+    {
+      "id": "269路",
+      "name": "269路",
+      "display_name": "269",
+      "first_stop": "贵阳北站③站台",
+      "last_stop": "沙文立交（南）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "273路",
+      "name": "273路",
+      "display_name": "273",
+      "first_stop": "贵黔总院门诊部",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "276路",
+      "name": "276路",
+      "display_name": "276",
+      "first_stop": "贵阳东站",
+      "last_stop": "延安西路①",
+      "id_is_fallback": true
+    },
+    {
+      "id": "277路",
+      "name": "277路",
+      "display_name": "277",
+      "first_stop": "贵阳东站",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "323路",
+      "name": "323路",
+      "display_name": "323",
+      "first_stop": "云岩五小",
+      "last_stop": "云岩五小",
+      "id_is_fallback": true
+    },
+    {
+      "id": "324路",
+      "name": "324路",
+      "display_name": "324",
+      "first_stop": "云岩五小",
+      "last_stop": "云岩五小",
+      "id_is_fallback": true
+    },
+    {
+      "id": "325路",
+      "name": "325路",
+      "display_name": "325",
+      "first_stop": "甘荫塘①（广东中医院贵州医院）",
+      "last_stop": "轨道金竹站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "327路",
+      "name": "327路",
+      "display_name": "327",
+      "first_stop": "珺睿府",
+      "last_stop": "中广线",
+      "id_is_fallback": true
+    },
+    {
+      "id": "328路",
+      "name": "328路",
+      "display_name": "328",
+      "first_stop": "珺睿府",
+      "last_stop": "付官",
+      "id_is_fallback": true
+    },
+    {
+      "id": "622路",
+      "name": "622路",
+      "display_name": "622",
+      "first_stop": "世纪城（龙泉苑街中）",
+      "last_stop": "三马产业园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B2路",
+      "name": "B2路",
+      "display_name": "B2",
+      "first_stop": "贵阳北站①站台(BRT)",
+      "last_stop": "贵阳北站①站台(BRT)",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V2路",
+      "name": "V2路",
+      "display_name": "V2",
+      "first_stop": "二戈寨（待发站）",
+      "last_stop": "二戈寨（待发站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "开阳2路",
+      "name": "开阳2路",
+      "display_name": "开阳2路",
+      "first_stop": "启钤广场",
+      "last_stop": "世纪佳苑",
+      "id_is_fallback": true
+    },
+    {
+      "id": "修文2路",
+      "name": "修文2路",
+      "display_name": "修文2路",
+      "first_stop": "新二小",
+      "last_stop": "三潮水",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪2路",
+      "name": "花溪2路",
+      "display_name": "花溪2路",
+      "first_stop": "保利三期",
+      "last_stop": "西站货场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开2路",
+      "name": "经开2路",
+      "display_name": "经开2路",
+      "first_stop": "干休所",
+      "last_stop": "一四三厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安2路",
+      "name": "贵安2路",
+      "display_name": "贵安2路",
+      "first_stop": "云漫湖公交枢纽",
+      "last_stop": "洛平公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添2路",
+      "name": "新添2路",
+      "display_name": "新添2路",
+      "first_stop": "龙井新村",
+      "last_stop": "乌当区行政中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云2路",
+      "name": "白云2路",
+      "display_name": "白云2路",
+      "first_stop": "同心东路口",
+      "last_stop": "同心东路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大学城2路",
+      "name": "大学城2路",
+      "display_name": "大学城2路",
+      "first_stop": "花溪大学城站",
+      "last_stop": "花溪大学城站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "地铁2号线",
+      "name": "地铁2号线",
+      "display_name": "地铁2号线",
+      "first_stop": "中兴路（地铁站）",
+      "last_stop": "白云北路（地铁站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城2路",
+      "name": "大科城2路",
+      "display_name": "大科城2路",
+      "first_stop": "贵安站",
+      "last_stop": "安仟",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线2路",
+      "name": "贵轮定制专线2路",
+      "display_name": "贵轮定制专线2路",
+      "first_stop": "车管所",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安综保区环线2路",
+      "name": "贵安综保区环线2路",
+      "display_name": "贵安综保区环线2路",
+      "first_stop": "富贵安康小镇",
+      "last_stop": "富贵安康小镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制2号线",
+      "name": "贵在甲秀定制2号线",
+      "display_name": "贵在甲秀定制2号线",
+      "first_stop": "八鸽岩路口",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "中医二附院定制2号线",
+      "name": "中医二附院定制2号线",
+      "display_name": "中医二附院定制2号线",
+      "first_stop": "中医二附院红岩院区",
+      "last_stop": "儿童康复中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "G2(甜蜜社区专线二)",
+      "name": "G2(甜蜜社区专线二)",
+      "display_name": "G2(甜蜜社区专线二)",
+      "first_stop": "甜蜜小镇南组团",
+      "last_stop": "黔灵西路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇22路",
+      "name": "清镇22路",
+      "display_name": "清镇22路",
+      "first_stop": "快巴车站（清镇）",
+      "last_stop": "西环加油站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇23路",
+      "name": "清镇23路",
+      "display_name": "清镇23路",
+      "first_stop": "清镇庙儿山",
+      "last_stop": "卫城寻味贵州",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云23路",
+      "name": "白云23路",
+      "display_name": "白云23路",
+      "first_stop": "新能源产业园站",
+      "last_stop": "高新悦汇时光市集",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪24路",
+      "name": "花溪24路",
+      "display_name": "花溪24路",
+      "first_stop": "花溪车站",
+      "last_stop": "芦官",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云24路",
+      "name": "白云24路",
+      "display_name": "白云24路",
+      "first_stop": "贵阳共享农创城",
+      "last_stop": "贵阳共享农创城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪26度定制专线",
+      "name": "花溪26度定制专线",
+      "display_name": "花溪26度定制专线",
+      "first_stop": "贵高速花溪26度",
+      "last_stop": "凤凰翠堤",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B224路",
+      "name": "B224路",
+      "display_name": "B224",
+      "first_stop": "金阳客站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B234路",
+      "name": "B234路",
+      "display_name": "B234",
+      "first_stop": "景云山",
+      "last_stop": "延安西路①",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B236路",
+      "name": "B236路",
+      "display_name": "B236",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "花果园双子塔（北）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "S238路",
+      "name": "S238路",
+      "display_name": "S238",
+      "first_stop": "延安南路口①分站",
+      "last_stop": "龙滩坝路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B247路",
+      "name": "B247路",
+      "display_name": "B247",
+      "first_stop": "兴隆花园首末站",
+      "last_stop": "轨道大营坡站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B259路",
+      "name": "B259路",
+      "display_name": "B259",
+      "first_stop": "万科城首末站",
+      "last_stop": "松山南路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B262路",
+      "name": "B262路",
+      "display_name": "B262",
+      "first_stop": "龙洞堡客站",
+      "last_stop": "贵阳北站④站台下客点",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B267路",
+      "name": "B267路",
+      "display_name": "B267",
+      "first_stop": "洛平公交枢纽",
+      "last_stop": "贵阳北站④站台下客点",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B272路",
+      "name": "B272路",
+      "display_name": "B272",
+      "first_stop": "贵阳东站",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B292路",
+      "name": "B292路",
+      "display_name": "B292",
+      "first_stop": "碧海商业广场",
+      "last_stop": "兴隆寨",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B292路大站快车",
+      "name": "B292路大站快车",
+      "display_name": "B292路大站快车",
+      "first_stop": "小河平桥",
+      "last_stop": "贵阳一中（南）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "3路",
+      "name": "3路",
+      "display_name": "3",
+      "first_stop": "长坡路口②",
+      "last_stop": "贵州日报社",
+      "id_is_fallback": true
+    },
+    {
+      "id": "34路",
+      "name": "34路",
+      "display_name": "34",
+      "first_stop": "中山中路",
+      "last_stop": "甜蜜小镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "35路",
+      "name": "35路",
+      "display_name": "35",
+      "first_stop": "松花路",
+      "last_stop": "红岩桥",
+      "id_is_fallback": true
+    },
+    {
+      "id": "36路",
+      "name": "36路",
+      "display_name": "36",
+      "first_stop": "绿苑小区①分站",
+      "last_stop": "优山美诗",
+      "id_is_fallback": true
+    },
+    {
+      "id": "38路",
+      "name": "38路",
+      "display_name": "38",
+      "first_stop": "新寨路首末站",
+      "last_stop": "圣泉流云花园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "39路",
+      "name": "39路",
+      "display_name": "39",
+      "first_stop": "小石城磐城",
+      "last_stop": "玉溪路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "43路",
+      "name": "43路",
+      "display_name": "43",
+      "first_stop": "金石五金机电城",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "53路",
+      "name": "53路",
+      "display_name": "53",
+      "first_stop": "中煤盘江重工",
+      "last_stop": "甘荫塘（广东中医院贵州医院）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "63路",
+      "name": "63路",
+      "display_name": "63",
+      "first_stop": "新寨路首末站①",
+      "last_stop": "保利云山",
+      "id_is_fallback": true
+    },
+    {
+      "id": "73路",
+      "name": "73路",
+      "display_name": "73",
+      "first_stop": "中山中路",
+      "last_stop": "煤矿村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "83路",
+      "name": "83路",
+      "display_name": "83",
+      "first_stop": "渔安公交枢纽",
+      "last_stop": "轨道油榨街站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "83路大站快车",
+      "name": "83路大站快车",
+      "display_name": "83路大站快车",
+      "first_stop": "渔安公交枢纽",
+      "last_stop": "轨道油榨街站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "93路",
+      "name": "93路",
+      "display_name": "93",
+      "first_stop": "贵铝文体首末站",
+      "last_stop": "三马产业园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B3路",
+      "name": "B3路",
+      "display_name": "B3",
+      "first_stop": "渔安公交枢纽",
+      "last_stop": "渔安公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "开阳3路",
+      "name": "开阳3路",
+      "display_name": "开阳3路",
+      "first_stop": "启钤广场",
+      "last_stop": "启钤广场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安3路",
+      "name": "贵安3路",
+      "display_name": "贵安3路",
+      "first_stop": "云漫湖公交枢纽",
+      "last_stop": "高峰三角花园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开3路",
+      "name": "经开3路",
+      "display_name": "经开3路",
+      "first_stop": "经开区政务大厅",
+      "last_stop": "山水黔城一号桥",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇3路",
+      "name": "清镇3路",
+      "display_name": "清镇3路",
+      "first_stop": "红枫湖风景区",
+      "last_stop": "红枫湖风景区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添3路",
+      "name": "新添3路",
+      "display_name": "新添3路",
+      "first_stop": "保利麓屿拾光",
+      "last_stop": "云锦庄",
+      "id_is_fallback": true
+    },
+    {
+      "id": "修文3路",
+      "name": "修文3路",
+      "display_name": "修文3路",
+      "first_stop": "陈家寨",
+      "last_stop": "郑家新寨",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城3路",
+      "name": "大科城3路",
+      "display_name": "大科城3路",
+      "first_stop": "贵安站",
+      "last_stop": "湖南师范大学贵安新区附属学校",
+      "id_is_fallback": true
+    },
+    {
+      "id": "地铁3号线",
+      "name": "地铁3号线",
+      "display_name": "地铁3号线",
+      "first_stop": "桐木岭(省委党校)（地铁站）",
+      "last_stop": "洛湾（地铁站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大学城3路",
+      "name": "大学城3路",
+      "display_name": "大学城3路",
+      "first_stop": "摆门安置点",
+      "last_stop": "党武镇",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线3路",
+      "name": "贵轮定制专线3路",
+      "display_name": "贵轮定制专线3路",
+      "first_stop": "博爱医院",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制3号线",
+      "name": "贵在甲秀定制3号线",
+      "display_name": "贵在甲秀定制3号线",
+      "first_stop": "省老干中心",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云33路",
+      "name": "白云33路",
+      "display_name": "白云33路",
+      "first_stop": "白云车站（云环路）",
+      "last_stop": "白岩",
+      "id_is_fallback": true
+    },
+    {
+      "id": "腾龙湾专线（4635路）",
+      "name": "腾龙湾专线（4635路）",
+      "display_name": "腾龙湾专线（4635路）",
+      "first_stop": "中曹路口",
+      "last_stop": "龙滩坝路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "凤凰湾专线（4637路）",
+      "name": "凤凰湾专线（4637路）",
+      "display_name": "凤凰湾专线（4637路）",
+      "first_stop": "凤凰湾1站台",
+      "last_stop": "龙滩坝路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "4路",
+      "name": "4路",
+      "display_name": "4",
+      "first_stop": "新寨路首末站",
+      "last_stop": "宅吉小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "45路",
+      "name": "45路",
+      "display_name": "45",
+      "first_stop": "海马冲",
+      "last_stop": "月亮岩教师新村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "46路",
+      "name": "46路",
+      "display_name": "46",
+      "first_stop": "龙洞堡客站",
+      "last_stop": "花果园双子塔",
+      "id_is_fallback": true
+    },
+    {
+      "id": "47路",
+      "name": "47路",
+      "display_name": "47",
+      "first_stop": "观府壹号",
+      "last_stop": "国际城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "48路",
+      "name": "48路",
+      "display_name": "48",
+      "first_stop": "碧海商业广场",
+      "last_stop": "贵钢花鸟市场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "49路",
+      "name": "49路",
+      "display_name": "49",
+      "first_stop": "阿哈湖湿地公园",
+      "last_stop": "大营坡",
+      "id_is_fallback": true
+    },
+    {
+      "id": "54路",
+      "name": "54路",
+      "display_name": "54",
+      "first_stop": "世纪城（兰州路）",
+      "last_stop": "渔安新城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "64路",
+      "name": "64路",
+      "display_name": "64",
+      "first_stop": "小孟工业园站",
+      "last_stop": "河滨公园②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "74路",
+      "name": "74路",
+      "display_name": "74",
+      "first_stop": "水电八局宿舍区",
+      "last_stop": "火车站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "84路",
+      "name": "84路",
+      "display_name": "84",
+      "first_stop": "甜蜜小镇",
+      "last_stop": "市府路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "754路",
+      "name": "754路",
+      "display_name": "754",
+      "first_stop": "双龙南站",
+      "last_stop": "市南路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B4路",
+      "name": "B4路",
+      "display_name": "B4",
+      "first_stop": "渔安公交枢纽",
+      "last_stop": "渔安公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "修文4路",
+      "name": "修文4路",
+      "display_name": "修文4路",
+      "first_stop": "时珍学院东门",
+      "last_stop": "时珍学院东门",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安4路",
+      "name": "贵安4路",
+      "display_name": "贵安4路",
+      "first_stop": "云漫湖公交枢纽",
+      "last_stop": "数谷大道公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云4路",
+      "name": "白云4路",
+      "display_name": "白云4路",
+      "first_stop": "邵田",
+      "last_stop": "俊逸路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城4路",
+      "name": "大科城4路",
+      "display_name": "大科城4路",
+      "first_stop": "轨道大科城站",
+      "last_stop": "杉一村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线4路",
+      "name": "贵轮定制专线4路",
+      "display_name": "贵轮定制专线4路",
+      "first_stop": "北京路④分站",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制4号线",
+      "name": "贵在甲秀定制4号线",
+      "display_name": "贵在甲秀定制4号线",
+      "first_stop": "沙冲路口",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "5路",
+      "name": "5路",
+      "display_name": "5",
+      "first_stop": "轨道甘荫塘站",
+      "last_stop": "贵钢花鸟市场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "55路",
+      "name": "55路",
+      "display_name": "55",
+      "first_stop": "车辆厂",
+      "last_stop": "黔灵西路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "56路",
+      "name": "56路",
+      "display_name": "56",
+      "first_stop": "贵黔总院门诊部",
+      "last_stop": "诚信南路（南）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "57路",
+      "name": "57路",
+      "display_name": "57",
+      "first_stop": "黔春立交",
+      "last_stop": "小河建材市场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "58路",
+      "name": "58路",
+      "display_name": "58",
+      "first_stop": "省科学城",
+      "last_stop": "友谊路②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "58路大站快车",
+      "name": "58路大站快车",
+      "display_name": "58路大站快车",
+      "first_stop": "省科学城",
+      "last_stop": "友谊路②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "75路",
+      "name": "75路",
+      "display_name": "75",
+      "first_stop": "铁建城",
+      "last_stop": "鹿冲关路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "95路",
+      "name": "95路",
+      "display_name": "95",
+      "first_stop": "世纪城（龙泉苑街中）",
+      "last_stop": "贵阳北站④站台下客点",
+      "id_is_fallback": true
+    },
+    {
+      "id": "755路",
+      "name": "755路",
+      "display_name": "755",
+      "first_stop": "双龙南站",
+      "last_stop": "双龙南站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "756路",
+      "name": "756路",
+      "display_name": "756",
+      "first_stop": "中铁我山三十组团",
+      "last_stop": "中铁我山三十组团",
+      "id_is_fallback": true
+    },
+    {
+      "id": "757路",
+      "name": "757路",
+      "display_name": "757",
+      "first_stop": "双龙实验中学",
+      "last_stop": "二堡新城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "758路",
+      "name": "758路",
+      "display_name": "758",
+      "first_stop": "罗吏村",
+      "last_stop": "双龙实验中学",
+      "id_is_fallback": true
+    },
+    {
+      "id": "759路",
+      "name": "759路",
+      "display_name": "759",
+      "first_stop": "经开重机宇航",
+      "last_stop": "双龙重机宇航",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B5路",
+      "name": "B5路",
+      "display_name": "B5",
+      "first_stop": "贵阳俊发城",
+      "last_stop": "贵阳俊发城（下客点）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "开阳5路",
+      "name": "开阳5路",
+      "display_name": "开阳5路",
+      "first_stop": "群兴村",
+      "last_stop": "干河坡林场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安5路",
+      "name": "贵安5路",
+      "display_name": "贵安5路",
+      "first_stop": "贵安站",
+      "last_stop": "大学城②分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开5路",
+      "name": "经开5路",
+      "display_name": "经开5路",
+      "first_stop": "金地云麓一号",
+      "last_stop": "中曹路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云5路",
+      "name": "白云5路",
+      "display_name": "白云5路",
+      "first_stop": "贵阳共享农创城",
+      "last_stop": "贵阳共享农创城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇5路",
+      "name": "清镇5路",
+      "display_name": "清镇5路",
+      "first_stop": "工商大学",
+      "last_stop": "毛栗山村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添5路",
+      "name": "新添5路",
+      "display_name": "新添5路",
+      "first_stop": "新添寨①分站",
+      "last_stop": "高新北路口（政务大厅）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城5路",
+      "name": "大科城5路",
+      "display_name": "大科城5路",
+      "first_stop": "轨道大龙井站",
+      "last_stop": "车田景区东门",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线5路",
+      "name": "贵轮定制专线5路",
+      "display_name": "贵轮定制专线5路",
+      "first_stop": "博爱医院",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制5号线",
+      "name": "贵在甲秀定制5号线",
+      "display_name": "贵在甲秀定制5号线",
+      "first_stop": "松山路口",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "6路",
+      "name": "6路",
+      "display_name": "6",
+      "first_stop": "王家桥首末站",
+      "last_stop": "轨道皂角井站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "66路",
+      "name": "66路",
+      "display_name": "66",
+      "first_stop": "省科学城",
+      "last_stop": "北京路①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "66路大站快车",
+      "name": "66路大站快车",
+      "display_name": "66路大站快车",
+      "first_stop": "省科学城",
+      "last_stop": "北京路①分站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "67路",
+      "name": "67路",
+      "display_name": "67",
+      "first_stop": "绿苑小区②分站",
+      "last_stop": "大营坡",
+      "id_is_fallback": true
+    },
+    {
+      "id": "69路",
+      "name": "69路",
+      "display_name": "69",
+      "first_stop": "贵工路首末站",
+      "last_stop": "森林故事",
+      "id_is_fallback": true
+    },
+    {
+      "id": "76路",
+      "name": "76路",
+      "display_name": "76",
+      "first_stop": "贵钢花鸟市场",
+      "last_stop": "〇八三厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "86路",
+      "name": "86路",
+      "display_name": "86",
+      "first_stop": "保利温泉新城",
+      "last_stop": "市府路口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "96路",
+      "name": "96路",
+      "display_name": "96",
+      "first_stop": "世纪城（龙泉苑街中）",
+      "last_stop": "郝官",
+      "id_is_fallback": true
+    },
+    {
+      "id": "688路",
+      "name": "688路",
+      "display_name": "688",
+      "first_stop": "小河平桥",
+      "last_stop": "金阳客站（站外）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B6路",
+      "name": "B6路",
+      "display_name": "B6",
+      "first_stop": "贵阳俊发城",
+      "last_stop": "贵阳俊发城（下客点）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云6路",
+      "name": "白云6路",
+      "display_name": "白云6路",
+      "first_stop": "贵阳共享农创城",
+      "last_stop": "贵阳共享农创城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添6路",
+      "name": "新添6路",
+      "display_name": "新添6路",
+      "first_stop": "城市魔方",
+      "last_stop": "贵州省畜牧学校",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇6路",
+      "name": "清镇6路",
+      "display_name": "清镇6路",
+      "first_stop": "市公交公司（清镇）",
+      "last_stop": "红枫电厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪6路",
+      "name": "花溪6路",
+      "display_name": "花溪6路",
+      "first_stop": "涟江厂",
+      "last_stop": "清华中学",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安6路",
+      "name": "贵安6路",
+      "display_name": "贵安6路",
+      "first_stop": "数谷大道公交枢纽",
+      "last_stop": "马场镇口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线6路",
+      "name": "贵轮定制专线6路",
+      "display_name": "贵轮定制专线6路",
+      "first_stop": "万科悦城",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制6号线",
+      "name": "贵在甲秀定制6号线",
+      "display_name": "贵在甲秀定制6号线",
+      "first_stop": "贵州金融城②",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "7路",
+      "name": "7路",
+      "display_name": "7",
+      "first_stop": "世纪园首末站",
+      "last_stop": "花语路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "77路",
+      "name": "77路",
+      "display_name": "77",
+      "first_stop": "金阳站（起点站）",
+      "last_stop": "北京西路口②",
+      "id_is_fallback": true
+    },
+    {
+      "id": "78路",
+      "name": "78路",
+      "display_name": "78",
+      "first_stop": "火车站",
+      "last_stop": "云关村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "79路",
+      "name": "79路",
+      "display_name": "79",
+      "first_stop": "保利公园首末站",
+      "last_stop": "省委",
+      "id_is_fallback": true
+    },
+    {
+      "id": "87路",
+      "name": "87路",
+      "display_name": "87",
+      "first_stop": "太升国际",
+      "last_stop": "市南路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "97路",
+      "name": "97路",
+      "display_name": "97",
+      "first_stop": "贵州金控",
+      "last_stop": "贵州金控",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V7路",
+      "name": "V7路",
+      "display_name": "V7",
+      "first_stop": "延安南路（待发站）",
+      "last_stop": "延安南路（待发站）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B7路",
+      "name": "B7路",
+      "display_name": "B7",
+      "first_stop": "观府壹号",
+      "last_stop": "轨道长江路站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "新添7路",
+      "name": "新添7路",
+      "display_name": "新添7路",
+      "first_stop": "龙广路",
+      "last_stop": "未来方舟（尚礼西路）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "观山7路",
+      "name": "观山7路",
+      "display_name": "观山7路",
+      "first_stop": "金阳客站",
+      "last_stop": "白云北站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云7路",
+      "name": "白云7路",
+      "display_name": "白云7路",
+      "first_stop": "新能源产业园站",
+      "last_stop": "车辆厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇7路",
+      "name": "清镇7路",
+      "display_name": "清镇7路",
+      "first_stop": "房屋交易所（清镇）",
+      "last_stop": "中八农场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "经开7路",
+      "name": "经开7路",
+      "display_name": "经开7路",
+      "first_stop": "长江路地铁站",
+      "last_stop": "洛平公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安7路",
+      "name": "贵安7路",
+      "display_name": "贵安7路",
+      "first_stop": "贵安站",
+      "last_stop": "高峰三角花园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线7路",
+      "name": "贵轮定制专线7路",
+      "display_name": "贵轮定制专线7路",
+      "first_stop": "万科悦城",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制7号线",
+      "name": "贵在甲秀定制7号线",
+      "display_name": "贵在甲秀定制7号线",
+      "first_stop": "金阳北路",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "8路",
+      "name": "8路",
+      "display_name": "8",
+      "first_stop": "油榨街②（8路起点）",
+      "last_stop": "宅吉小区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "V8路",
+      "name": "V8路",
+      "display_name": "V8",
+      "first_stop": "改茶",
+      "last_stop": "改茶",
+      "id_is_fallback": true
+    },
+    {
+      "id": "B8路",
+      "name": "B8路",
+      "display_name": "B8",
+      "first_stop": "贵阳北站①站台(BRT)",
+      "last_stop": "黔江路站(BRT)",
+      "id_is_fallback": true
+    },
+    {
+      "id": "观山8路",
+      "name": "观山8路",
+      "display_name": "观山8路",
+      "first_stop": "贵阳北站②站台",
+      "last_stop": "金阳客站",
+      "id_is_fallback": true
+    },
+    {
+      "id": "白云8路",
+      "name": "白云8路",
+      "display_name": "白云8路",
+      "first_stop": "新能源产业园站",
+      "last_stop": "瓦窑村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇8路",
+      "name": "清镇8路",
+      "display_name": "清镇8路",
+      "first_stop": "清镇庙儿山",
+      "last_stop": "芦猫塘村",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪8路",
+      "name": "花溪8路",
+      "display_name": "花溪8路",
+      "first_stop": "洛平公交枢纽",
+      "last_stop": "九二五医院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安8路",
+      "name": "贵安8路",
+      "display_name": "贵安8路",
+      "first_stop": "中航发",
+      "last_stop": "清镇农牧场",
+      "id_is_fallback": true
+    },
+    {
+      "id": "大科城8路",
+      "name": "大科城8路",
+      "display_name": "大科城8路",
+      "first_stop": "月亮湖公园",
+      "last_stop": "兴安大道北口",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线8路",
+      "name": "贵轮定制专线8路",
+      "display_name": "贵轮定制专线8路",
+      "first_stop": "金阳睿力上城",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制8号线",
+      "name": "贵在甲秀定制8号线",
+      "display_name": "贵在甲秀定制8号线",
+      "first_stop": "王家桥②",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "9路",
+      "name": "9路",
+      "display_name": "9",
+      "first_stop": "兴隆花园（9路起点站）",
+      "last_stop": "鹿冲关路",
+      "id_is_fallback": true
+    },
+    {
+      "id": "清镇9路",
+      "name": "清镇9路",
+      "display_name": "清镇9路",
+      "first_stop": "农院",
+      "last_stop": "农院",
+      "id_is_fallback": true
+    },
+    {
+      "id": "花溪9路",
+      "name": "花溪9路",
+      "display_name": "花溪9路",
+      "first_stop": "花溪车站",
+      "last_stop": "多彩贵州城",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵安9路",
+      "name": "贵安9路",
+      "display_name": "贵安9路",
+      "first_stop": "贵安站",
+      "last_stop": "泫水路公交枢纽",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵轮定制专线9路",
+      "name": "贵轮定制专线9路",
+      "display_name": "贵轮定制专线9路",
+      "first_stop": "白云同兴路加油站",
+      "last_stop": "扎佐轮胎厂厂区",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵在甲秀定制9号线",
+      "name": "贵在甲秀定制9号线",
+      "display_name": "贵在甲秀定制9号线",
+      "first_stop": "兴隆珠江湾畔",
+      "last_stop": "贵州中烟工业有限责任公司贵阳卷烟厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "城运集团交通车A线",
+      "name": "城运集团交通车A线",
+      "display_name": "城运集团交通车A线",
+      "first_stop": "望城坡地铁站(小城故事)",
+      "last_stop": "经开区管委会",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵阳综保区摆渡线A",
+      "name": "贵阳综保区摆渡线A",
+      "display_name": "贵阳综保区摆渡线A",
+      "first_stop": "车辆厂",
+      "last_stop": "车辆厂",
+      "id_is_fallback": true
+    },
+    {
+      "id": "省地质科技园专线A",
+      "name": "省地质科技园专线A",
+      "display_name": "省地质科技园专线A",
+      "first_stop": "创业路",
+      "last_stop": "省地质科技园",
+      "id_is_fallback": true
+    },
+    {
+      "id": "公卫中心职工车A线",
+      "name": "公卫中心职工车A线",
+      "display_name": "公卫中心职工车A线",
+      "first_stop": "花溪大道北段②",
+      "last_stop": "市公卫中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "龙广社区专线B线",
+      "name": "龙广社区专线B线",
+      "display_name": "龙广社区专线B线",
+      "first_stop": "保利2010",
+      "last_stop": "龙泉苑街（东）",
+      "id_is_fallback": true
+    },
+    {
+      "id": "城运集团交通线B线",
+      "name": "城运集团交通线B线",
+      "display_name": "城运集团交通线B线",
+      "first_stop": "元琦林居",
+      "last_stop": "经开区管委会",
+      "id_is_fallback": true
+    },
+    {
+      "id": "贵阳综保区摆渡线B",
+      "name": "贵阳综保区摆渡线B",
+      "display_name": "贵阳综保区摆渡线B",
+      "first_stop": "都溪湾畔一期",
+      "last_stop": "都溪湾畔一期",
+      "id_is_fallback": true
+    },
+    {
+      "id": "公卫中心职工车B线",
+      "name": "公卫中心职工车B线",
+      "display_name": "公卫中心职工车B线",
+      "first_stop": "市公卫中心大营路院区",
+      "last_stop": "市公卫中心",
+      "id_is_fallback": true
+    },
+    {
+      "id": "城运集团交通车D线",
+      "name": "城运集团交通车D线",
+      "display_name": "城运集团交通车D线",
+      "first_stop": "小孟工业园地铁站",
+      "last_stop": "经开区管委会",
+      "id_is_fallback": true
+    }
+  ]
+}

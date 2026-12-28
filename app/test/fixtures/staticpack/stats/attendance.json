@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "coverage": {
+    "from": "2026-10-01",
+    "to": "2026-10-31"
+  },
+  "routes": [
+    {
+      "line": "测试1路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-10-01",
+          "vehicles": 12,
+          "observations": 340
+        },
+        {
+          "date": "2026-10-02",
+          "vehicles": 11,
+          "observations": 298
+        }
+      ],
+      "median_vehicles_per_day": 12
+    },
+    {
+      "line": "测试1路",
+      "direction": "down",
+      "days": [],
+      "median_vehicles_per_day": null
+    }
+  ]
+}

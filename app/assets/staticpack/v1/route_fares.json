@@ -1,0 +1,4157 @@
+{
+  "schema_version": 1,
+  "route_fares": [
+    {
+      "line": "15路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B272路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇6路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元"
+    },
+    {
+      "line": "615路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费。"
+    },
+    {
+      "line": "96路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "34路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "60路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "地铁3号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "29路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "V7路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价:3元，支持现金支付，不支持免、优惠换乘。"
+    },
+    {
+      "line": "省医观山湖院区接驳专线（616路）",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "大科城3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "9路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "38路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "688路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "分段收费2-5元，支持现金和扫码支付"
+    },
+    {
+      "line": "315路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "51路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "688路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "分段收费2-5元，支持现金和扫码支付"
+    },
+    {
+      "line": "755路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制1号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "B224路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇6路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元"
+    },
+    {
+      "line": "253路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "506路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡有效"
+    },
+    {
+      "line": "95路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "320路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城3路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "620路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开18路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "756路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "29路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "新添2路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "757路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "265路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "75路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "凤凰湾专线（4637路）",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "245路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇8路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "贵安9路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，"
+    },
+    {
+      "line": "花溪26度定制专线",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，减免卡无效"
+    },
+    {
+      "line": "花溪11路2线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "802路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B292路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "248路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制4号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "801路",
+      "direction": "down",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价4元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "腾龙湾专线（4635路）",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "新添1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "B247路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城1路A线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元/人次;贵安关爱卡有效，不支持免优惠换乘。"
+    },
+    {
+      "line": "支214路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "210路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "273路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "63路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "35路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "26路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "230路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "74路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "G1路（甜蜜社区专线一）",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，减免卡无效"
+    },
+    {
+      "line": "大学城1路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "72路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云23路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "34路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "216路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "202路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "贵阳综保区摆渡线A",
+      "direction": "upper",
+      "fare_yuan": 1.0,
+      "fare_raw": "票价：1元/人次，本线路周一至周六运行"
+    },
+    {
+      "line": "808路",
+      "direction": "down",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元"
+    },
+    {
+      "line": "新添2路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "313路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "211路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇5路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "白云33路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价2-8元"
+    },
+    {
+      "line": "花溪24路",
+      "direction": "down",
+      "fare_yuan": 8.0,
+      "fare_raw": "票价:8元"
+    },
+    {
+      "line": "502路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "乌当106路A线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "803路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "804路",
+      "direction": "upper",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价4元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "贵安5路",
+      "direction": "upper",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价：4元/人次"
+    },
+    {
+      "line": "支211路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "83路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "96路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "12路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "52路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇9路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "26路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "504路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "93路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "82路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "505路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡有效"
+    },
+    {
+      "line": "67路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B262路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "70路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开3路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：山水黔城小区域内1元，小区外2元"
+    },
+    {
+      "line": "贵轮定制专线4路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "506路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡有效"
+    },
+    {
+      "line": "B4路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "610路区间快线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费。"
+    },
+    {
+      "line": "95路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "610路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "271路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "龙广社区专线B线",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效。"
+    },
+    {
+      "line": "223路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "16路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "302路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "246路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城8路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "贵在甲秀定制10号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "609路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "新添6路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "S238路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效"
+    },
+    {
+      "line": "710路",
+      "direction": "down",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元，贵安新区办理免费乘车卡有效。普通9折IC卡有效，享受9折优惠，不支持免优惠换乘，各类减免卡及免费乘车证无效。"
+    },
+    {
+      "line": "321路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安3路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "地铁1号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "白云2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价:2元"
+    },
+    {
+      "line": "贵轮定制专线9路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "乌当107路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "214路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "腾龙湾专线（4635路）",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "55路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "G2(甜蜜社区专线二)",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "9路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "中医二附院定制1号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "61路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城1路B线（支线）",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元/人次;贵安关爱卡有效，不支持免优惠换乘。"
+    },
+    {
+      "line": "清镇22路",
+      "direction": "down",
+      "fare_yuan": 4.0,
+      "fare_raw": "4元通票"
+    },
+    {
+      "line": "69路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "229路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "53路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B224路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "328路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "开阳2路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "经开5路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "60路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "310路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "72路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪15路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "清镇5路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "100路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "K15路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开2路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "经开16路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，本线支持支付宝、云闪付等乘车码电子支付"
+    },
+    {
+      "line": "花溪6路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：全程3元，花溪至孟关3元，花溪至涟江3元，陈亮至花溪2元，陈亮至孟关3元，碧桂园首府至涟江、孟关2元，碧桂园首府至花溪3元"
+    },
+    {
+      "line": "B3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "41路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "50路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B247路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "621路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "276路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "省医观山湖院区接驳专线（616路）",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "白云14路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "501路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "32路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "805路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "701路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "226路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "311路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "开阳5路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "中医二附院定制2号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "职工免费坐车"
+    },
+    {
+      "line": "613路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "232路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "地铁S1线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "新添1路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "710路",
+      "direction": "upper",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元，贵安新区办理免费乘车卡有效。普通9折IC卡有效，享受9折优惠，不支持免优惠换乘，各类减免卡及免费乘车证无效。"
+    },
+    {
+      "line": "614路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "40路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "503路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "325路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪18路2号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "809路龙溪专线",
+      "direction": "down",
+      "fare_yuan": 7.0,
+      "fare_raw": "票价7元，IC卡有效，减免卡及免费乘车证无效"
+    },
+    {
+      "line": "观山7路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "611路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "56路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "217路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "花溪403路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至碧桂园花溪1号2元，大学城至碧桂园花溪1号，超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "支602路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "凤凰湾专线（4637路）",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "87路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "102路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "支持电子支付"
+    },
+    {
+      "line": "49路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "地铁2号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "622路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "支203路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "71路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制7号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "新添6路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "229路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "97路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安7路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "4路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "204路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "78路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "503路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "贵在甲秀定制5号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "701路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "324路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "省地质科技园专线A",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，各种减免卡无效"
+    },
+    {
+      "line": "310路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "232路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "606路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "246路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "43路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "50路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B236路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "237路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "修文4路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "27路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "619路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "10路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城8路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "803路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "319路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "219路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "54路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安4路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元/人次"
+    },
+    {
+      "line": "V16路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价:3元，IC卡及减免卡无效，不支持换乘优惠。"
+    },
+    {
+      "line": "B292路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线2路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "207路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "城运集团交通线B线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "221路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪404路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至碧桂园花溪1号2元，大学城至碧桂园花溪1号，超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "贵轮定制专线8路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "255路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪402路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：2-3元，双向均以碧桂园花溪1号分界；超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "76路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "256路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大学城2路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "B234路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "610路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "清镇23路",
+      "direction": "upper",
+      "fare_yuan": 6.0,
+      "fare_raw": "6元通票"
+    },
+    {
+      "line": "248路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制11号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "306路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇14路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "贵安6路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "清镇23路",
+      "direction": "down",
+      "fare_yuan": 6.0,
+      "fare_raw": "6元通票"
+    },
+    {
+      "line": "清镇7路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "250路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "308路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪404路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至碧桂园花溪1号2元，大学城至碧桂园花溪1号，超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "327路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开19路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "60路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "支207路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "G1路（甜蜜社区专线一）",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，减免卡无效"
+    },
+    {
+      "line": "B259路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "316路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "291路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安综保区环线2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，贵安关爱卡有效，不支持免费换乘"
+    },
+    {
+      "line": "74路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安1路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "3元/人，贵安新区办理免费乘车卡有效。普通9折IC卡有效，享受9折优惠，不支持免优惠换乘。"
+    },
+    {
+      "line": "花溪9路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "603路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效。"
+    },
+    {
+      "line": "252路喇平惠农专线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，单筐3元，双筐5元；"
+    },
+    {
+      "line": "新添7路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "开阳2路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "S238路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效"
+    },
+    {
+      "line": "807路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云5路",
+      "direction": "upper",
+      "fare_yuan": 2.5,
+      "fare_raw": "票价：2.5元"
+    },
+    {
+      "line": "白云20路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "白云12路",
+      "direction": "down",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价：4元"
+    },
+    {
+      "line": "B8路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "4路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "208路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "759路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元，IC卡及免费乘车证有效，支持免优惠换乘。"
+    },
+    {
+      "line": "702路",
+      "direction": "upper",
+      "fare_yuan": 8.0,
+      "fare_raw": "票价8元"
+    },
+    {
+      "line": "贵在甲秀定制6号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "本线路发车时间为："
+    },
+    {
+      "line": "46路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "242路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "36路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云23路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "64路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "221路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "256路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B272路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "V15路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元，IC卡及免费乘车证无效，不支持换乘优惠"
+    },
+    {
+      "line": "白云19路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "乌当108路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "大科城5路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "100路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "210路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "269路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云10路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "505路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡有效"
+    },
+    {
+      "line": "610路区间快线",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费。"
+    },
+    {
+      "line": "303路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云7路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "B267路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "230路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B5路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "311路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "11路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "地铁3号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "237路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "16路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安4路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元/人次"
+    },
+    {
+      "line": "7路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "54路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "253路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "226路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元，IC卡及各种减免卡有效，支持免优惠换乘。"
+    },
+    {
+      "line": "291路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "250路区间快线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安2路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "3元/人，贵州通、贵安云卡享受9折优惠，贵安新区办理免费乘车卡有效，普通9折IC卡无效，不支持免优惠换乘，各类减免卡及免费乘车证无效。"
+    },
+    {
+      "line": "地铁S1线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "25路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "226路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "花溪15路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "66路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "228路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "42路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "87路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制9号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "该线路发车时间为："
+    },
+    {
+      "line": "支602路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "修文3路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "607路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "52路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城5路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "602路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "83路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "73路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云8路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价2-7元"
+    },
+    {
+      "line": "83路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "62路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城4路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元"
+    },
+    {
+      "line": "754路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "319路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "613路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "63路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "323路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "751路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "22路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵阳综保区摆渡线B",
+      "direction": "upper",
+      "fare_yuan": 1.0,
+      "fare_raw": "票价：1元/人次，本线路周一至周六运行"
+    },
+    {
+      "line": "B8路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "龙广社区专线B线",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，减免卡无效。"
+    },
+    {
+      "line": "60路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "257路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B7路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "58路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "318路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云15路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "254路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "开阳5路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "301路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "220路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "79路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "101路快巴",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "分段票价，2元起步"
+    },
+    {
+      "line": "贵在甲秀定制8号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "该线路发车时间为："
+    },
+    {
+      "line": "207路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "602路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "250路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "3路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安8路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，贵安关爱卡有效，不支持换乘优惠"
+    },
+    {
+      "line": "261路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "103路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，支持手机扫码电子支付。"
+    },
+    {
+      "line": "254路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "328路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "102路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "支持电子支付"
+    },
+    {
+      "line": "78路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "622路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "修文3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "5路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "609路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "观山7路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "支203路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "66路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "45路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "611路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "77路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制11号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "V2路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价3-5元，IC卡及减免卡无效"
+    },
+    {
+      "line": "花溪2路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "花溪19路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "217路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "315路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "53路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "城运集团交通车D线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "清镇7路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "大学城3路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元/人次，贵安关爱卡有效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "乌当108路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "贵安8路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，贵安关爱卡有效，不支持换乘优惠"
+    },
+    {
+      "line": "V8路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡及减免卡无效，不支持换乘优惠。"
+    },
+    {
+      "line": "807路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当106路A线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "301路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "263路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "花溪1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价:2元"
+    },
+    {
+      "line": "贵在甲秀定制1号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "B2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效。"
+    },
+    {
+      "line": "239路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "花溪6路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：全程3元，花溪至孟关3元，花溪至涟江3元，陈亮至花溪2元，陈亮至孟关3元，碧桂园首府至涟江、孟关2元，碧桂园首府至花溪3元"
+    },
+    {
+      "line": "258路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪11路1线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "14路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪19路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "702路",
+      "direction": "down",
+      "fare_yuan": 8.0,
+      "fare_raw": "票价8元"
+    },
+    {
+      "line": "清镇31路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "修文2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "612路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制6号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "本线路发车时间为："
+    },
+    {
+      "line": "贵在甲秀定制2号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "55路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制3号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "新添3路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "B7路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "67路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "615路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费。"
+    },
+    {
+      "line": "花溪9路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "204路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "208路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "758路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城2路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "70路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "253路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "K802路",
+      "direction": "upper",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "K802路",
+      "direction": "down",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "307路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "750路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云12路",
+      "direction": "upper",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价：4元"
+    },
+    {
+      "line": "清镇14路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "61路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "219路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "中医二附院定制2号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "职工免费坐车"
+    },
+    {
+      "line": "290路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "317路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "56路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "231路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "240路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线5路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "276路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "757路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "603路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大科城2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "38路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "42路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪11路2线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "255路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "612路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安7路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "白云7路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "地铁1号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "258路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇15路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "花溪1路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价:2元"
+    },
+    {
+      "line": "57路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B234路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "805路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "公卫中心职工车B线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "211路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "605路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "271路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开16路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，本线支持支付宝、云闪付等乘车码电子支付"
+    },
+    {
+      "line": "清镇1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "白云4路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "贵安2路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "3元/人，贵州通、贵安云卡享受9折优惠，贵安新区办理免费乘车卡有效，普通9折IC卡无效，不支持免优惠换乘，各类减免卡及免费乘车证无效。"
+    },
+    {
+      "line": "K15路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "203路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "703路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，贵安关爱卡有效，不支持免、优惠换乘"
+    },
+    {
+      "line": "贵安1路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "3元/人，贵安新区办理免费乘车卡有效。普通9折IC卡有效，享受9折优惠，不支持免优惠换乘。"
+    },
+    {
+      "line": "320路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当106路B线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "250路区间快线",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价:2元"
+    },
+    {
+      "line": "49路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云8路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价2-7元"
+    },
+    {
+      "line": "经开3路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：山水黔城小区域内1元，小区外2元"
+    },
+    {
+      "line": "218路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "6路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "202路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "5路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "317路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "83路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "314路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "302路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开7路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "花溪13路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "乌当104路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "252路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "8路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "V1路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "35路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪401路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至贵高速26度2元，大学城至贵高速26度2元，超过贵高速26度票价3元"
+    },
+    {
+      "line": "贵轮定制专线10路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "新添3路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "758路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开19路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "B267路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "261路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B236路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "621路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "修文2路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "266路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "本线路每年5月1日-10月7日运营"
+    },
+    {
+      "line": "308路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云4路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "花溪18路2号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "城运集团交通线B线",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "41路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B292路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "303路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "25路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪403路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至碧桂园花溪1号2元，大学城至碧桂园花溪1号，超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "57路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "277路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "本线路每年5月1日-10月7日运营"
+    },
+    {
+      "line": "273路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪13路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "47路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "大学城3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元/人次，贵安关爱卡有效，不支持免、优惠换乘。"
+    },
+    {
+      "line": "252路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "支207路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安9路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，"
+    },
+    {
+      "line": "B292路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇8路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "51路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制5号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "91路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "617路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制10号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "242路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "新添7路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "64路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "76路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "支211路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "贵安3路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元"
+    },
+    {
+      "line": "11路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "73路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "600路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "47路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "77路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "修文1路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "290路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制9号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "该线路发车时间为："
+    },
+    {
+      "line": "71路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线7路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "大科城4路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元"
+    },
+    {
+      "line": "43路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "48路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "231路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "花溪402路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：2-3元，双向均以碧桂园花溪1号分界；超过碧桂园花溪1号票价3元"
+    },
+    {
+      "line": "城运集团交通车A线",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2 元"
+    },
+    {
+      "line": "86路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制4号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "277路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "本线路每年5月1日-10月7日运营"
+    },
+    {
+      "line": "75路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "280路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "14路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "58路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "103路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，支持手机扫码电子支付。"
+    },
+    {
+      "line": "754路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云14路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "211路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制8号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "该线路发车时间为："
+    },
+    {
+      "line": "花溪2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "809路龙溪专线",
+      "direction": "upper",
+      "fare_yuan": 7.0,
+      "fare_raw": "票价7元，IC卡有效，减免卡及免费乘车证无效"
+    },
+    {
+      "line": "13路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "325路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "观山8路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "公卫中心职工车A线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "48路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "257路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "经开2路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "62路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线6路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "46路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制2号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "45路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "39路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "263路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "264路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "6路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "203路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "318路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "66路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "66路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当104路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "省地质科技园专线A",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，各种减免卡无效"
+    },
+    {
+      "line": "贵安6路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "314路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "81路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "101路快巴",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "分段票价，2元起步"
+    },
+    {
+      "line": "贵在甲秀定制3号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "B259路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "白云6路",
+      "direction": "upper",
+      "fare_yuan": 2.5,
+      "fare_raw": "票价2.5元"
+    },
+    {
+      "line": "修文1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，修文县免费卡有效（市区发行各类减免卡无效）"
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "中医二附院定制1号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "地铁2号线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "地铁线网票价2-11元，支持电子支付购票乘车，乘车时限210分钟"
+    },
+    {
+      "line": "G2(甜蜜社区专线二)",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元"
+    },
+    {
+      "line": "230路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "B262路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "218路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "802路",
+      "direction": "down",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪11路1线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "花溪401路",
+      "direction": "upper",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：全程3元，花溪至贵高速26度2元，大学城至贵高速26度2元，超过贵高速26度票价3元"
+    },
+    {
+      "line": "开阳3路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "240路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "86路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "227路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "18路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安5路",
+      "direction": "down",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价：4元/人次"
+    },
+    {
+      "line": "开阳1路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "307路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪16路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "花溪8路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "306路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "15路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "新添5路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "58路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "公卫中心职工车B线",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "支214路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "经开1路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "清镇3路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "316路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "220路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "227路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "269路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "58路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "605路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "214路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "白云16路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "乌当109路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价2-3元，招手即停"
+    },
+    {
+      "line": "8路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "327路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "265路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "13路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "27路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "804路",
+      "direction": "down",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价4元，IC卡有效，各种减免卡无效，不支持免优惠换乘。"
+    },
+    {
+      "line": "69路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "32路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "城运集团交通车D线",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "经开18路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "600路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "759路",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价：3元，IC卡及免费乘车证有效，支持免优惠换乘。"
+    },
+    {
+      "line": "219路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "617路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "新添5路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "228路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "230路大站快车",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "84路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "18路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "219路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "614路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线1路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "40路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "91路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵安综保区环线1路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，贵安关爱卡有效，不支持换乘优惠"
+    },
+    {
+      "line": "280路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "504路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "花溪8路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "白云33路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "票价2-8元"
+    },
+    {
+      "line": "白云10路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "39路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当107路",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "公卫中心职工车A线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": "职工免费乘车"
+    },
+    {
+      "line": "B6路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇22路",
+      "direction": "upper",
+      "fare_yuan": 4.0,
+      "fare_raw": "4元通票"
+    },
+    {
+      "line": "花溪26度定制专线",
+      "direction": "down",
+      "fare_yuan": 3.0,
+      "fare_raw": "票价3元，减免卡无效"
+    },
+    {
+      "line": "经开5路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "花溪16路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价：以上车司机告知为准"
+    },
+    {
+      "line": "321路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "245路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵在甲秀定制7号线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "36路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "808路",
+      "direction": "upper",
+      "fare_yuan": 6.0,
+      "fare_raw": "票价6元"
+    },
+    {
+      "line": "93路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "白云24路",
+      "direction": "upper",
+      "fare_yuan": 2.5,
+      "fare_raw": "票价2.5元"
+    },
+    {
+      "line": "217路大站快车",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当106路B线",
+      "direction": "upper",
+      "fare_yuan": null,
+      "fare_raw": ""
+    },
+    {
+      "line": "观山8路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元"
+    },
+    {
+      "line": "264路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效，60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "84路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "乌当109路",
+      "direction": "down",
+      "fare_yuan": null,
+      "fare_raw": "票价2-3元，招手即停"
+    },
+    {
+      "line": "22路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "城运集团交通车A线",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2 元"
+    },
+    {
+      "line": "经开7路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价：2元"
+    },
+    {
+      "line": "618路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "贵轮定制专线3路",
+      "direction": "upper",
+      "fare_yuan": 5.0,
+      "fare_raw": "票价5元"
+    },
+    {
+      "line": "216路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "清镇15路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "2元通票"
+    },
+    {
+      "line": "312路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "239路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "253路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元"
+    },
+    {
+      "line": "79路",
+      "direction": "down",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "花溪24路",
+      "direction": "upper",
+      "fare_yuan": 8.0,
+      "fare_raw": "票价:8元"
+    },
+    {
+      "line": "223路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "801路",
+      "direction": "upper",
+      "fare_yuan": 4.0,
+      "fare_raw": "票价4元，IC卡及免费乘车证有效，普通IC卡60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    },
+    {
+      "line": "7路",
+      "direction": "upper",
+      "fare_yuan": 2.0,
+      "fare_raw": "票价2元，IC卡、刷码、免费乘车证有效；60分钟内第1次换乘免费，第2次换乘50%优惠，每次最高减免2元。"
+    }
+  ]
+}

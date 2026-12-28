@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "coverage": {
+    "from": "2026-12-09",
+    "to": "2026-12-09"
+  },
+  "routes": [
+    {
+      "line": "100路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "100路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "101路快巴",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 10,
+          "observations": 188
+        }
+      ],
+      "median_vehicles_per_day": 10
+    },
+    {
+      "line": "101路快巴",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 166
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "103路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "103路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "11路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 5,
+          "observations": 5
+        }
+      ],
+      "median_vehicles_per_day": 5
+    },
+    {
+      "line": "11路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "15路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 7,
+          "observations": 91
+        }
+      ],
+      "median_vehicles_per_day": 7
+    },
+    {
+      "line": "15路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 105
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "18路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "18路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "203路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 7,
+          "observations": 131
+        }
+      ],
+      "median_vehicles_per_day": 7
+    },
+    {
+      "line": "203路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 138
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "204路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "204路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 5,
+          "observations": 5
+        }
+      ],
+      "median_vehicles_per_day": 5
+    },
+    {
+      "line": "208路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "208路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "217路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "217路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "223路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "223路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "229路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 689
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "229路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 7,
+          "observations": 515
+        }
+      ],
+      "median_vehicles_per_day": 7
+    },
+    {
+      "line": "237路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 128
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "237路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 12,
+          "observations": 163
+        }
+      ],
+      "median_vehicles_per_day": 12
+    },
+    {
+      "line": "246路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "246路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 5,
+          "observations": 5
+        }
+      ],
+      "median_vehicles_per_day": 5
+    },
+    {
+      "line": "248路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 13,
+          "observations": 1032
+        }
+      ],
+      "median_vehicles_per_day": 13
+    },
+    {
+      "line": "248路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 14,
+          "observations": 1202
+        }
+      ],
+      "median_vehicles_per_day": 14
+    },
+    {
+      "line": "253路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 109
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "253路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 129
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "26路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 154
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "26路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 149
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "29路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "29路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 5,
+          "observations": 5
+        }
+      ],
+      "median_vehicles_per_day": 5
+    },
+    {
+      "line": "307路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "307路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "311路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "311路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 4,
+          "observations": 4
+        }
+      ],
+      "median_vehicles_per_day": 4
+    },
+    {
+      "line": "32路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "32路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 3,
+          "observations": 3
+        }
+      ],
+      "median_vehicles_per_day": 3
+    },
+    {
+      "line": "7路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 15,
+          "observations": 992
+        }
+      ],
+      "median_vehicles_per_day": 15
+    },
+    {
+      "line": "7路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 15,
+          "observations": 846
+        }
+      ],
+      "median_vehicles_per_day": 15
+    },
+    {
+      "line": "B236路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 182
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "B236路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 149
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "清镇23路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 8,
+          "observations": 136
+        }
+      ],
+      "median_vehicles_per_day": 8
+    },
+    {
+      "line": "清镇23路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 9,
+          "observations": 160
+        }
+      ],
+      "median_vehicles_per_day": 9
+    },
+    {
+      "line": "清镇6路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 6,
+          "observations": 6
+        }
+      ],
+      "median_vehicles_per_day": 6
+    },
+    {
+      "line": "清镇6路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 5,
+          "observations": 5
+        }
+      ],
+      "median_vehicles_per_day": 5
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 15,
+          "observations": 152
+        }
+      ],
+      "median_vehicles_per_day": 15
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 17,
+          "observations": 215
+        }
+      ],
+      "median_vehicles_per_day": 17
+    },
+    {
+      "line": "花溪402路",
+      "direction": "down",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 12,
+          "observations": 191
+        }
+      ],
+      "median_vehicles_per_day": 12
+    },
+    {
+      "line": "花溪402路",
+      "direction": "upper",
+      "days": [
+        {
+          "date": "2026-12-09",
+          "vehicles": 15,
+          "observations": 182
+        }
+      ],
+      "median_vehicles_per_day": 15
+    }
+  ]
+}

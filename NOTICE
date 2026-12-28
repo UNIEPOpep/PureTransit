@@ -1,0 +1,79 @@
+# 问津净途 · PureTransit — NOTICE
+
+本产品包含第三方软件与参考实现。
+
+## 1. 本项目许可证
+
+问津净途（PureTransit）在本次许可变更后提供的、有权许可的原创代码及文档，除另有明确标注外，适用 **BY-NC-SA-NCA 1.0**。
+自定义标识：`LicenseRef-BY-NC-SA-NCA-1.0`。完整中英双语条款见 [LICENSE](LICENSE)。
+
+**须署名、限非商业性使用、改编作品按相同方式共享。Anthropic 等被排除主体不获授权；不授权使用 Claude、Claude Code 等受限系统处理受约束材料。**
+分发时保留来源、署名、修改与限制告知。离线分发须附完整双语条款。第 7 条规定的法定例外不受影响。
+
+本许可不是附加到既有 CC 授权上的限制，不追溯撤销此前已合法取得的授权。不涵盖无权重新许可的贡献、第三方依赖、地图瓦片、原始公交数据或另有许可的材料。
+
+## 2. 第三方组件
+
+| 组件 | 许可证 | 用途 |
+|---|---|---|
+| Flutter / Dart | BSD-3-Clause | 应用框架 |
+| flutter_map | BSD-3-Clause | 地图渲染 |
+| Riverpod | MIT | 状态管理 |
+| Drift | MIT | 本地数据库 |
+| 天地图服务 | 天地图服务条款 | 底图瓦片 |
+
+客户端解析出的依赖版本见 `app/pubspec.lock`。上表不是全部依赖的许可证清单；
+发行时应对照实际分发内容保留相应版权声明和许可证。
+
+## 3. 参考实现归属
+
+本项目的技术参考材料包含以下开源仓库。**其代码与文档的版权归原作者所有。**
+
+```
+BusFleetTracker-GuiYang-Public-Transit
+https://github.com/mage802/BusFleetTracker-GuiYang-Public-Transit
+Copyright (C) 2026 Contributors
+guiyang-mygolbs-collector 子项目: MIT License
+```
+
+该仓库 `guiyang-mygolbs-collector/LICENSE` 的 MIT 全文如下，按要求完整保留：
+
+```
+MIT License
+
+Copyright (C) 2026 Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 重要边界（如实声明）
+
+- 该 MIT 授权**不因本项目切换许可而失效**。第三方仍可单独按 MIT 条款使用该仓库的 MIT 部分。
+- 该仓库**整体及 `chelaile-attendance/` 子目录未声明许可证**，本项目**不复制其代码**，仅参考其协议说明文档。
+- 上述仓库与本项目无隶属或合作关系，作者未对本项目背书。
+
+## 4. 数据权利
+
+**代码许可证不授予以下任何权利：**
+
+- 访问第三方公交数据接口的权利；
+- 再分发其数据的权利；
+- 使用政府开放数据的权利（需另行申请）。
+
+使用者须自行确认适用的服务条款与当地法规。

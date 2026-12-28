@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "coverage": {
+    "from": "2026-12-09",
+    "to": "2026-12-09"
+  },
+  "min_samples": 30,
+  "on_time_threshold_seconds": 180,
+  "periods": [
+    "06:00-10:00",
+    "10:00-16:00",
+    "16:00-20:00",
+    "20:00-24:00"
+  ],
+  "routes": [
+    {
+      "line": "229路",
+      "direction": "down",
+      "unbucketed_samples": 0,
+      "buckets": [
+        {
+          "period": "06:00-10:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "10:00-16:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 2,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "16:00-20:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "20:00-24:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        }
+      ]
+    },
+    {
+      "line": "229路",
+      "direction": "upper",
+      "unbucketed_samples": 0,
+      "buckets": [
+        {
+          "period": "06:00-10:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "10:00-16:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 1,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "16:00-20:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        },
+        {
+          "period": "20:00-24:00",
+          "samples": 0,
+          "undecided_samples": 0,
+          "unmatched_samples": 0,
+          "ambiguous_samples": 0,
+          "on_time_ratio": null,
+          "median_deviation_seconds": null,
+          "p90_deviation_seconds": null
+        }
+      ]
+    }
+  ]
+}

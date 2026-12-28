@@ -1,0 +1,316 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dart:
+    name: Flutter 分析与测试
+    runs-on: ubuntu-latest
+    env:
+      # pubspec.lock 记录的是该镜像；显式固定来源，避免 runner 默认 pub.dev
+      # 被 --enforce-lockfile 判定为 144 个依赖需要改写。
+      PUB_HOSTED_URL: https://pub.flutter-io.cn
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # 与 app/pubspec.lock 的 test_api 0.7.12 对齐；stable 漂移到 3.50.4 会在依赖解析时失败。
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+
+      - name: 安装依赖
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+
+      - name: SBOM 生成器离线回归测试
+        run: python -I tools/test_generate_sbom.py
+
+      - name: 生成 SBOM
+        run: |
+          set -eu
+          output="$RUNNER_TEMP/puretransit-sbom.cdx.json"
+          python -I tools/generate_sbom.py --require-dart-graph --output "$output"
+
+      - name: 上传唯一 SBOM 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: puretransit-sbom
+          path: ${{ runner.temp }}/puretransit-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: 生成代码（Drift / Riverpod）
+        working-directory: app
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: 统一生成物格式
+        working-directory: app
+        run: dart format --line-length 100 lib/data/local/app_database.g.dart
+
+      - name: 格式检查
+        working-directory: app
+        run: dart format --output=none --set-exit-if-changed lib test --line-length 100
+
+      - name: 静态分析
+        working-directory: app
+        run: flutter analyze
+
+      - name: 单元测试（无网络）
+        working-directory: app
+        run: flutter test --coverage
+
+  layering:
+    name: 分层依赖检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: domain 不得依赖 flutter
+        run: |
+          if [ -d app/lib/domain ]; then
+            if grep -rn "import 'package:flutter/" app/lib/domain/; then
+              echo "::error::domain 层不得 import flutter（ADR-0008）"
+              exit 1
+            fi
+          fi
+
+      - name: domain 不得依赖 drift / dio
+        run: |
+          if [ -d app/lib/domain ]; then
+            if grep -rnE "import 'package:(drift|dio)/" app/lib/domain/; then
+              echo "::error::domain 层不得依赖 drift / dio（ADR-0008）"
+              exit 1
+            fi
+          fi
+
+      - name: features 不得直接依赖 data
+        run: |
+          if [ -d app/lib/features ]; then
+            if grep -rnE "import 'package:[a-z_]+/data/" app/lib/features/; then
+              echo "::error::features 层不得直接 import data（ADR-0008）"
+              exit 1
+            fi
+          fi
+
+      - name: core 不得依赖上层
+        run: |
+          if [ -d app/lib/core ]; then
+            if grep -rnE "import 'package:[a-z_]+/(domain|data|features)/" app/lib/core/; then
+              echo "::error::core 层不得依赖上层（ADR-0008）"
+              exit 1
+            fi
+          fi
+
+  redline:
+    name: 红线检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 源码中不得出现明文端点
+        run: |
+          # R1 禁的是「完整域名或 URL 字面量」，不是上游的英文单词。
+          # 避免匹配普通目录名、标识符与文档注释中的相对路径。
+          FAIL=0
+
+          # 1) 域名形状：主机名 + 顶级域，后面可以跟端口或路径。
+          HOSTS=$(grep -rnE '[a-z0-9][a-z0-9.-]*[.](com|cn|net|org)(:[0-9]+)?/' app/lib/ || true)
+          if [ -n "$HOSTS" ]; then
+            echo "::error::app/lib 中出现完整域名，违反 R1（AGENTS.md）"
+            echo "$HOSTS"
+            FAIL=1
+          fi
+
+          # 2) 带协议的 URL 字面量。
+          URLS=$(grep -rnE 'https?://' app/lib/ || true)
+          if [ -n "$URLS" ]; then
+            echo "::error::app/lib 中出现带协议的 URL 字面量，违反 R1（AGENTS.md）"
+            echo "$URLS"
+            FAIL=1
+          fi
+
+          # 3) 上游脚本名。单独查，因为它本身不含域名，上面两条抓不到。
+          if grep -rn 'ApiData' app/lib/; then
+            echo "::error::app/lib 中出现上游脚本名，违反 R1（AGENTS.md）"
+            FAIL=1
+          fi
+
+          exit $FAIL
+
+      - name: 管道目录只允许说明文件，禁止源码、私钥与数据
+        run: python3 tools/check_public.py --pipeline
+
+      - name: 不得提交本地配置
+        run: |
+          if git ls-files | grep -E '^config/.*[.]json$' | grep -v '[.]example[.]json$'; then
+            echo "::error::config/*.json 不得提交，违反 R5"
+            exit 1
+          fi
+
+      - name: 测试中不得有真实 URL
+        run: |
+          HITS=$(grep -rnE "https?://[a-z0-9.-]+\.(com|cn|net)" app/test/ || true)
+          if [ -n "$HITS" ]; then
+            echo "::warning::测试中出现完整 URL，请确认已脱敏"
+            echo "$HITS"
+          fi
+
+  signature:
+    name: 提交签名检查
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 确定待检查的提交范围
+        id: range
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE='${{ github.event.pull_request.base.sha }}'
+            HEAD='${{ github.event.pull_request.head.sha }}'
+          else
+            BASE='${{ github.event.before }}'
+            HEAD='${{ github.event.after }}'
+          fi
+
+          if [ -z "$HEAD" ] || printf '%s' "$HEAD" | grep -qE '^0+$'; then
+            echo "::notice::没有可检查的提交（分支删除或新分支），跳过。"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ -z "$BASE" ] || printf '%s' "$BASE" | grep -qE '^0+$'; then
+            BASE=$(git rev-list --max-parents=0 "$HEAD" | tail -n 1)
+            echo "::notice::无法确定基线，改用首个提交 $BASE"
+          fi
+
+          if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags origin "$BASE" || true
+          fi
+
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD" >> "$GITHUB_OUTPUT"
+          echo "检查范围：$BASE..$HEAD"
+
+      - name: 每个提交都必须有可验证签名
+        if: steps.range.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ steps.range.outputs.base }}
+          HEAD: ${{ steps.range.outputs.head }}
+        run: |
+          set -euo pipefail
+
+          if ! command -v gh >/dev/null 2>&1; then
+            echo "::error::找不到 gh CLI，无法验签。按失败处理，不跳过。"
+            exit 1
+          fi
+
+          SHAS=$(git rev-list "$BASE..$HEAD")
+          if [ -z "$SHAS" ]; then
+            echo "范围内没有提交，跳过。"
+            exit 0
+          fi
+
+          FAIL=0
+          COUNT=0
+          while read -r SHA; do
+            [ -z "$SHA" ] && continue
+            COUNT=$((COUNT + 1))
+            SUBJECT=$(git log -1 --format='%h %s' "$SHA")
+
+            # 这里用 GitHub API 而不是本地 `%G?`：CI runner 上没有签名者的公钥，
+            # 本地校验对合法签名也会返回 E（无法校验），会把有效签名误判成失败。
+            # API 的 verified 要求「签名有效 + 密钥属于某个 GitHub 账号 + 提交邮箱与该账号一致」，
+            # 正是 AGENTS.md §7.4 要的语义。
+            if ! RESP=$(gh api "repos/$REPO/commits/$SHA" \
+                 --jq '[.commit.verification.verified, .commit.verification.reason] | @tsv' 2>&1); then
+              echo "::error::无法查询提交 $SHA 的验签结果，按失败处理。"
+              echo "$RESP"
+              FAIL=1
+              continue
+            fi
+
+            VERIFIED=$(printf '%s\n' "$RESP" | cut -f1)
+            REASON=$(printf '%s\n' "$RESP" | cut -f2-)
+
+            if [ "$VERIFIED" = "true" ]; then
+              echo "✓ $SUBJECT（$REASON）"
+            else
+              echo "::error::提交未通过签名验证：$SUBJECT（原因：$REASON）"
+              FAIL=1
+            fi
+          done <<< "$SHAS"
+
+          if [ "$FAIL" -ne 0 ]; then
+            echo ""
+            echo "共检查 $COUNT 个提交，存在未签名或签名无效的提交。"
+            echo "配置步骤见 CONTRIBUTING.md §9.1；要求见 AGENTS.md §7.4。"
+            echo "常见原因："
+            echo "  1. commit.gpgsign 未开启，或提交时没有加 -S"
+            echo "  2. 签名公钥没有作为 Signing Key 上传到 GitHub（SSH 签名需单独添加一次）"
+            echo "  3. 提交邮箱与密钥绑定邮箱不一致，GitHub 会判为 unverified"
+            exit 1
+          fi
+
+          echo "全部 $COUNT 个提交签名有效。"
+
+  staticpack:
+    name: 内置静态包验签与导入
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PUB_HOSTED_URL: https://pub.flutter-io.cn
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - name: 安装锁定依赖
+        working-directory: app
+        run: flutter pub get --enforce-lockfile
+      - name: 用客户端校验随包资产并读出统计
+        working-directory: app
+        run: flutter test --no-pub test/data/staticpack/builtin_pack_real_stats_test.dart
+
+  docs:
+    name: 文档完整性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装工作流校验依赖
+        run: python3 -m pip install PyYAML
+
+      - name: 公开文档、首页图片与 ADR
+        run: python3 tools/check_public.py --docs
+
+      - name: 相对链接可解析
+        run: python3 tools/check_md_links.py
+
+      - name: Agent Note 格式
+        run: python3 tools/check_agent_notes.py
+
+      - name: CI 配置自检
+        run: python3 tools/check_ci_yaml.py

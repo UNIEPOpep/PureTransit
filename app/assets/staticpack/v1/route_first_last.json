@@ -1,0 +1,7241 @@
+{
+  "schema_version": 1,
+  "route_first_last": [
+    {
+      "line": "15路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "B272路",
+      "direction": "down",
+      "first": "08:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇6路",
+      "direction": "upper",
+      "first": "06:35",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:35",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "615路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "96路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:40",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:40"
+        }
+      ]
+    },
+    {
+      "line": "34路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "地铁3号线",
+      "direction": "down",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "29路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "V7路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "省医观山湖院区接驳专线（616路）",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城3路",
+      "direction": "upper",
+      "first": "07:20",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "9路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "23:15",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "23:15"
+        }
+      ]
+    },
+    {
+      "line": "38路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "688路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "315路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "51路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "688路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "755路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B224路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇6路",
+      "direction": "down",
+      "first": "06:35",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:35",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "253路大站快车",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "16:20",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "07:00"
+        },
+        {
+          "first": "16:00",
+          "last": "16:20"
+        }
+      ]
+    },
+    {
+      "line": "506路",
+      "direction": "down",
+      "first": "07:40",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "95路",
+      "direction": "down",
+      "first": "07:45",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:45",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "320路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城3路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "620路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "09:00"
+        },
+        {
+          "first": "17:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "经开18路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "756路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "29路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "新添2路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "757路",
+      "direction": "upper",
+      "first": "17:00",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "17:00",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "265路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "75路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "22:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "22:40"
+        }
+      ]
+    },
+    {
+      "line": "凤凰湾专线（4637路）",
+      "direction": "upper",
+      "first": "07:20",
+      "last": "07:40",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "07:40"
+        }
+      ]
+    },
+    {
+      "line": "245路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇8路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安9路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪26度定制专线",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "07:30"
+        },
+        {
+          "first": "17:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "802路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "B292路大站快车",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "08:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "08:00"
+        }
+      ]
+    },
+    {
+      "line": "248路",
+      "direction": "upper",
+      "first": "06:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "801路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "新添1路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B247路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城1路A线",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "支214路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "210路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "273路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "63路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "35路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "26路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "230路大站快车",
+      "direction": "upper",
+      "first": "17:10",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "17:10",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "74路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "大学城1路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "72路",
+      "direction": "upper",
+      "first": "06:10",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "白云23路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "17:05",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:05"
+        }
+      ]
+    },
+    {
+      "line": "34路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "216路",
+      "direction": "down",
+      "first": "07:25",
+      "last": "21:55",
+      "segments": [
+        {
+          "first": "07:25",
+          "last": "21:55"
+        }
+      ]
+    },
+    {
+      "line": "202路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "贵阳综保区摆渡线A",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "21:10",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "21:10"
+        }
+      ]
+    },
+    {
+      "line": "808路",
+      "direction": "down",
+      "first": "08:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "新添2路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "313路",
+      "direction": "upper",
+      "first": "06:45",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:45",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "211路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "20:10",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:10"
+        }
+      ]
+    },
+    {
+      "line": "清镇5路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "白云33路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "16:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "16:30"
+        }
+      ]
+    },
+    {
+      "line": "502路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "803路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "804路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安5路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "支211路",
+      "direction": "upper",
+      "first": "11:00",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "11:00",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "83路",
+      "direction": "down",
+      "first": "07:15",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "96路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "12路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "52路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇9路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "26路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:55",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:55"
+        }
+      ]
+    },
+    {
+      "line": "504路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "93路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "82路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "505路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "67路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "B262路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "70路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "经开3路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "506路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "B4路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "95路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "17:20",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:20"
+        }
+      ]
+    },
+    {
+      "line": "610路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "271路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "223路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "16路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "302路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "246路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:10",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:10"
+        }
+      ]
+    },
+    {
+      "line": "大科城8路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "609路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "S238路",
+      "direction": "down",
+      "first": "17:15",
+      "last": "17:35",
+      "segments": [
+        {
+          "first": "17:15",
+          "last": "17:35"
+        }
+      ]
+    },
+    {
+      "line": "710路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "321路",
+      "direction": "upper",
+      "first": "08:30",
+      "last": "19:10",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "19:10"
+        }
+      ]
+    },
+    {
+      "line": "贵安3路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁1号线",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "白云2路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "21:15",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "21:15"
+        }
+      ]
+    },
+    {
+      "line": "214路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "55路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "G2(甜蜜社区专线二)",
+      "direction": "down",
+      "first": "18:15",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "18:15",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "9路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "中医二附院定制1号线",
+      "direction": "down",
+      "first": "07:20",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "61路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城1路B线（支线）",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇22路",
+      "direction": "down",
+      "first": "06:10",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "69路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "229路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "53路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "B224路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "328路",
+      "direction": "down",
+      "first": "08:50",
+      "last": "17:40",
+      "segments": [
+        {
+          "first": "08:50",
+          "last": "17:40"
+        }
+      ]
+    },
+    {
+      "line": "经开5路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "60路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "310路",
+      "direction": "down",
+      "first": "07:25",
+      "last": "21:25",
+      "segments": [
+        {
+          "first": "07:25",
+          "last": "21:25"
+        }
+      ]
+    },
+    {
+      "line": "72路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:20",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:20"
+        }
+      ]
+    },
+    {
+      "line": "清镇5路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "100路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "K15路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "经开2路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "经开16路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪6路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "18:20",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "18:20"
+        }
+      ]
+    },
+    {
+      "line": "B3路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "41路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:55",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:55"
+        }
+      ]
+    },
+    {
+      "line": "50路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:25",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:25"
+        }
+      ]
+    },
+    {
+      "line": "B247路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "621路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "276路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "省医观山湖院区接驳专线（616路）",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "白云14路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "15:20",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "15:20"
+        }
+      ]
+    },
+    {
+      "line": "501路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "32路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "805路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "701路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "226路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "311路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:50",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:50"
+        }
+      ]
+    },
+    {
+      "line": "中医二附院定制2号线",
+      "direction": "down",
+      "first": "08:30",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "613路",
+      "direction": "down",
+      "first": "16:25",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "16:25",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "232路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁S1线",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "新添1路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "710路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "614路",
+      "direction": "upper",
+      "first": "07:05",
+      "last": "20:45",
+      "segments": [
+        {
+          "first": "07:05",
+          "last": "20:45"
+        }
+      ]
+    },
+    {
+      "line": "40路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "503路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "325路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "809路龙溪专线",
+      "direction": "down",
+      "first": "07:30",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "观山7路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "611路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "56路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "217路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪403路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "支602路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:35",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:35"
+        }
+      ]
+    },
+    {
+      "line": "凤凰湾专线（4637路）",
+      "direction": "down",
+      "first": "17:10",
+      "last": "17:50",
+      "segments": [
+        {
+          "first": "17:10",
+          "last": "17:50"
+        }
+      ]
+    },
+    {
+      "line": "87路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "102路",
+      "direction": "down",
+      "first": "06:20",
+      "last": "18:20",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "18:20"
+        }
+      ]
+    },
+    {
+      "line": "49路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁2号线",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "622路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "09:00"
+        },
+        {
+          "first": "08:00",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "支203路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "71路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:10",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:10"
+        }
+      ]
+    },
+    {
+      "line": "229路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "97路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安7路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "4路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "204路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "78路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:40",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:40"
+        }
+      ]
+    },
+    {
+      "line": "503路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "16:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "16:40"
+        }
+      ]
+    },
+    {
+      "line": "701路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "324路",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "310路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "232路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "606路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "246路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "43路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "50路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "B236路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "237路",
+      "direction": "upper",
+      "first": "06:10",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "修文4路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "27路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "619路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "10路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城8路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "803路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "319路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "219路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "54路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安4路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "V16路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "B292路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "207路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通线B线",
+      "direction": "upper",
+      "first": "07:55",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:55",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "221路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪404路",
+      "direction": "down",
+      "first": "06:55",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:55",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "255路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "1路",
+      "direction": "upper",
+      "first": "06:00",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:00",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪402路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "76路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "256路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "19:50",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:50"
+        }
+      ]
+    },
+    {
+      "line": "大学城2路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "B234路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "610路",
+      "direction": "down",
+      "first": "07:25",
+      "last": "20:25",
+      "segments": [
+        {
+          "first": "07:25",
+          "last": "20:25"
+        }
+      ]
+    },
+    {
+      "line": "清镇23路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "248路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "306路",
+      "direction": "down",
+      "first": "07:45",
+      "last": "21:20",
+      "segments": [
+        {
+          "first": "07:45",
+          "last": "21:20"
+        }
+      ]
+    },
+    {
+      "line": "清镇14路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "贵安6路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇23路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "清镇7路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "250路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "308路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪404路",
+      "direction": "upper",
+      "first": "06:55",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:55",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "327路",
+      "direction": "down",
+      "first": "08:10",
+      "last": "19:25",
+      "segments": [
+        {
+          "first": "08:10",
+          "last": "19:25"
+        }
+      ]
+    },
+    {
+      "line": "经开19路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "60路大站快车",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "16:50",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "07:00"
+        },
+        {
+          "first": "15:30",
+          "last": "16:50"
+        }
+      ]
+    },
+    {
+      "line": "支207路",
+      "direction": "upper",
+      "first": "07:05",
+      "last": "15:05",
+      "segments": [
+        {
+          "first": "07:05",
+          "last": "15:05"
+        }
+      ]
+    },
+    {
+      "line": "G1路（甜蜜社区专线一）",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "08:30",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "08:30"
+        }
+      ]
+    },
+    {
+      "line": "B259路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "316路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "291路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安综保区环线2路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "74路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安1路",
+      "direction": "down",
+      "first": "08:30",
+      "last": "18:40",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "18:40"
+        }
+      ]
+    },
+    {
+      "line": "花溪9路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "18:40",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "18:40"
+        }
+      ]
+    },
+    {
+      "line": "603路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "B1路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "S238路",
+      "direction": "upper",
+      "first": "07:15",
+      "last": "07:55",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "07:55"
+        }
+      ]
+    },
+    {
+      "line": "807路",
+      "direction": "down",
+      "first": "08:30",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "白云5路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "白云20路",
+      "direction": "upper",
+      "first": "06:55",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:55",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "白云12路",
+      "direction": "down",
+      "first": "08:30",
+      "last": "16:35",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "16:35"
+        }
+      ]
+    },
+    {
+      "line": "4路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "208路",
+      "direction": "down",
+      "first": "06:00",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:00",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "702路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "46路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "242路",
+      "direction": "down",
+      "first": "07:50",
+      "last": "20:15",
+      "segments": [
+        {
+          "first": "07:50",
+          "last": "20:15"
+        }
+      ]
+    },
+    {
+      "line": "36路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "白云23路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "17:50",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "17:50"
+        }
+      ]
+    },
+    {
+      "line": "64路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "221路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "256路",
+      "direction": "down",
+      "first": "06:50",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B272路",
+      "direction": "upper",
+      "first": "07:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "V15路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "白云19路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "20:40",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "20:40"
+        }
+      ]
+    },
+    {
+      "line": "大科城5路",
+      "direction": "down",
+      "first": "07:15",
+      "last": "20:15",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "20:15"
+        }
+      ]
+    },
+    {
+      "line": "100路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "210路",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "269路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云10路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "17:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "17:40"
+        }
+      ]
+    },
+    {
+      "line": "505路",
+      "direction": "down",
+      "first": "07:25",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:25",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "303路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "白云7路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "B267路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "230路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "B5路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "311路",
+      "direction": "upper",
+      "first": "06:10",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "11路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁3号线",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "237路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "16路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安4路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "7路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "54路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "291路",
+      "direction": "down",
+      "first": "06:50",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "250路区间快线",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "07:50",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "07:50"
+        }
+      ]
+    },
+    {
+      "line": "贵安2路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁S1线",
+      "direction": "down",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "25路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "226路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "66路大站快车",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "15:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "15:30"
+        }
+      ]
+    },
+    {
+      "line": "228路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "42路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:55",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:55"
+        }
+      ]
+    },
+    {
+      "line": "87路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "支602路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "修文3路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "607路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "52路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "22:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "22:40"
+        }
+      ]
+    },
+    {
+      "line": "大科城5路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "602路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "83路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "73路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "白云8路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "62路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城4路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "754路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "319路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "613路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "10:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "10:00"
+        }
+      ]
+    },
+    {
+      "line": "63路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "323路",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "751路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "22路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "贵阳综保区摆渡线B",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "21:10",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "21:10"
+        }
+      ]
+    },
+    {
+      "line": "B8路",
+      "direction": "upper",
+      "first": "06:35",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "06:35",
+          "last": "07:35"
+        },
+        {
+          "first": "16:30",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "60路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "257路",
+      "direction": "down",
+      "first": "06:45",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:45",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B7路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "58路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "318路",
+      "direction": "down",
+      "first": "08:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云15路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "254路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:45",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:45"
+        }
+      ]
+    },
+    {
+      "line": "301路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "220路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "79路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "101路快巴",
+      "direction": "upper",
+      "first": "06:15",
+      "last": "17:50",
+      "segments": [
+        {
+          "first": "06:15",
+          "last": "17:50"
+        }
+      ]
+    },
+    {
+      "line": "207路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "602路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "250路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "3路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安8路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "261路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "103路",
+      "direction": "upper",
+      "first": "05:40",
+      "last": "21:08",
+      "segments": [
+        {
+          "first": "05:40",
+          "last": "21:08"
+        }
+      ]
+    },
+    {
+      "line": "254路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "328路",
+      "direction": "upper",
+      "first": "07:20",
+      "last": "16:30",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "16:30"
+        }
+      ]
+    },
+    {
+      "line": "102路",
+      "direction": "upper",
+      "first": "06:20",
+      "last": "18:20",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "18:20"
+        }
+      ]
+    },
+    {
+      "line": "78路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "2路",
+      "direction": "upper",
+      "first": "06:00",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:00",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "622路",
+      "direction": "down",
+      "first": "17:10",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "17:10",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "修文3路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "5路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "609路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "20:20",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "20:20"
+        }
+      ]
+    },
+    {
+      "line": "观山7路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "支203路",
+      "direction": "down",
+      "first": "08:20",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "08:20",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "66路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "45路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "611路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:20",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:20"
+        }
+      ]
+    },
+    {
+      "line": "77路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "V2路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪2路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "18:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:40"
+        }
+      ]
+    },
+    {
+      "line": "217路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "315路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:35",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:35"
+        }
+      ]
+    },
+    {
+      "line": "53路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:35",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:35"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通车D线",
+      "direction": "upper",
+      "first": "08:15",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "08:15",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "清镇7路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "大学城3路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安8路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "V8路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "807路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "301路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "263路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪1路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B2路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "239路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "花溪6路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "258路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "14路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "702路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇31路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "修文2路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "612路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "55路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "B7路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "67路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:50",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:50"
+        }
+      ]
+    },
+    {
+      "line": "615路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "花溪9路",
+      "direction": "upper",
+      "first": "06:25",
+      "last": "18:20",
+      "segments": [
+        {
+          "first": "06:25",
+          "last": "18:20"
+        }
+      ]
+    },
+    {
+      "line": "204路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "208路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城2路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "70路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "253路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "K802路",
+      "direction": "upper",
+      "first": "08:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "08:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "K802路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "307路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "750路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云12路",
+      "direction": "upper",
+      "first": "07:10",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "清镇14路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "61路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "219路大站快车",
+      "direction": "down",
+      "first": "07:40",
+      "last": "17:40",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "17:40"
+        }
+      ]
+    },
+    {
+      "line": "中医二附院定制2号线",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "16:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "16:00"
+        }
+      ]
+    },
+    {
+      "line": "290路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "317路",
+      "direction": "upper",
+      "first": "08:20",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "08:20",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "56路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "231路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "240路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "276路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "757路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "07:30",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "07:30"
+        }
+      ]
+    },
+    {
+      "line": "603路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城2路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "19:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:30"
+        }
+      ]
+    },
+    {
+      "line": "38路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "42路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "255路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "612路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "20:10",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:10"
+        }
+      ]
+    },
+    {
+      "line": "贵安7路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:40",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:40"
+        }
+      ]
+    },
+    {
+      "line": "白云7路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "18:20",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "18:20"
+        }
+      ]
+    },
+    {
+      "line": "地铁1号线",
+      "direction": "down",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "258路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇15路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "21:20",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:20"
+        }
+      ]
+    },
+    {
+      "line": "花溪1路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "57路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "B234路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "805路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "605路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "271路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:40"
+        }
+      ]
+    },
+    {
+      "line": "经开16路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇1路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云4路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安2路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "K15路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "203路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "703路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安1路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "320路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "250路区间快线",
+      "direction": "down",
+      "first": "16:25",
+      "last": "17:25",
+      "segments": [
+        {
+          "first": "16:25",
+          "last": "17:25"
+        }
+      ]
+    },
+    {
+      "line": "白云1路",
+      "direction": "upper",
+      "first": "06:50",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:50",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "49路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:45",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:45"
+        }
+      ]
+    },
+    {
+      "line": "白云8路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "经开3路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "218路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "6路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "202路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "5路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "22:45",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "22:45"
+        }
+      ]
+    },
+    {
+      "line": "317路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "314路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "302路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "经开7路",
+      "direction": "down",
+      "first": "06:25",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:25",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "乌当104路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "252路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "8路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "V1路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "35路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪401路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "经开19路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "B267路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "261路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "B236路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "621路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "19:50",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:50"
+        }
+      ]
+    },
+    {
+      "line": "修文2路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "266路",
+      "direction": "upper",
+      "first": "09:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "09:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "308路",
+      "direction": "down",
+      "first": "07:45",
+      "last": "22:50",
+      "segments": [
+        {
+          "first": "07:45",
+          "last": "22:50"
+        }
+      ]
+    },
+    {
+      "line": "白云4路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪18路2号线",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通线B线",
+      "direction": "down",
+      "first": "07:55",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:55",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "41路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "B292路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "303路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "25路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪403路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "57路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "277路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "273路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "47路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "大学城3路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "252路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "支207路",
+      "direction": "down",
+      "first": "08:20",
+      "last": "16:20",
+      "segments": [
+        {
+          "first": "08:20",
+          "last": "16:20"
+        }
+      ]
+    },
+    {
+      "line": "贵安9路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "B292路大站快车",
+      "direction": "down",
+      "first": "17:20",
+      "last": "17:50",
+      "segments": [
+        {
+          "first": "17:20",
+          "last": "17:50"
+        }
+      ]
+    },
+    {
+      "line": "3路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇8路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "51路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:45",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:45"
+        }
+      ]
+    },
+    {
+      "line": "91路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "617路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "19:20",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "19:20"
+        }
+      ]
+    },
+    {
+      "line": "242路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "64路",
+      "direction": "down",
+      "first": "07:10",
+      "last": "21:48",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "21:48"
+        }
+      ]
+    },
+    {
+      "line": "76路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "支211路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安3路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "11路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "23:15",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "23:15"
+        }
+      ]
+    },
+    {
+      "line": "73路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "600路",
+      "direction": "upper",
+      "first": "07:10",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:10",
+          "last": "08:30"
+        },
+        {
+          "first": "16:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "47路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "77路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "修文1路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "290路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "71路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "大科城4路",
+      "direction": "down",
+      "first": "07:15",
+      "last": "20:15",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "20:15"
+        }
+      ]
+    },
+    {
+      "line": "43路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "48路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "231路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪402路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通车A线",
+      "direction": "down",
+      "first": "07:40",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "86路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "277路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "17:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "17:00"
+        }
+      ]
+    },
+    {
+      "line": "75路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "经开1路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "280路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "14路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "58路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "103路",
+      "direction": "down",
+      "first": "06:10",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "754路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "白云14路",
+      "direction": "down",
+      "first": "08:15",
+      "last": "16:50",
+      "segments": [
+        {
+          "first": "08:15",
+          "last": "16:50"
+        }
+      ]
+    },
+    {
+      "line": "211路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪2路",
+      "direction": "upper",
+      "first": "06:55",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:55",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "809路龙溪专线",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "13路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:50",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:50"
+        }
+      ]
+    },
+    {
+      "line": "325路",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "观山8路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "公卫中心职工车A线",
+      "direction": "down",
+      "first": "09:30",
+      "last": "16:40",
+      "segments": [
+        {
+          "first": "09:30",
+          "last": "16:40"
+        }
+      ]
+    },
+    {
+      "line": "48路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "257路",
+      "direction": "upper",
+      "first": "06:45",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:45",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "经开2路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "62路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "46路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "45路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "39路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "263路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "264路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "6路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "203路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "318路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "66路大站快车",
+      "direction": "down",
+      "first": "07:45",
+      "last": "16:50",
+      "segments": [
+        {
+          "first": "07:45",
+          "last": "16:50"
+        }
+      ]
+    },
+    {
+      "line": "66路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "乌当104路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "贵安6路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "314路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "81路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "101路快巴",
+      "direction": "down",
+      "first": "06:15",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:15",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "B259路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云6路",
+      "direction": "upper",
+      "first": "06:55",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "06:55",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "修文1路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪18路1号线",
+      "direction": "down",
+      "first": "06:10",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "中医二附院定制1号线",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "地铁2号线",
+      "direction": "down",
+      "first": "06:20",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:20",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "G2(甜蜜社区专线二)",
+      "direction": "upper",
+      "first": "07:15",
+      "last": "07:30",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "07:30"
+        }
+      ]
+    },
+    {
+      "line": "230路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "B262路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "218路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "802路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪401路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "240路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "86路",
+      "direction": "down",
+      "first": "07:15",
+      "last": "21:45",
+      "segments": [
+        {
+          "first": "07:15",
+          "last": "21:45"
+        }
+      ]
+    },
+    {
+      "line": "227路",
+      "direction": "down",
+      "first": "07:25",
+      "last": "18:55",
+      "segments": [
+        {
+          "first": "07:25",
+          "last": "18:55"
+        }
+      ]
+    },
+    {
+      "line": "18路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安5路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "307路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "23:00"
+        }
+      ]
+    },
+    {
+      "line": "花溪8路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "306路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "15路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "58路大站快车",
+      "direction": "down",
+      "first": "07:30",
+      "last": "17:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "17:30"
+        }
+      ]
+    },
+    {
+      "line": "支214路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "经开1路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇3路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "316路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "220路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "227路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "17:40",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "17:40"
+        }
+      ]
+    },
+    {
+      "line": "269路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "58路大站快车",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "17:20",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "17:20"
+        }
+      ]
+    },
+    {
+      "line": "605路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "214路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "白云16路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "乌当109路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "18:50",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:50"
+        }
+      ]
+    },
+    {
+      "line": "8路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "327路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "265路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "13路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "27路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "804路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "69路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "22:10",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "22:10"
+        }
+      ]
+    },
+    {
+      "line": "32路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:10",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:10"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通车D线",
+      "direction": "down",
+      "first": "08:15",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "08:15",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "经开18路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "600路",
+      "direction": "down",
+      "first": "07:18",
+      "last": "18:10",
+      "segments": [
+        {
+          "first": "07:18",
+          "last": "08:40"
+        },
+        {
+          "first": "16:40",
+          "last": "18:10"
+        }
+      ]
+    },
+    {
+      "line": "219路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "617路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "228路",
+      "direction": "down",
+      "first": "07:30",
+      "last": "19:50",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "19:50"
+        }
+      ]
+    },
+    {
+      "line": "230路大站快车",
+      "direction": "down",
+      "first": "07:30",
+      "last": "08:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "08:00"
+        }
+      ]
+    },
+    {
+      "line": "84路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "18路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "219路大站快车",
+      "direction": "upper",
+      "first": "07:40",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "614路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "贵轮定制专线1路",
+      "direction": "upper",
+      "first": "07:05",
+      "last": "07:15",
+      "segments": [
+        {
+          "first": "07:05",
+          "last": "07:15"
+        }
+      ]
+    },
+    {
+      "line": "40路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:30"
+        }
+      ]
+    },
+    {
+      "line": "91路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "贵安综保区环线1路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "280路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "504路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "18:30",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "18:30"
+        }
+      ]
+    },
+    {
+      "line": "花溪8路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "白云33路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "15:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "15:00"
+        }
+      ]
+    },
+    {
+      "line": "白云10路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "39路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "公卫中心职工车A线",
+      "direction": "upper",
+      "first": "07:30",
+      "last": "15:00",
+      "segments": [
+        {
+          "first": "07:30",
+          "last": "15:00"
+        }
+      ]
+    },
+    {
+      "line": "B6路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇22路",
+      "direction": "upper",
+      "first": "06:10",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "花溪26度定制专线",
+      "direction": "down",
+      "first": "08:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "08:30"
+        },
+        {
+          "first": "18:30",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "经开5路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "321路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "18:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "18:00"
+        }
+      ]
+    },
+    {
+      "line": "245路",
+      "direction": "down",
+      "first": "07:00",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "36路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "21:45",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:45"
+        }
+      ]
+    },
+    {
+      "line": "808路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "93路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "白云24路",
+      "direction": "upper",
+      "first": "07:40",
+      "last": "17:45",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "17:45"
+        }
+      ]
+    },
+    {
+      "line": "观山8路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "264路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "84路",
+      "direction": "down",
+      "first": "07:20",
+      "last": "21:50",
+      "segments": [
+        {
+          "first": "07:20",
+          "last": "21:50"
+        }
+      ]
+    },
+    {
+      "line": "乌当109路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "18:50",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "18:50"
+        }
+      ]
+    },
+    {
+      "line": "22路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "21:40",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:40"
+        }
+      ]
+    },
+    {
+      "line": "城运集团交通车A线",
+      "direction": "upper",
+      "first": "07:40",
+      "last": "17:10",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "17:10"
+        }
+      ]
+    },
+    {
+      "line": "经开7路",
+      "direction": "upper",
+      "first": "06:25",
+      "last": "21:30",
+      "segments": [
+        {
+          "first": "06:25",
+          "last": "21:30"
+        }
+      ]
+    },
+    {
+      "line": "618路",
+      "direction": "upper",
+      "first": "07:00",
+      "last": "19:00",
+      "segments": [
+        {
+          "first": "07:00",
+          "last": "19:00"
+        }
+      ]
+    },
+    {
+      "line": "216路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "清镇15路",
+      "direction": "down",
+      "first": "06:40",
+      "last": "21:20",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:20"
+        }
+      ]
+    },
+    {
+      "line": "312路",
+      "direction": "upper",
+      "first": "06:40",
+      "last": "21:00",
+      "segments": [
+        {
+          "first": "06:40",
+          "last": "21:00"
+        }
+      ]
+    },
+    {
+      "line": "239路",
+      "direction": "upper",
+      "first": "08:00",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "08:00",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "253路",
+      "direction": "down",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "79路",
+      "direction": "down",
+      "first": "07:40",
+      "last": "20:30",
+      "segments": [
+        {
+          "first": "07:40",
+          "last": "20:30"
+        }
+      ]
+    },
+    {
+      "line": "223路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "22:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "22:00"
+        }
+      ]
+    },
+    {
+      "line": "801路",
+      "direction": "upper",
+      "first": "06:30",
+      "last": "20:00",
+      "segments": [
+        {
+          "first": "06:30",
+          "last": "20:00"
+        }
+      ]
+    },
+    {
+      "line": "7路",
+      "direction": "upper",
+      "first": "06:10",
+      "last": "23:00",
+      "segments": [
+        {
+          "first": "06:10",
+          "last": "23:00"
+        }
+      ]
+    }
+  ]
+}

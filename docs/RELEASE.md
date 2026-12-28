@@ -1,0 +1,90 @@
+# 问津净途 · Android 发布检查单
+
+> 面向维护者的上线前逐项核对清单。CI（`.github/workflows/ci.yml`）只检查源码与提交，**不产出发布 APK，也不校验 Android 发布签名**。
+> 本文中的「已通过」必须指**本次正式签名产物**的实测；拿调试证书重签的测试包验证只证明代码与包结构，不证明正式签名与覆盖升级链路。
+
+## 1. 发布前硬门禁（任一未满足则不发布）
+
+| 项 | 检查方法 | 阻断条件 |
+|---|---|---|
+| 源码门禁 | `dart format --output=none --set-exit-if-changed lib test --line-length 100`（`app/`） | 非零退出 |
+| 静态分析 | `flutter analyze`（`app/`） | 任何 error / warning |
+| 单元与 Widget 测试 | `flutter test --coverage`（`app/`） | 非全绿；测试访问真实网络 |
+| 行覆盖率下限 | 统计 `app/coverage/lcov.info` | `core/` < 90%，`domain/` < 80%（`CONTRIBUTING.md` §10） |
+| 分层与红线 | CI `layering` / `redline`（或本地同正则） | `app/lib` 出现完整域名、URL 字面量、上游脚本名，或跨层 import |
+| 公开范围 | 在拟发布的干净副本中运行 `python tools/check_public.py --pipeline` | `pipeline/` 中除说明外还有其它内容，或说明缺失 |
+| 内置静态包 | `flutter test test/data/staticpack/builtin_pack_real_stats_test.dart`（`app/`） | 验签、摘要校验、导入或统计测试失败 |
+| 提交签名 | CI `signature` job / GitHub API `commit.verification.verified` | 任一合入提交未验证通过 |
+
+`build_runner` 生成后若本地 `dart format` 版本把 `app/lib/data/local/app_database.g.dart` 重排成非 100 列格式，先对该生成文件按 100 列格式化再跑格式门禁，保证本地与 CI 命令一致。
+
+## 1.1 离线数据包托管与版本清单格式（阶段二）
+
+- 离线包目录 `app/assets/staticpack/v1/` 直接原样上传到对象存储的 `/v1/` 前缀（`manifest.json`、`routes.json`、`stops.json`、`stats/*.json` 等保持相对结构不变），再在同桶或同前缀放一个 `latest.json`（内容就是喂给 `PACK_MANIFEST_URL` 的索引）：
+  ```json
+  {"version":"2026.12.26","manifestUrl":"https://你的自定义域名/v1/manifest.json"}
+  ```
+- 客户端先拉 `latest.json` 比对版本，再拉 `manifest.json` **先验 Ed25519 签名**，通过后下载其余文件并复用 `PackInstaller` 逐文件验 SHA-256 与事务导入；失败保留旧包。
+  - 索引与包文件地址要求：必须是 HTTPS 且最终请求返回 **HTTP 200**（`remote_pack_updater.dart` 只把 200 判为成功，最多跟随 3 次跳转；单文件上限 32 MB、整包上限 64 MB、单次连接/读取超时 20 秒）。`manifestUrl` 支持绝对 URL 或相对索引地址解析出的路径。
+  - 客户端只触发比较与拉取：由用户在设置页主动点「检查更新」，**启动时不自动请求远端索引**（与下文 ADR-0013 早期设想的「启动自动拉索引」不同，以实际代码为准）。
+- **一键生成上传目录与 `latest.json`（纯本地脚本，不联网、不需要对象存储密钥）**：`python tools/prepare_pack_upload.py --public-base-url https://你的分发域名`（若 `latest.json` 放在桶根 `v1/` 同级目录，也可不传 `--public-base-url` 生成相对路径 `manifestUrl`，客户端会自动按 `latest.json` 所在地址解析）。默认输出到 `.dsh-tmp/pack-upload/`（已被 `.gitignore` 忽略），其中的 `upload_manifest.json` 列出每个文件的桶内 key、Content-Type、Cache-Control 和**上传顺序（`latest.json` 必须最后传）**。改传子目录加 `--prefix mypack`。
+- 对象存储注意：**腾讯云 COS 2024-01-01 后创建的桶用默认域名不支持下载 apk/ipa**；**阿里云 OSS 2025-03-20 后新用户大陆地域默认外网域名收紧直链分发**；大陆地域绑定自定义域名必须 ICP 备案。想免备案可用**中国香港地域桶 + 绑定自定义域名（不套中国大陆 CDN 节点）**，并关闭桶的公共列举。
+
+## 2. 版本号、配置与密钥
+
+1. **版本号**：MVP 0.1.0 的 `app/pubspec.yaml` 为 `version: 0.1.0+1`，对应 `versionName=0.1.0`、`versionCode=1`。后续按 `x.y.z+n` 填写，同一渠道每个新包的构建号 `n` 必须递增。
+2. **发布配置 `config/prod.json`**：仓库当前没有提交该文件（也不应提交，`/config/**/*.json` 已被 `.gitignore` 忽略）。从 `config/dev.example.json` 复制并在本地创建 `config/prod.json`，字段含义：
+   - `TIANDITU_KEY`：发布专用天地图浏览器端 key（**可提取凭据**，不是秘密，见 `docs/MAP.md` §5.3）；
+   - `TRAFFIC_TILE_TEMPLATE` / `TRAFFIC_TILE_CREDIT`：可选路况图层，未获准授权则留空；
+   - `PACK_MANIFEST_URL`：可选远端离线包版本清单索引地址（HTTPS，JSON 形如 `{"version":"2026.12.26","manifestUrl":"https://自定义域名/v1/manifest.json"}`），留空时设置页「检查更新」禁用、状态显示「未配置更新源」；托管域名与对象存储选择见上文 §1.1 与下文「隐私与合规要点」；
+   - 上游端点不是 `--dart-define-from-file` 读取的键，不要手改端点配置生成物。
+3. **Android 发布签名**（超详细双路径教程见 [docs/RELEASE_SIGNING.md](RELEASE_SIGNING.md)）：
+   - 本机无 `app/android/key.properties` 时，Gradle 产出的 `app-release.apk` 是**未签名包**（`apksigner verify` 报 `Missing META-INF/MANIFEST.MF`），不能直接安装。
+   - 正式签名需维护者自行准备 JKS/keystore（keystore 文件本身放在仓库目录**之外**），创建已被 Git 忽略的 `app/android/key.properties`（UTF-8 无 BOM），含四项：`storeFile`、`storePassword`、`keyAlias`、`keyPassword`。`storeFile` 相对 `app/android/` 解析（Gradle `rootProject.file(...)`），建议写正斜杠绝对路径；密码不加引号、行尾不留空格。
+   - `key.properties`、keystore 文件、密钥库口令不得进入聊天、日志、截图或仓库。代理不代建、不持有签名密钥。
+4. **混淆符号备份**：每次发布用独立目录保存 `--split-debug-info` 符号文件并离线私密备份。`.gitignore` 忽略 `.dsh-tmp/` 只是不提交，**不等于已备份**；清理 `.dsh-tmp/` 前先把当版符号复制到安全位置，否则线上混淆堆栈无法还原。
+
+## 3. 正式构建命令（从 `app/` 执行）
+
+```bash
+flutter build apk --release \
+  --dart-define-from-file=../config/prod.json \
+  --obfuscate \
+  --split-debug-info=../.dsh-tmp/flutter-symbols/<发布版本标识>
+```
+
+只分发真机所需 ABI 时也可加 `--target-platform android-arm64` 减小体积，但需明确放弃 32 位 ARM 设备；默认三 ABI 包体积约 59.4 MB，`android-arm64` 单 ABI 正式签名包（内置 `2026.12.26` 包）实测约 **21.5 MB**（`22517393` 字节）。
+
+## 4. 正式产物的离线核验（不要跳）
+
+设 `APK=app/build/app/outputs/flutter-apk/app-release.apk`：
+
+1. **签名证书核对**：用 `apksigner verify --print-certs "$APK"` 确认退出码 0。首版核对维护者留存的正式证书 SHA-256 与[签名记录](../CHANGELOG.md)；后续还要与上一正式版完全一致（换证书会导致老用户无法直接覆盖升级）。
+2. **16 KB 页对齐**：用 `zipalign -c -P 16 -v 4 "$APK"` 确认 `Verification successful`。
+3. **合并后 Manifest**：`aapt dump xmltree "$APK" AndroidManifest.xml` 检查：
+   - 包名 `com.puretransit.app`、`versionCode`、`versionName` 符合本次发布；
+   - `android:allowBackup` 为 `0x0`（false）：本地收藏/对比/偏好存于未加密 SQLite，禁止 Auto Backup 上传到云端或跨机恢复；
+   - 存在 `INTERNET`、`ACCESS_COARSE_LOCATION`、`ACCESS_FINE_LOCATION`；不存在 `ACCESS_BACKGROUND_LOCATION` 与 `usesCleartextTraffic=true`。
+4. **包内敏感信息扫描**：
+   - 不得包含 `assets/flutter_assets/...` 下的 `dev.json` / `prod.json` 或 `key.properties`；
+   - 不得包含 Ed25519 私钥文件或口令字符串；
+   - 上游主机和路径的明文字节不应直接出现在 `libapp.so`（XOR 分片生效）；`TIANDITU_KEY` 字节出现在 `libapp.so` 属预期行为，不可据此宣称 key 保密。
+5. **Dart 混淆与第三方许可**：`libapp.so` 中 `StartupLoadingPage` 等业务类名已被混淆；APK 内存在 `assets/flutter_assets/NOTICES.Z`，应用内「关于 → 开源许可证」可正常打开并浏览许可证条目。
+
+## 5. 真机验收（最终正式签名包）
+
+MVP 0.1.0 是首个 Android 发行版，先验证全新安装；后续版本还须在**安装过上一正式版的真机**上做覆盖升级（不卸载、不清数据）。
+
+1. 全新安装用未装过该应用的设备执行 `adb install --no-incremental "$APK"`；覆盖升级执行 `adb install -r --no-incremental "$APK"`。两者均须输出 `Success`。升级后核对 `firstInstallTime` 不变、版本号更新，收藏与偏好保留。
+2. 冷启动连续测 4–5 次 `am start -W -n com.puretransit.app/.MainActivity`，记录 `TotalTime`，核对产品目标 `< 1.5s`（`docs/PRODUCT.md`）。注意：用 `dev.json` 测试时首屏即达，不代表用 `prod.json` 全新安装时的首次静态包导入耗时；首次安装首跑也要单独计时一次。
+3. 肉眼核对启动画面：系统启动底色与首页背景一致，无「大图标跳小图标」闪变（ADB `screencap` 可能抓不到系统 SplashScreen 窗口，不能代替肉眼）。
+4. 核心链路：收藏线路的增删、置顶与重启保留；搜索 `248`（及新线 `611`）并进入实时到站；线路详情「地图」「对比」；「关于」页打开开源许可证与 GitHub 入口；「设置 → 离线数据包」显示当前版本与方向数，配置了 `PACK_MANIFEST_URL` 时「检查更新」可点击并能返回明确状态。
+   - 注意：要测通「在线下载并替换」分支，需让远端 `latest.json` 的 `version` **严格大于**手机当前生效包版本（同版本只会返回「最新」，不会下载文件）。验证完成后检查新包导入且收藏/对比/偏好未丢失。
+5. 外观与无障碍：系统深色模式（或应用内设置深色）首屏背景为深色；开启「移除动画」后启动等待页无站点行进动画。
+6. 日志检查：`adb logcat` 中无 `FATAL EXCEPTION`、无 `Unhandled Exception`、无带完整 URL 或 token 的日志输出。
+
+## 6. 数据与权限变更声明
+
+- 本地数据库（Drift）未加密，保存收藏、对比条目、界面偏好和最近观测增量；应用无自建后端。
+- `android:allowBackup="false"` 的取舍：保护本机偏好与行程意图不被云端备份或跨机恢复到不兼容环境，代价是**卸载或清数据会永久丢失收藏与设置**，换机不会自动迁移。此取舍已写入 `PRIVACY.md`，不要改成「收藏会自动云同步」之类的误导文案。
+- 车辆状态、实时数据可用性与车号的语义仍以[数据契约](DATA-CONTRACT.md#车辆实时位置)为准，发布前若改过协议解析须确认文档先行更新（R8）。

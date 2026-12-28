@@ -1,0 +1,46 @@
+# 静态分析配置。约定见 docs/ai/CONVENTIONS.md §2.1。
+#
+# 不 include `package:flutter_lints/flutter.yaml`：该包不在本机 pub 缓存中
+# （缓存 hosted/pub.flutter-io.cn 只有 101 个包，无 flutter_lints / lints），
+# 一旦 include 会让 `flutter analyze` 直接失败。等环境可用后如需再引入，
+# 必须先确认缓存或镜像可解析，不得凭印象加。
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+  errors:
+    # 未使用的 import 视为错误，避免分层检查被噪音掩盖
+    unused_import: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+    # 测试运行器是 tools/gen_test_runners.py 生成的兼容层（见脚本头注），
+    # 不由人维护，且刻意 import `package:test/*` 里的手写替代实现：这些符号
+    # （native_sqlite.dart / runAll / registeredCount）只在
+    # tool/_testshim/package_config.json 下才存在，正式 package_config.json
+    # 解析到的是真包 test，所以静态分析必然报 URI/函数不存在。
+    # 手写 shim 本身（tool/_testshim/lib/）仍参与静态检查。
+    - tool/_testshim/runners/**
+    # Drift schema 验证器，由 `drift_dev schema generate` 从
+    # drift_schemas/*.json 生成（文件头即写 DO NOT MODIFY）。它们为每个历史
+    # 版本生成一份完整的 Table 类，`strict_raw_types` 会对其中的
+    # `TableInfo<Table, dynamic>` 报 20+ 条 info —— 那是 drift 生成器的写法，
+    # 不是本仓库代码的问题，也不该手改（下次 schema 变更会被整份覆盖）。
+    # 与上面的 runners 同理：生成物不参与人工风格检查。
+    - test/generated_migrations/**
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - unawaited_futures

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 AppColors.light.bg 一致；先由原生窗口承接，Flutter 首帧才接管。 -->
+    <color name="pt_launch_bg">#F6F7FB</color>
+</resources>

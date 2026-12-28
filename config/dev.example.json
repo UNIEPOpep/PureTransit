@@ -1,0 +1,13 @@
+{
+  "_comment": "复制为 config/dev.json 后填入真实值。",
+  "_comment_tianditu": "天地图浏览器端 key，在 https://console.tianditu.gov.cn 实名注册后申请。它会进入客户端并可被提取；不要把它当作可保密的服务端密钥，见 docs/MAP.md §5.3。",
+  "TIANDITU_KEY": "your-tianditu-browser-key-here",
+  "_comment_traffic": "可选：获准叠加天地图的贵阳透明 XYZ 路况瓦片。HTTPS 模板须含 {z}/{x}/{y} 与 {minute}（Unix 分钟），同时填署名，不写私密凭证。留空时不请求，详见 docs/MAP.md §4.3.2。",
+  "TRAFFIC_TILE_TEMPLATE": "",
+  "TRAFFIC_TILE_CREDIT": "",
+  "_comment_pack_update": "可选：离线数据包版本清单索引（JSON）的 HTTPS 地址，例如 {\"version\":\"2026.12.26\",\"manifestUrl\":\"https://你的自定义域名/v1/manifest.json\"}。留空时设置页离线包「检查更新」按钮保持禁用；非空时通过 --dart-define-from-file 注入，下载后仍走 Ed25519 验签与 SHA-256 校验。不要填大陆地域默认域名或未经备案域名。",
+  "PACK_MANIFEST_URL": "",
+  "_comment_upstream": "上游公交接口配置，由 pipeline/tools/gen_vault.dart 读取并生成 app/lib/core/endpoint/vault_data.dart。不要在代码里写完整 URL（红线 R1）。",
+  "MYGOLBS_HOST": "",
+  "MYGOLBS_PATH": ""
+}

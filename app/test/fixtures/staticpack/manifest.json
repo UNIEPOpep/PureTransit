@@ -1,0 +1,41 @@
+{
+  "version": "2026.10.31",
+  "generated_at": "2026-11-01T03:00:00Z",
+  "coverage": {
+    "from": "2026-10-01",
+    "to": "2026-10-31"
+  },
+  "files": [
+    {
+      "path": "routes.json",
+      "sha256": "62891854798f9a9f602bd290e0f71f6246721b27131bc24f5bbbd410e3147dcd",
+      "bytes": 433
+    },
+    {
+      "path": "stops.json",
+      "sha256": "d7e718203a7e6c402ad6c3cafa72f1667b79caf694e62c0c9a482d78f69e5c43",
+      "bytes": 358
+    },
+    {
+      "path": "route_stops.json",
+      "sha256": "d857102c54ef8e4339052a5608e96e1230cd281dc525ae481eab006451218166",
+      "bytes": 391
+    },
+    {
+      "path": "stats/punctuality.json",
+      "sha256": "f58e2687dcc0a5e22bf212dcc5e3da723f57b4286c685e860a52dbd6ce931e28",
+      "bytes": 2908
+    },
+    {
+      "path": "stats/attendance.json",
+      "sha256": "1601e98a21bae7f2a847399ab509ebe1ea0d64338334d70ec26c972e5f775307",
+      "bytes": 585
+    },
+    {
+      "path": "meta.json",
+      "sha256": "d7ec32af1b769219eefe018ec749307ef0a1ef8c09765e44133919e39d639f91",
+      "bytes": 420
+    }
+  ],
+  "signature": "ljQrDMrhbYBzQijuKULDTFKqNX4yIWzq0cjNKVSv2hca2E3TK9vV0slrbjXzVqcmqymw9aVDCoKPVyP5pf7AAQ=="
+}

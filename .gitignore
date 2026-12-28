@@ -1,0 +1,170 @@
+# ---- 第三方参考（不提交）----
+reference/
+# reference/ 下克隆的第三方工程本地产物（构建目录、Gradle/Kotlin 缓存等）
+reference/**/build/
+reference/**/.gradle/
+reference/**/.kotlin/
+reference/**/.dart_tool/
+reference/**/node_modules/
+
+# ---- 本地工具链（SDK / 缓存，不进版本库）----
+# 若把 Flutter / Dart SDK 放在仓库内，请放这里，避免误提交。
+# 注意：不要裸写 `tools/`（无斜杠前缀时 Git 会忽略【任意层级】名为 tools 的目录，
+# 包括需要随客户端分发的仓库根 tools/*.py）。
+# 只忽略本地自带的 SDK/工具链目录：.tools/ 已在下面声明。
+.tools/
+tools/uireverse
+
+# ---- 密钥与本地配置 ----
+# 本地密钥/配置不提交；同时覆盖 config/ 子目录。
+config/**/*.json
+config/**/*.yaml
+config/**/*.yml
+config.yaml
+config.yml
+# 示例模板保持可提交，不论放在 config/ 哪一层。
+!config/**/*.example.json
+!config/**/*.example.yaml
+!config/**/*.example.yml
+!config/example.yaml
+!config/example.yml
+# GitHub issue 表单结构配置是项目文件，不含本地凭据。
+!/.github/ISSUE_TEMPLATE/config.yml
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+.env
+.env.*
+
+# ---- 签名私钥（绝对不提交）----
+*.pem
+*.key
+
+# ---- Flutter / Dart ----
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.pub-cache/
+app/.pub/
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+app/**/ephemeral/
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/key.properties
+app/.flutter-plugins-dependencies
+**/*.g.dart.bak
+app/lib/generated_plugin_registrant.dart
+app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+# 桌面端 Flutter 工具链自动生成的插件注册文件（`flutter pub get` / `flutter build` 自动重建）
+app/linux/flutter/ephemeral/
+app/linux/flutter/generated_plugins.cmake
+app/linux/flutter/generated_plugin_registrant.cc
+app/linux/flutter/generated_plugin_registrant.h
+app/macos/Flutter/GeneratedPluginRegistrant/
+app/windows/flutter/generated_plugins.cmake
+app/windows/flutter/generated_plugin_registrant.cc
+app/windows/flutter/generated_plugin_registrant.h
+# 纯 Dart 测试 shim 生成的 runner 与本机 package_config（由 tools/gen_test_runners.py 等生成，含本机绝对路径）
+app/tool/_testshim/runners/
+app/tool/_testshim/package_config.json
+app/tool/_testshim/_logs/
+# Dart hooks 本地参数覆盖文件（本机临时配置，不提交）
+hooks.user_defines.json
+
+# ---- 公开版只分发客户端；离线数据管道因数据提供方相关要求不予公开 ----
+# 客户端使用 app/assets/staticpack/ 与内置验签公钥，不依赖此目录。
+# 忽略规则只影响尚未跟踪的文件；已被版本库跟踪的 pipeline 文件不会自动移除，
+# 维护者发布前须单独核对仓库索引与实际发布文件集。
+/pipeline/*
+!/pipeline/README.md
+
+# ---- Python 工具缓存 ----
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# ---- 数据产物 ----
+# 静态包产物按版本发布，不逐次提交（避免仓库膨胀）
+data-dist/*.json.gz
+data-dist/**/*.json.gz
+data-dist/tmp/
+data-dist/staging/
+
+# ---- 日志与临时 ----
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# ---- 本地诊断/调试产物（不含仓库内容，勿提交）----
+/PROJECT_MEMORY.md
+/artifacts/
+/ev2/
+/shots[0-9]*/
+/tmp_inspect/
+/tmp_*.py
+/nohup.out
+/*.widgets.txt
+/*.texts.txt
+/shot_rail*.png
+/rail_crop.png
+/rail2.png
+/review-audit-device.png
+.diag/
+.dsh-ops/
+.dsh-progress/
+.dsh-tmp/
+
+# ---- 操作系统 ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# ---- 测试与覆盖率 ----
+coverage/
+app/coverage/
+*.lcov
+# 沙箱内跑测试的逐 runner 输出（tools/run_app_tests.sh 每次覆盖写入）
+app/tool/_testshim/_logs/
+.pytest_cache/
+htmlcov/
+
+# ---- 构建产物（打给测试用的 APK） ----
+# `flutter build apk` 的产物在 app/build/ 已忽略；dist/ 只是拷出来方便取用，
+# 体积 50 MB+，不进仓库。
+dist/
+
+# ---- 注意 ----
+# app/lib/**/*.g.dart 是【要提交】的（Drift/Riverpod 生成物），
+# 不要加到 ignore 里，否则新克隆无法编译。

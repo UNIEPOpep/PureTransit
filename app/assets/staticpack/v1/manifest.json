@@ -1,0 +1,61 @@
+{
+  "version": "2026.12.26",
+  "generated_at": "2026-12-26T10:45:34Z",
+  "coverage": {
+    "from": "2026-12-09",
+    "to": "2026-12-09"
+  },
+  "files": [
+    {
+      "path": "routes.json",
+      "sha256": "1f15f74d52d0cd41815ccdd1a4e3f9ec822309658ee04521818c8c97a7ae7fbf",
+      "bytes": 80468
+    },
+    {
+      "path": "stops.json",
+      "sha256": "15540b5395b103b5370bb6cff1a223cf6fd3b33db25b1dbdb0be2027a1792b8c",
+      "bytes": 1953231
+    },
+    {
+      "path": "route_stops.json",
+      "sha256": "dfcb741e3df2621ac746c904767ab4afad7186fa4ff0bf6f4644c6030afd39ec",
+      "bytes": 1870071
+    },
+    {
+      "path": "polylines.json",
+      "sha256": "5a6ee58f97e5d2dabe010efa43fec8e52955ae5b67acc7f988a68910e036b373",
+      "bytes": 1040335
+    },
+    {
+      "path": "route_first_last.json",
+      "sha256": "d5e51886dc1b1b6d9f6fc7730054802912200641f57412d945471f50a2a994cf",
+      "bytes": 130232
+    },
+    {
+      "path": "metro_links.json",
+      "sha256": "bfbc17206961bc82ae6c97ec38f68a820bf29cc62bdaca160dd19e2b50ab663c",
+      "bytes": 492570
+    },
+    {
+      "path": "route_fares.json",
+      "sha256": "d26ff728430d4c39083ee3dbf9dd570ba05aff5934a800cd58622a926dc4e53f",
+      "bytes": 138662
+    },
+    {
+      "path": "stats/punctuality.json",
+      "sha256": "cd5de3b1b42f3f255aa6b3cce62b33f316af187b99a4b6c42d25f0add20cca83",
+      "bytes": 2901
+    },
+    {
+      "path": "stats/attendance.json",
+      "sha256": "e9477194d1cbf13c2355b3a4569231e0e607840e372dc87f887c08c64587fe23",
+      "bytes": 12632
+    },
+    {
+      "path": "meta.json",
+      "sha256": "0b6c5b28379a7898e458737a3b3f835aa5266f5fc3c1fb39bd3ec74d077d3b0a",
+      "bytes": 408
+    }
+  ],
+  "signature": "k8CAA+9OSbao0PFTXidrjrQBb24tGHDTKh2Kp6MUZiAIZpxNrVJl8KKYR06CwRnRJkoswB/uhma1EO3bfxjLAw=="
+}

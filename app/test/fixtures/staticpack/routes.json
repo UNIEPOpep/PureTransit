@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "id": "9001",
+      "name": "测试1路",
+      "display_name": "测试1",
+      "first_stop": "测试站A",
+      "last_stop": "测试站C",
+      "id_is_fallback": false
+    },
+    {
+      "id": "测试区间路",
+      "name": "测试区间路",
+      "display_name": "测试区间路",
+      "first_stop": null,
+      "last_stop": null,
+      "id_is_fallback": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+name: puretransit
+description: 问津净途（PureTransit），面向贵阳的实时公交查询应用。无运行时后端，数据来自掌上公交内部接口与离线静态包。
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.0
+
+# 版本号取自 `pubspec.lock`（`flutter pub get` 实际解析出的那段组合，
+# Dart 3.13.7 / Flutter 3.47.9）。改动任何一个都要先跑 `flutter pub get`
+# 让锁文件跟着变，不要只改这里——否则 `pubspec.lock` 与声明脱节，
+# 下一次 `pub get` 会静默把版本升到约束允许的最新值。
+#
+# 为什么写精确版本而不是 `^x.y.z`：
+#   - 本项目只支持 Android 单平台，依赖面窄，如实锁住比「让解析器挑」更可预测；
+#   - 上游是逆向接口，行为已经在这些具体版本上验证过，不希望某次 `pub get`
+#     把 `drift` 或 `dio` 悄悄升一个小版本而改变行为；
+#   - 要升级时改这一行 + 跑 `flutter pub get`，升级动作是显式的。
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material / Cupertino 自带控件的中文文案（日期选择、复制粘贴菜单、
+  # 「Licenses」页标题等）。没有它时系统控件一律回落到英文 ——
+  # 设置页打开「开源许可」看到的就是英文 `Licenses`。
+  # 只引入本 SDK 自带的这个包，不引入任何第三方本地化框架；
+  # 它同时把 `intl` 约束到 ^0.20.3，与锁文件里的 0.20.3 一致。
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: 3.4.3
+  riverpod_annotation: 4.0.7
+  drift: 2.35.3
+  drift_flutter: 0.3.1
+  flutter_map: 8.3.2
+  latlong2: 0.10.1
+  dio: 5.11.1
+  cryptography: 2.9.0
+  # 路由（`docs/UI-DESIGN.md` §8 第 3 步，决策见 ADR-0014）。
+  # 选 15.1.2 而不是最新的 18.1.5，唯一理由是设计文档 §8 第 3 步写明了
+  # 「确认兼容 Flutter ≥ 3.24 后写入决策记录」：18.1.5 要求 Flutter ≥ 3.44，
+  # 不满足；15.1.2 要求 Flutter ≥ 3.22 / sdk ^3.4.0，满足。
+  # 附带好处：15.1.2 只引入 `flutter_web_plugins` 一个传递依赖，18.1.5 会额外
+  # 拉进 `material_ui` / `cupertino_ui` / `flutter_localizations` 三个。
+  # 本机实际是 Flutter 3.47.9 / Dart 3.13.7，跑的是这一行实际解析出的版本。
+  go_router: 15.1.2
+  # 定位（附近标签，`docs/UI-DESIGN.md` §4.1）。只用来取当前坐标，
+  # 不引入任何地图/轨迹 SDK。精确版本理由见上方注释。
+  geolocator: 14.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # `core/` 是纯 Dart，测试用 `package:test` 而非 `package:flutter_test`
+  # （后者需要 Flutter 运行时，跑不起纯 Dart 单测）。
+  test: 1.31.1
+  build_runner: 2.16.1
+  riverpod_generator: 4.0.9
+  drift_dev: 2.35.2
+
+flutter:
+  uses-material-design: true
+
+  # 内置静态包（ADR-0013 阶段一）。必须同时列出 `stats/` 子目录 ——
+  # Flutter 的资源目录声明**不递归**，只写 `v1/` 会漏掉
+  # `v1/stats/punctuality.json` 与 `attendance.json`，症状是启动时
+  # `PACK_FILE_MISSING`，而目录里明明看得见这两个文件。
+  assets:
+    - assets/brand_launcher.png
+    - assets/project_license.txt
+    - assets/uniepopep.png
+    - assets/staticpack/v1/
+    - assets/staticpack/v1/stats/

@@ -1,0 +1,35 @@
+{
+    "name": "问津净途 · PureTransit",
+    "short_name": "问津净途",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#25216B",
+    "theme_color": "#25216B",
+    "description": "问津净途（PureTransit）· 贵阳公交线路、站点和实时到站查询。",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
