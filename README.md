@@ -15,6 +15,13 @@
   <a href="LICENSE"><img src="docs/images/readme/license.png" height="23" alt="许可：BY-NC-SA-NCA 1.0"></a>
 </p>
 
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-BY--NC--SA--NCA 1.0-blue" alt="License"></a>
+  <a href="https://github.com/UNIEPOpep/PureTransit/actions/workflows/ci.yml"><img src="https://github.com/UNIEPOpep/PureTransit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/UNIEPOpep/PureTransit"><img src="https://img.shields.io/github/stars/UNIEPOpep/PureTransit?style=social" alt="Stars"></a>
+  <img src="https://img.shields.io/badge/Flutter-%E2%89%A53.47.9-339933" alt="Flutter">
+</p>
+
 [界面预览](#界面预览) · [候车指南](docs/RIDER-GUIDE.md) · [从源码运行](#从源码运行) · [项目文档](docs/README.md)
 
 <picture>
