@@ -117,6 +117,7 @@
 
 ```sh
 python -m pip install PyYAML
+python tools/test_check_public.py
 python tools/check_public.py --docs
 python tools/check_md_links.py
 python tools/check_agent_notes.py
@@ -161,7 +162,7 @@ flutter test                        # 必须全绿
 | `redline` | 客户端明文端点、`pipeline/` 下除说明外的内容（含私钥）和非示例配置；测试 URL 仅告警 | 禁止项命中 |
 | `signature` | PR 中每个提交都有可验证的 GPG / SSH 签名 | 存在未签名或签名损坏的提交 |
 | `staticpack` | 用客户端核对内置包的签名、摘要、导入版本及统计 | 测试失败 |
-| `docs` | 公开文档、首页图片、ADR、Markdown 相对路径、Agent Note 格式、CI 结构 | 缺失或格式不符 |
+| `docs` | 公开文档、首页本地图片、ADR、Markdown 相对路径、Agent Note 格式、CI 结构 | 缺失或格式不符；外部 HTTPS 徽章不做联网检查 |
 
 **在 PR 描述中记录你实际跑过的命令与结果。** 不要把没跑过的检查写成通过。
 

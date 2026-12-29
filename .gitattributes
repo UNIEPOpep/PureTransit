@@ -1,0 +1,2 @@
+# 清单中的长度和摘要针对原始字节，检出和提交时均不得转换换行。
+/app/assets/staticpack/** -text

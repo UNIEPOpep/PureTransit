@@ -32,6 +32,9 @@
 
 ## 2. 版本号、配置与密钥
 
+以已通过检查的客户端提交为构建基线。构建机可以通过 `--dart-define-from-file` 指向受控配置文件；下文以构建环境中的相对路径为例。仅在正式构建环境提供签名配置，不要在日常开发目录长期保留发布凭据。
+发布时记录提交号、应用版本、内置包版本及每个附件的 SHA-256。APK 和压缩包作为发布附件分发，不加入源码提交。
+
 1. **版本号**：MVP 0.1.0 的 `app/pubspec.yaml` 为 `version: 0.1.0+1`，对应 `versionName=0.1.0`、`versionCode=1`。后续按 `x.y.z+n` 填写，同一渠道每个新包的构建号 `n` 必须递增。
 2. **发布配置 `config/prod.json`**：仓库当前没有提交该文件（也不应提交，`/config/**/*.json` 已被 `.gitignore` 忽略）。从 `config/dev.example.json` 复制并在本地创建 `config/prod.json`，字段含义：
    - `TIANDITU_KEY`：发布专用天地图浏览器端 key（**可提取凭据**，不是秘密，见 `docs/MAP.md` §5.3）；
