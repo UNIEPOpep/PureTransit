@@ -3,6 +3,7 @@
 import argparse
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,17 @@ def check_docs(root: Path) -> list[str]:
     if not any(rel.startswith("docs/images/readme/") for rel in images):
         errors.append("首页缺少图文预览")
     for rel in sorted(images):
+        # 外部 HTTPS 徽章不属于检出目录。离线检查不访问外站，也不保证其可用性。
+        try:
+            url = urlsplit(rel)
+            if url.scheme == "https" and url.hostname and not any(c.isspace() for c in url.netloc):
+                continue
+        except ValueError:
+            errors.append(f"首页图片地址无效：{rel}")
+            continue
+        if url.scheme or url.netloc or rel.startswith(("/", "\\")):
+            errors.append(f"首页图片地址无效：{rel}")
+            continue
         path = root / rel
         if not path.resolve().is_relative_to(root) or not path.is_file() or not path.stat().st_size:
             errors.append(f"首页图片无效：{rel}")

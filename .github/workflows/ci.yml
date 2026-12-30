@@ -303,6 +303,9 @@ jobs:
       - name: 安装工作流校验依赖
         run: python3 -m pip install PyYAML
 
+      - name: 首页图片检查离线回归
+        run: python3 tools/test_check_public.py
+
       - name: 公开文档、首页图片与 ADR
         run: python3 tools/check_public.py --docs
 

@@ -98,11 +98,10 @@ __pycache__/
 .ruff_cache/
 
 # ---- 数据产物 ----
-# 静态包产物按版本发布，不逐次提交（避免仓库膨胀）
-data-dist/*.json.gz
-data-dist/**/*.json.gz
-data-dist/tmp/
-data-dist/staging/
+# 只提交审核过的内置包文件；本机候选目录和发布附件不进源码仓库。
+/data-dist/
+/puretransit-release-*.apk
+/app/assets/staticpack-*.zip
 
 # ---- 日志与临时 ----
 *.log
