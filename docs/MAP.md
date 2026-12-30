@@ -640,7 +640,7 @@ const tiandituKey = String.fromEnvironment('TIANDITU_KEY');
 使用不同的符号目录（从 `app/` 执行）：
 
 ```bash
-flutter build apk --release \
+flutter build apk --release --target-platform android-arm64 \
   --dart-define-from-file=../config/prod.json \
   --obfuscate \
   --split-debug-info=../.dsh-tmp/flutter-symbols/0.1.0+1

@@ -23,6 +23,7 @@ void main() {
     expect(line, isNotNull, reason: 'pubspec.yaml 必须有 version: 行');
 
     final String version = line!.substring('version:'.length).trim();
+    expect(version, matches(RegExp(r'^\d+\.\d+\.\d+$')), reason: '版本名不得带 Android 版本码');
     expect(
       kAppVersion,
       version,

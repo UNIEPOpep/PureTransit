@@ -50,8 +50,8 @@
 
 Android 是唯一由维护者持续开发、测试、发版的平台。[MVP 0.1.0](CHANGELOG.md) 仅支持贵州省贵阳市。
 
-- **下载**：在本项目的 GitHub Releases 中选择 `0.1.0`，从附件（Assets）下载 `.apk`，不要把源码压缩包当作安装包。
-- **版本**：应用包名 `com.puretransit.app`，版本 `0.1.0`，构建号 `1`。内置离线包的 `2026.12.26` 是数据版本，不是应用版本。
+- **下载**：正式 APK 面向支持 `arm64-v8a` 的 Android 设备。在本项目 GitHub Releases 选择最新正式版，从附件（Assets）下载 `.apk`，不要把源码压缩包当作安装包。
+- **版本**：应用包名 `com.puretransit.app`。首版 `0.1.0` 的构建号为 `1`；`0.1.1` 的构建号为 `2`，设置中可[检查应用更新](docs/RIDER-GUIDE.md#更新应用)。内置离线包的 `2026.12.26` 是数据版本，不是应用版本。
 - **签名**：可用 `apksigner verify --print-certs 文件名.apk` 检查签名。签名验证失败，或证书 SHA-256 与[正式签名记录](CHANGELOG.md)不符时，请勿安装。
 - 最低和目标 SDK 跟随 Flutter Gradle 插件的 `minSdkVersion` 和 `targetSdkVersion`，以本次构建的合并清单为准，见 [Android 构建配置](app/android/app/build.gradle.kts)。
 - 测试机型为维护者自用设备。
@@ -60,8 +60,8 @@ Android 是唯一由维护者持续开发、测试、发版的平台。[MVP 0.1.
 
 日常验收使用 debug 构建和默认调试签名，无需准备发布密钥。release 构建不会自动使用调试签名。
 
-- 构建机没有 `app/android/key.properties` 时，release 生成未签名产物。未签名 APK 不能直接安装或分发。
-- 需要由 Gradle 签名时，由维护者在构建机上提供 UTF-8（无 BOM）编码的 `app/android/key.properties`。`storeFile` 指向已有的密钥库，使用绝对路径或相对 `app/android/` 的路径，Windows 路径必须用正斜杠。另需填写 `storePassword`、`keyAlias`、`keyPassword`。配置文件存在时，缺项或空白值会导致 Gradle 配置失败，影响所有构建类型。建库完整教程见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md)。
+- 构建机既未通过环境变量 `PURETRANSIT_SIGNING_PROPERTIES` 指定外部签名配置，也没有 `app/android/key.properties` 时，release 生成未签名产物。未签名 APK 不能直接安装或分发。
+- 需要由 Gradle 签名时，由维护者在构建机上提供 UTF-8（无 BOM）编码的 `app/android/key.properties`。`storeFile` 指向已有的密钥库，使用绝对路径或相对签名配置文件所在目录的路径，Windows 路径必须用正斜杠。另需填写 `storePassword`、`keyAlias`、`keyPassword`。配置文件存在时，缺项或空白值会导致 Gradle 配置失败，影响所有构建类型。建库完整教程见 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md)。
 - `AndroidManifest.xml` 已设 `android:allowBackup="false"`：卸载应用、清除存储或换机均不会从云备份恢复收藏与偏好。若签名不一致，请先核对安装包来源，不要直接卸载。
 - 配置和密钥库不得提交。调试签名、Git 提交签名和静态包签名均不能代替应用发布签名。发布前由维护者核验最终 APK 的签名证书与 16 KB 页对齐（`apksigner verify --print-certs` 与 `zipalign -c -P 16 -v 4`）。首版验证全新安装，后续版本还要验证能从上一正式版覆盖升级。
 

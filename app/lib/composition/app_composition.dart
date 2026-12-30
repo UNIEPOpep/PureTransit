@@ -12,6 +12,9 @@
 //
 // 本文件不 import `flutter/*`：装配是纯 Dart，可以被单元测试直接驱动。
 
+import '../data/app_update/android_app_update.dart';
+import '../data/app_update/app_update_client.dart';
+import '../domain/repositories/app_update_port.dart';
 import '../data/local/app_database.dart' as db;
 import '../data/local/catalog_dao.dart';
 import '../domain/entities/metro_link.dart';
@@ -66,6 +69,7 @@ final class AppDependencies {
     required this.location,
     required this.activePackVersion,
     required this.packUpdater,
+    required this.appUpdater,
   });
 
   final db.AppDatabase database;
@@ -122,6 +126,7 @@ final class AppDependencies {
 
   /// 远端离线包更新端口（`data/staticpack/remote_pack_updater.dart` 实现）。
   final PackUpdatePort packUpdater;
+  final AppUpdatePort appUpdater;
 
   /// 上游客户端。只在本文件里流转，不外露给 `features/`（R3）。
   final MygolbsClient client;
@@ -217,6 +222,7 @@ Future<AppDependencies> composeApp({db.AppDatabase? database}) async {
     searchHistory: searchHistory,
     client: client,
     activePackVersion: activeVersion,
+    appUpdater: AppUpdateClient(platform: const AndroidAppUpdate()),
     packUpdater: RemotePackUpdater(database: opened, indexUrl: packManifestUrlDefine),
   );
 }

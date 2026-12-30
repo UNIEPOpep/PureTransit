@@ -10,6 +10,17 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val updates by lazy { AppUpdateInstaller(this) }
+
+    override fun onResume() {
+        super.onResume()
+        updates.foreground = true
+    }
+
+    override fun onPause() {
+        updates.foreground = false
+        super.onPause()
+    }
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "puretransit/app")
@@ -17,6 +28,9 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "openGitHub" -> result.success(openGitHub(call.arguments as? String))
                     "runtimeInfo" -> result.success(runtimeInfo())
+                    "appUpdateDirectory" -> result.success(updates.cachePath())
+                    "openAppInstallSettings" -> result.success(updates.openSettings())
+                    "installAppUpdate" -> updates.install(call.arguments, result)
                     else -> result.notImplemented()
                 }
             }
@@ -62,12 +76,7 @@ class MainActivity : FlutterActivity() {
         Build.SUPPORTED_ABIS.firstOrNull()?.let { fields["abi"] = it }
         try {
             val info = packageManager.getPackageInfo(packageName, 0)
-            val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                info.longVersionCode
-            } else {
-                info.versionCode.toLong()
-            }
-            info.versionName?.takeIf { it.isNotBlank() }?.let { fields["version"] = "$it+$code" }
+            info.versionName?.takeIf { it.isNotBlank() }?.let { fields["version"] = it }
         } catch (_: PackageManager.NameNotFoundException) {
             // 缺版本时页面明确标注内置版本，其余字段仍可复制。
         }

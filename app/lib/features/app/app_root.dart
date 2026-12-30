@@ -54,6 +54,7 @@ import '../favorites/favorites_controller.dart';
 import '../../domain/usecases/toggle_favorite.dart';
 import '../favorites/favorites_sort_hint.dart';
 import '../settings/dark_map_filter_controller.dart';
+import '../shared/app_update_controller.dart';
 import '../settings/pack_update_controller.dart';
 import '../../domain/entities/compare_route.dart';
 
@@ -85,7 +86,16 @@ class AppRoot extends StatefulWidget {
   State<AppRoot> createState() => _AppRootState();
 }
 
-class _AppRootState extends State<AppRoot> {
+class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_pages.appUpdate?.resume());
+    } else {
+      _pages.appUpdate?.pause();
+    }
+  }
+
   /// 启动状态机兼 `refreshListenable`。
   final BootstrapStatus _bootstrap = BootstrapStatus();
 
@@ -119,7 +129,22 @@ class _AppRootState extends State<AppRoot> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pages = _LivePages(
+      onUpdate: (version) {
+        final messenger = _messengerKey.currentState;
+        if (!mounted ||
+            messenger == null ||
+            _router.routeInformationProvider.value.uri.path != TransitRouter.home)
+          return;
+        BusToast.showThrough(
+          messenger,
+          '发现新版本 $version',
+          duration: const Duration(seconds: 6),
+          actionLabel: '查看更新',
+          onAction: () => _pages._go(TransitRouter.settings),
+        );
+      },
       showToast: (String message) {
         final ScaffoldMessengerState? messenger = _messengerKey.currentState;
         // 首帧之前还没有 messenger：此时没有能承载提示的界面，静默丢弃
@@ -249,6 +274,11 @@ class _AppRootState extends State<AppRoot> {
       // 会让 `MaterialApp.themeMode` 跟上，失败则由设置页如实显示。
       unawaited(_theme.load());
       _bootstrap.markReady();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+          unawaited(_pages.appUpdate?.resume());
+        }
+      });
       // ETA 在首帧之后才取（`docs/UI-DESIGN.md` §5 的冷启动顺序）。放这里而
       // 不是 `composeApp()`：那条链路上多等一个网络往返，首页就晚那么多出现。
       // 失败由 `FavoritesController` 自己折进每条收藏的状态，不会冒到这里。
@@ -285,6 +315,7 @@ class _AppRootState extends State<AppRoot> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
     _pages.disposeControllers();
     _theme.dispose();
@@ -332,7 +363,9 @@ class _AppRootState extends State<AppRoot> {
 /// 所以「先建路由表、后填依赖」是安全的 —— 但必须保证依赖没填时不会被调，
 /// 这一点由 `opening` 阶段的启动页兜住（见 [TransitRouter.build]）。
 final class _LivePages implements RouterPages {
-  _LivePages({required this.showToast});
+  _LivePages({required this.showToast, required this.onUpdate});
+  final void Function(String) onUpdate;
+  AppUpdateController? appUpdate;
 
   /// 弹一条短提示。由 `_AppRootState` 注入 —— 这里没有 `BuildContext`。
   final void Function(String message) showToast;
@@ -378,6 +411,12 @@ final class _LivePages implements RouterPages {
     _darkMap.bindPreferences(deps.preferences);
     unawaited(_darkMap.load());
     _packUpdate?.dispose();
+    appUpdate?.dispose();
+    appUpdate = AppUpdateController(
+      port: deps.appUpdater,
+      preferences: deps.preferences,
+      onAvailable: onUpdate,
+    );
     _packUpdate = PackUpdateController(
       port: deps.packUpdater,
       onInstalled: () => _reloadCatalog(deps),
@@ -457,6 +496,8 @@ final class _LivePages implements RouterPages {
     _darkMap.dispose();
     _packUpdate?.dispose();
     _packUpdate = null;
+    appUpdate?.dispose();
+    appUpdate = null;
   }
 
   void attachRouter(GoRouter router) => _router = router;
@@ -856,6 +897,7 @@ final class _LivePages implements RouterPages {
       onOpenStats: () => _go(TransitRouter.stats),
       onOpenAbout: () => _go(TransitRouter.about),
       packUpdate: _packUpdate,
+      appUpdate: appUpdate,
     );
   }
 

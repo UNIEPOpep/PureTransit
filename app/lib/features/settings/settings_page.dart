@@ -15,6 +15,8 @@ import '../../core/app_info.dart';
 // 与 `route_detail_page.dart` 同一处理方式：hide 掉再用 `ds.` 前缀取。
 import '../../design_system/design_system.dart' hide Size;
 import '../../design_system/design_system.dart' as ds show Size;
+import 'app_update_card.dart';
+import '../shared/app_update_controller.dart';
 import 'dark_map_filter_controller.dart';
 import 'pack_update_controller.dart';
 import 'theme_mode_controller.dart';
@@ -33,6 +35,7 @@ class SettingsPage extends StatelessWidget {
     this.onOpenStats,
     this.onOpenAbout,
     this.packUpdate,
+    this.appUpdate,
     super.key,
   });
 
@@ -55,6 +58,7 @@ class SettingsPage extends StatelessWidget {
 
   /// 离线包在线检查更新控制器（ADR-0013 阶段二）。为 `null` 表示宿主未接入远端来源。
   final PackUpdateController? packUpdate;
+  final AppUpdateController? appUpdate;
 
   static const List<ThemeMode> _themeOptions = <ThemeMode>[
     ThemeMode.system,
@@ -91,6 +95,11 @@ class SettingsPage extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: AppSpacing.md),
                   child: BusBanner(message: '没能读写本机偏好：${failure.message}', tone: Tone.warn),
                 ),
+              if (appUpdate case final updater?) ...[
+                const _SectionLabel('应用更新'),
+                AppUpdateCard(controller: updater),
+                const SizedBox(height: AppSpacing.xl),
+              ],
               const _SectionLabel('外观'),
               BusCard(
                 body: Column(

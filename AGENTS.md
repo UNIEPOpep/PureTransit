@@ -194,7 +194,7 @@ PureTransit/                      # 逻辑根目录，实际路径以当前工�
 | 覆盖率 | `flutter test --coverage` | `app/` |
 | 运行 | `flutter run --dart-define-from-file=../config/dev.json` | `app/` |
 | 打 debug APK（**验收一律用它**） | `flutter build apk --debug --dart-define-from-file=../config/dev.json` | `app/` |
-| 打 release APK | `flutter build apk --release --dart-define-from-file=../config/prod.json --obfuscate --split-debug-info=../.dsh-tmp/flutter-symbols/0.1.0+1` | `app/` |
+| 打 release APK（ARM64） | `flutter build apk --release --target-platform android-arm64 --dart-define-from-file=../config/prod.json --obfuscate --split-debug-info=../.dsh-tmp/flutter-symbols/0.1.1-arm64` | `app/` |
 | 校验内置包 | `flutter test test/data/staticpack/builtin_pack_real_stats_test.dart` | `app/` |
 | 离线包上传目录与 `latest.json` 生成（纯本地） | `python tools/prepare_pack_upload.py --public-base-url https://你的分发域名` | 仓库根 |
 
@@ -204,7 +204,7 @@ PureTransit/                      # 逻辑根目录，实际路径以当前工�
 
 `dart format` 的行宽是 **100**，不是 Dart 默认的 80。忘了加 `--line-length 100` 会产生与 CI 不一致的结果。
 
-Android release 命令中的 `0.1.0+1` 是示例发布标识；每个发布版本必须使用
+Android release 命令中的 `0.1.1-arm64` 是符号目录示例，**不是版本名**；每次重打都必须使用
 独立符号目录。Flutter 混淆只提高 Dart 符号的静态阅读成本，不会加密构建
 注入值或阻止运行时提取。符号文件应按版本私密备份，不提交、不放入公开产物。
 
@@ -213,11 +213,16 @@ Android release 命令中的 `0.1.0+1` 是示例发布标识；每个发布版�
 不要把文件擅自移到工作区外。**严禁把 `flutter clean` 当作日常清理手段反复执行而不核对
 `PUB_CACHE`**；清理构建产物前确认 `--split-debug-info` 符号已备份。
 
+| 收尾规则 | 核对方式 |
+|---|---|
+| 正式交付沿用 ARM64 单架构，包体小于 30 MB | [清单工具](tools/prepare_app_update.py)校验架构和大小；用[回归测试](tools/test_prepare_app_update.py)复核 |
+| 每次开发验收后清掉本次可再生成的产物，包括 debug 包、重复 APK、构建与测试缓存、临时日志及脚本 | 先核对实际路径、跟踪状态和符号备份，清理后复查成品摘要与源码差异。保留最终交付件、不可复现的符号、配置和用户文件；不跟随链接、不清全局缓存 |
+
 Android 应用标识（`applicationId` / `namespace`）为 `com.puretransit.app`，应用显示名为「问津净途」；
 `minSdkVersion` / `targetSdkVersion` 跟随 Flutter Gradle 插件（当前实测 `minSdk=24`、`targetSdk=36`）。
 `AndroidManifest.xml` 已设 `android:allowBackup="false"`（卸载会永久清空收藏与偏好，不做云端备份）。
-`app/android/app/build.gradle.kts` 在存在 `app/android/key.properties` 时用其指定的 `release` 签名配置；
-文件不存在时 release 产未签名包，**不会退回 debug 签名**。
+Android 正式构建默认读取 `app/android/key.properties`，隔离构建可按[发布配置说明](docs/RELEASE.md#2-版本号配置与密钥)指定受控外部配置。
+未提供配置时 release 产未签名包，**不会退回 debug 签名**。
 
 ---
 

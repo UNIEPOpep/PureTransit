@@ -97,7 +97,9 @@
 | `features/settings/` | 设置（外观 / 离线包 / 关于页入口）与主题模式持久化 | 已落地（第 7 步） |
 | `router/` | 路由表、启动重定向、URL 参数解析（见 §2.5） | 已落地 |
 
-`features/shared/project_actions.dart` 供线路反馈与关于页共用。`puretransit/app` 平台通道只承接两个 GitHub 目标的外部浏览器分发和本机版本、设备类别读取；不请求 GitHub API，不把运行环境附到外链上。剪贴板使用 Flutter SDK，由用户主动触发。
+`features/shared/project_actions.dart` 供线路反馈与关于页共用。`puretransit/app` 平台通道承接两个固定 GitHub 页面的外部浏览器分发、本机版本与设备类别读取，以及应用更新的缓存目录、来源授权和系统安装交接。剪贴板由用户主动触发，不把运行环境附到外链上。
+
+应用更新独立于离线包。组合根注入 `AppUpdatePort`，首页就绪后和恢复前台时由 `AppUpdateController` 读取本地偏好 `appUpdate.auto`、`appUpdate.lastAttempt`，控制自动检查间隔。`data/app_update` 优先请求项目静态清单，失败才访问 GitHub Releases API；下载只取指定版本的 APK，切源重置进度，读取过程限制大小并计算摘要。Android 在工作线程重新核对私有缓存文件的摘要、应用标识、版本及证书，前台才交给系统安装器。见[分发约定](RELEASE.md#应用版本与更新清单)。
 
 **`features/app/` 为什么存在**：数据库打开、组合根装配都是**可能失败**的异步操作，
 而 `main()` 里 `runApp()` 之前不能 `await`（会白屏且没有失败态可显示）。所以

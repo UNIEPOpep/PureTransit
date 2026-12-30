@@ -6,6 +6,8 @@
          （系统直接拒连），极难从现象反推原因。本项目的核心功能全在上游接口
          与天地图瓦片上，release 包没有它等于废包。 -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 仅用于用户主动下载并确认的应用自身更新，安装由系统完成。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <!-- 前台定位供附近站点查询（CMD=106）和地图蓝点共用。
          同时声明粗略与精确定位，供用户在支持的系统上选择授权精度。
          应用按中等精度单次取点，不申请后台定位。 -->
@@ -20,6 +22,15 @@
              显式关闭 allowBackup，避免 Android Auto Backup 把本地库上传到用户
              Google/厂商云空间，或在换机/恢复时把旧缓存恢复到新环境。卸载重装
              会清空收藏与设置，已在 PRIVACY.md 明示。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/app_update_paths" />
+        </provider>
         <activity
             android:name=".MainActivity"
             android:exported="true"

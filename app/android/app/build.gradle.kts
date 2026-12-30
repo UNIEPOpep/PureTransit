@@ -7,7 +7,13 @@ plugins {
 }
 
 // 由维护者在构建机上提供。缺少配置时保留未签名产物，不借用调试签名。
-val signingPropertiesFile = rootProject.file("key.properties")
+// 发布机可在构建进程内指定外部配置，避免将凭据复制到源码检出目录。
+val externalSigningFile = providers.environmentVariable("PURETRANSIT_SIGNING_PROPERTIES")
+    .orNull?.takeIf { it.isNotBlank() }
+val signingPropertiesFile = rootProject.file(externalSigningFile ?: "key.properties")
+if (externalSigningFile != null && !signingPropertiesFile.isFile) {
+    error("指定的 Android 签名配置不可用")
+}
 val releaseProperties = if (signingPropertiesFile.isFile) {
     Properties().apply {
         signingPropertiesFile.inputStream().bufferedReader(Charsets.UTF_8).use { load(it) }
@@ -30,11 +36,8 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
-        versionCode = flutter.versionCode
+        // 公开版本名只含三段数字；Android 覆盖安装所需的整数码独立递增。
+        versionCode = 2
         versionName = flutter.versionName
     }
 
@@ -44,7 +47,7 @@ android {
                 ?.takeIf { it.isNotBlank() } ?: error("key.properties 缺少有效的 $name")
 
             create("release") {
-                storeFile = rootProject.file(requiredValue("storeFile"))
+                storeFile = signingPropertiesFile.parentFile.resolve(requiredValue("storeFile"))
                 storePassword = requiredValue("storePassword")
                 keyAlias = requiredValue("keyAlias")
                 keyPassword = requiredValue("keyPassword")

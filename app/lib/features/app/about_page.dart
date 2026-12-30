@@ -27,7 +27,8 @@ class _AboutPageState extends State<AboutPage> {
           future: _runtime,
           builder: (context, snapshot) {
             final info = snapshot.data;
-            final version = info?['version'] ?? '$kAppVersion（内置版本）';
+            // 兼容旧平台通道返回的“版本名+内部版本码”，二者不合并展示。
+            final version = info?['version']?.split('+').first ?? '$kAppVersion（内置版本）';
             final loading = snapshot.connectionState != ConnectionState.done;
             final preview = [
               '$kAppName $version',
