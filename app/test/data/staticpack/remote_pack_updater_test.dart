@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puretransit/core/error/error_codes.dart';
@@ -18,6 +19,9 @@ import 'package:puretransit/data/staticpack/pack_installer.dart';
 import 'package:puretransit/data/staticpack/pack_verifier.dart';
 import 'package:puretransit/data/staticpack/remote_pack_updater.dart';
 import 'package:puretransit/domain/repositories/pack_update_port.dart';
+import 'package:puretransit/features/settings/pack_update_controller.dart';
+import 'package:puretransit/data/local/preferences_dao.dart';
+import 'package:puretransit/core/time/clock.dart';
 
 final Directory _fixtureDir = Directory('test/fixtures/staticpack');
 
@@ -41,7 +45,7 @@ final class _FakeGetter implements RemoteBytesGetter {
   final List<String> requested = <String>[];
 
   @override
-  Future<RemoteGetResponse> get(Uri uri) async {
+  Future<RemoteGetResponse> get(Uri uri, {int maxBytes = maxRemoteFileBytes}) async {
     final String url = uri.toString();
     requested.add(url);
     final int status = statuses[url] ?? (routes.containsKey(url) ? 200 : 404);
@@ -49,7 +53,75 @@ final class _FakeGetter implements RemoteBytesGetter {
   }
 }
 
+final class _Responses implements HttpClientAdapter {
+  _Responses(this.replies);
+  final List<ResponseBody> replies;
+  final requested = <RequestOptions>[];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? data,
+    Future<void>? cancel,
+  ) async {
+    requested.add(options);
+    return replies.removeAt(0);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
 void main() {
+  test('数据包传输只逐跳跟随 HTTPS，拒绝降级并停止读取超限响应', () async {
+    final uri = Uri.https('example.invalid', '/index');
+    final adapter = _Responses([
+      ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          'location': ['/next'],
+        },
+      ),
+      ResponseBody.fromString('ok', 200),
+      ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          'location': [uri.replace(scheme: 'http').toString()],
+        },
+      ),
+    ]);
+    final dio = Dio()..httpClientAdapter = adapter;
+    final getter = DioRemoteBytesGetter(dio: dio);
+    final reply = await getter.get(uri);
+    expect(utf8.decode(reply.body), 'ok');
+    expect(adapter.requested, hasLength(2));
+    expect(adapter.requested.last.uri.path, '/next');
+    expect(adapter.requested.every((r) => !r.followRedirects), isTrue);
+    await expectLater(getter.get(uri), throwsA(isA<Failure>()));
+    expect(adapter.requested, hasLength(3));
+    expect(adapter.requested.every((r) => r.uri.scheme == 'https'), isTrue);
+    dio.close(force: true);
+  });
+
+  test('自动请求没有长度头时也按预算中止，不消费后续字节', () async {
+    var readTooFar = false;
+    Stream<Uint8List> body() async* {
+      yield Uint8List(3);
+      yield Uint8List(1);
+      readTooFar = true;
+      yield Uint8List(1);
+    }
+
+    final dio = Dio()..httpClientAdapter = _Responses([ResponseBody(body(), 200)]);
+    await expectLater(
+      DioRemoteBytesGetter(dio: dio).get(Uri.https('example.invalid', '/file'), maxBytes: 3),
+      throwsA(isA<Failure>()),
+    );
+    expect(readTooFar, isFalse);
+    dio.close(force: true);
+  });
   late AppDatabase database;
 
   setUp(() {
@@ -146,7 +218,80 @@ void main() {
     final PackUpdateResult result = await updater.checkAndInstall();
     expect(result, isA<PackUpdateInstalled>());
     expect((result as PackUpdateInstalled).version, fixtureVersion);
+    // 样本含两条线路，只有一个方向有站序；设置页显示的是方向数。
+    expect(result.routeCount, 1);
     expect(await activePackVersion(database), fixtureVersion);
+  });
+
+  test('自动入口通过真实验签与事务导入，重建控制器后仍限频且保留其他偏好', () async {
+    final files = _loadPackFiles();
+    final store = PreferencesDao(database);
+    await store.write('theme.mode', 'dark');
+    await store.write('appUpdate.auto', 'false');
+    final base = Uri.https('example.invalid', '/packs/');
+    final index = base.resolve('latest.json').toString();
+    final getter = _FakeGetter();
+    getter.routes[index] = Uint8List.fromList(
+      utf8.encode(jsonEncode({'version': '2026.10.31', 'manifestUrl': 'manifest.json'})),
+    );
+    files.forEach((name, bytes) => getter.routes[base.resolve(name).toString()] = bytes);
+    final pub = File('${_fixtureDir.path}/test-pack.pub').readAsStringSync().trim();
+    final updater = RemotePackUpdater(
+      database: database,
+      indexUrl: index,
+      getter: getter,
+      verifier: Ed25519Verifier(publicKeyBase64: pub),
+    );
+    final clock = FakeClock();
+    final c = PackUpdateController(port: updater, preferences: store, clock: clock);
+    await c.resume();
+    expect(c.installed?.version, '2026.10.31');
+    expect(await activePackVersion(database), '2026.10.31');
+    expect(await store.read('theme.mode'), 'dark');
+    expect(await store.read('appUpdate.auto'), 'false');
+    expect(getter.requested.first, index);
+    c.dispose();
+    getter.requested.clear();
+    final restarted = PackUpdateController(port: updater, preferences: store, clock: clock);
+    await restarted.resume();
+    expect(getter.requested, isEmpty);
+    clock.advance(const Duration(hours: 24));
+    await restarted.resume();
+    expect(getter.requested, [index]);
+    expect(restarted.statusLabel, contains('最新'));
+    restarted.dispose();
+  });
+
+  test('索引宣称新版但签名清单仍是旧版，不能重装或降级', () async {
+    final files = _loadPackFiles();
+    final verifier = Ed25519Verifier(
+      publicKeyBase64: File('${_fixtureDir.path}/test-pack.pub').readAsStringSync().trim(),
+    );
+    final installed = await PackInstaller(
+      database: database,
+      verifier: verifier,
+    ).install(MemoryPackSource(files));
+    expect(installed.installed, isTrue);
+    final oldVersion = await activePackVersion(database);
+    final base = Uri.https('example.invalid', '/data/');
+    final index = base.resolve('latest.json').toString();
+    final getter = _FakeGetter();
+    files.forEach((name, bytes) => getter.routes[base.resolve(name).toString()] = bytes);
+    final updater = RemotePackUpdater(
+      database: database,
+      indexUrl: index,
+      getter: getter,
+      verifier: verifier,
+    );
+    for (final version in ['2999.12.31', '无法比较']) {
+      getter.requested.clear();
+      getter.routes[index] = Uint8List.fromList(
+        utf8.encode(jsonEncode({'version': version, 'manifestUrl': 'manifest.json'})),
+      );
+      expect(await updater.checkAndInstall(), isA<PackUpdateFailed>(), reason: version);
+      expect(getter.requested.length, lessThanOrEqualTo(2));
+      expect(await activePackVersion(database), oldVersion);
+    }
   });
 
   test('签名无效的远端包在下载数据文件前就被拒绝，旧包保留', () async {

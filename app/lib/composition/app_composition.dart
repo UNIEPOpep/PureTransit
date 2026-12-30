@@ -89,12 +89,18 @@ final class AppDependencies {
   /// 与 [catalog] 一样在装配阶段一次读完（`metro_links.json` 只有几千行），
   /// 避免线路详情页构造时挂一串异步查询。空表 = 这一版包没有接驳数据，轨线
   /// 不画换乘标志（R2）。
-  final Map<(String, String), Map<int, List<MetroLink>>> metroLinks;
+  Map<(String, String), Map<int, List<MetroLink>>> metroLinks;
   final FavoritesComposition favorites;
 
   /// 重读当前生效包对应的目录快照与地铁接驳索引（远端包导入成功后调用）。
   Future<void> reloadCatalog() async {
-    catalog = await catalogDao.loadDirections();
+    final next = await catalogDao.loadDirections();
+    final links = await catalogDao.loadAllMetroLinks();
+    final version = await catalogDao.activePackVersion();
+    // 三项都成功才换内存快照，避免新版本号搭配旧线路或旧接驳。
+    catalog = next;
+    metroLinks = links;
+    activePackVersion = version;
   }
 
   final RouteSearchController search;

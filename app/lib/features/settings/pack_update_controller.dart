@@ -1,67 +1,143 @@
-// 设置页「离线数据包 · 检查更新」的状态机（ADR-0013 阶段二 / UI-DESIGN §4.7）。
-//
-// 只接收 `domain/repositories/pack_update_port.dart` 端口，不 import `data/`（R3）。
-// 状态必须一一对应 UI-DESIGN §4.7 的四态：
-//   1. 未配置版本清单来源 → 按钮禁用、状态「未检查」；
-//   2. 正在检查/下载       → 按钮防连点、状态「正在检查…」；
-//   3. 成功或已是最新     → 状态「最新（当前版本）」或「已更新到 X 版」；
-//   4. 失败               → 状态如实写失败原因 +「旧包仍可用」，绝不写「最新」。
-
+// 手动与前台自动更新共用一个下载和事务导入入口，不启动后台定时任务。
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 
+import '../../core/time/clock.dart';
 import '../../domain/repositories/pack_update_port.dart';
+import '../../domain/repositories/preferences_repository.dart';
 
 class PackUpdateController extends ChangeNotifier {
-  PackUpdateController({required this.port, this.onInstalled});
+  PackUpdateController({
+    required this.port,
+    this.onInstalled,
+    this.preferences,
+    this.clock = const SystemClock(),
+  });
 
   final PackUpdatePort port;
-
-  /// 新包成功导入后的回调（组合根用来重读目录索引并通知其它页面刷新）。
   final Future<void> Function()? onInstalled;
+  final PreferencesRepository? preferences;
+  final Clock clock;
+  static const _autoKey = 'packUpdate.auto';
+  static const _timeKey = 'packUpdate.lastAttempt';
 
   bool _busy = false;
+  bool _resuming = false;
+  int _attempt = 0;
+  bool _saving = false;
+  bool _active = false;
+  bool _disposed = false;
+  bool _automatic = true;
+  bool _loaded = false;
   String? _statusText;
+  String? _preferenceError;
+  DateTime? _lastAttempt;
+  PackUpdateInstalled? _installed;
 
   bool get busy => _busy;
   bool get isConfigured => port.isConfigured;
-
-  /// 按钮右侧的「状态：…」文案（不含「状态：」前缀）。
+  bool get automatic => _automatic;
+  bool get canToggle => _loaded && !_saving && isConfigured;
+  String? get preferenceError => _preferenceError;
+  PackUpdateInstalled? get installed => _installed;
   String get statusLabel => _statusText ?? (isConfigured ? '未检查' : '未配置更新源');
+  String? get note => isConfigured ? null : '当前构建没有配置离线数据包更新地址，暂时无法检查更新。离线包随 App 版本内置更新。';
 
-  /// 卡片底部的补充说明；`null` 表示无需额外解释（如更新成功或已最新）。
-  String? get note {
-    if (!isConfigured) {
-      return '当前构建没有配置离线数据包更新地址，暂时无法检查更新。离线包随 App 版本内置更新。';
-    }
-    return null;
+  void _notify() {
+    if (!_disposed) notifyListeners();
   }
 
-  /// 触发一次检查与安装。未配置或正在执行时为幂等空操作。
+  Future<void> setAutomatic(bool value) async {
+    final store = preferences;
+    if (_disposed || !canToggle || store == null) return;
+    _saving = true;
+    _notify();
+    try {
+      await store.write(_autoKey, value.toString());
+      _automatic = value;
+      _preferenceError = null;
+    } on Object {
+      _preferenceError = '离线数据包自动更新设置未保存，请重试';
+    } finally {
+      _saving = false;
+      _notify();
+    }
+  }
+
+  void pause() => _active = false;
+
+  Future<void> resume() async {
+    _active = true;
+    final store = preferences;
+    if (_disposed || _resuming || !isConfigured || store == null || _busy || _saving) return;
+    _resuming = true;
+    // 读写偏好期间手动检查可能已经开始甚至完成，不能再发起第二轮。
+    final attempt = _attempt;
+    try {
+      if (!_loaded) {
+        final value = await store.read(_autoKey);
+        final time = await store.read(_timeKey);
+        _automatic = value == null || value == 'true';
+        _lastAttempt = time == null ? null : DateTime.tryParse(time)?.toUtc();
+        _loaded = true;
+        _preferenceError = null;
+        _notify();
+      }
+      if (_disposed || !_active || !_automatic || _saving || _busy || _attempt != attempt) return;
+      final now = clock.now().toUtc();
+      if (_lastAttempt case final last?) {
+        final elapsed = now.difference(last);
+        if (!elapsed.isNegative && elapsed < const Duration(hours: 24)) return;
+      }
+      // 尝试前持久化，避免断网时每次进入前台或重启都重新下载。
+      await store.write(_timeKey, now.toIso8601String());
+      _lastAttempt = now;
+      _preferenceError = null;
+      if (!_disposed && _active && _automatic && !_saving && _attempt == attempt) await checkNow();
+    } on Object {
+      // 读写失败不是首次使用。不能在不清楚用户选择时擅自发起自动下载。
+      if (!_loaded) _automatic = false;
+      _preferenceError = '无法读写更新偏好，本次未自动更新离线数据包';
+      _notify();
+    } finally {
+      _resuming = false;
+    }
+  }
+
   Future<void> checkNow() async {
-    if (!isConfigured || _busy) return;
+    if (_disposed || !isConfigured || _busy) return;
+    _attempt++;
     _busy = true;
     _statusText = '正在检查…';
-    notifyListeners();
+    _notify();
     try {
-      final PackUpdateResult result = await port.checkAndInstall();
+      final result = await port.checkAndInstall();
+      if (_disposed) return;
       switch (result) {
         case PackUpdateInstalled(:final version):
-          final Future<void> Function()? hook = onInstalled;
-          if (hook != null) await hook();
-          _statusText = '已更新到 $version 版';
+          _installed = result;
+          try {
+            await onInstalled?.call();
+            _statusText = '已更新到 $version 版';
+          } on Object {
+            // 执行回调时事务已提交，不能把刷新失败描述成导入回滚。
+            _statusText = '已安装 $version 版，请重启应用刷新目录';
+          }
         case PackUpdateUpToDate(:final currentVersion):
           _statusText = '最新（当前 $currentVersion 版）';
         case PackUpdateFailed(:final failure):
-          _statusText = failure.code == packUpdateNotConfiguredCode
-              ? '未配置更新源'
-              : '${failure.message} · 旧包仍可用';
+          _statusText = result.isNotConfigured ? '未配置更新源' : '${failure.message} · 旧包仍可用';
       }
     } on Object {
-      // 端口契约要求不抛异常；这里兜底防第三方实现破坏契约导致按钮卡死（R10）。
       _statusText = '检查异常中断 · 旧包仍可用';
     } finally {
       _busy = false;
-      notifyListeners();
+      _notify();
     }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

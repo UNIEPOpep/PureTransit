@@ -21,6 +21,11 @@ class MainActivity : FlutterActivity() {
         updates.foreground = false
         super.onPause()
     }
+    override fun onDestroy() {
+        updates.dispose()
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "puretransit/app")

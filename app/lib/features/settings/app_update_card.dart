@@ -28,10 +28,11 @@ class AppUpdateCard extends StatelessWidget {
           UpdatePhase.current => '当前应用已是最新版本',
           UpdatePhase.available => '有新版本可用',
           UpdatePhase.downloading => '正在下载安装包…',
-          UpdatePhase.verifying => '正在校验安装包…',
+          UpdatePhase.verifying => '正在校验并提交系统安装，请按系统提示确认…',
           UpdatePhase.ready => '安装包已下载，可继续安装',
           UpdatePhase.permission => '请在系统设置中允许问津净途安装应用，返回后继续。',
-          UpdatePhase.requested => '已交给系统安装。如已取消，可再次安装。',
+          UpdatePhase.requested => '已提交安装，请重新打开应用确认版本。',
+          UpdatePhase.cancelled => '安装已取消，可再次安装，无需重新下载。',
           UpdatePhase.failed => c.failure?.message ?? '操作未完成，请重试',
         };
         return BusCard(
@@ -86,9 +87,9 @@ class AppUpdateCard extends StatelessWidget {
                     )
                   else if (c.phase == UpdatePhase.permission)
                     BusButton(label: '去授权', onPressed: c.authorize, size: ds.Size.small)
-                  else if (c.phase == UpdatePhase.requested || c.phase == UpdatePhase.ready)
+                  else if (c.phase == UpdatePhase.cancelled || c.phase == UpdatePhase.ready)
                     BusButton(label: '再次安装', onPressed: c.install, size: ds.Size.small)
-                  else if (target != null && !c.busy)
+                  else if (target != null && !c.busy && c.phase != UpdatePhase.requested)
                     BusButton(
                       label: c.phase == UpdatePhase.failed ? '重新下载' : '下载更新',
                       onPressed: c.download,

@@ -55,6 +55,7 @@ final class PackImportResult {
   const PackImportResult({
     required this.version,
     required this.routeCount,
+    required this.directionCount,
     required this.stopCount,
     required this.routeStopCount,
     required this.punctualityBuckets,
@@ -64,6 +65,7 @@ final class PackImportResult {
 
   final String version;
   final int routeCount;
+  final int directionCount;
   final int stopCount;
   final int routeStopCount;
   final int punctualityBuckets;
@@ -162,6 +164,7 @@ class PackImporter {
         return PackImportResult(
           version: manifest.version,
           routeCount: content.routes.length,
+          directionCount: content.routeDirections.length,
           stopCount: content.stops.length,
           routeStopCount: content.routeStops.length,
           punctualityBuckets: content.punctuality.length,
