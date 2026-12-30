@@ -18,6 +18,14 @@ import 'vault_data.dart';
 /// L1 挡的是静态提取（`strings`、反编译），不是动态调试；真正的价值在
 /// L2 —— 端点轮换后旧的提取结果失效。
 abstract final class EndpointVault {
+  // 公开分发端点与公交上游分开，不接受版本清单下发的新主机。
+  static String get appDistribution => ['puretransit', 'uniepopep', 'cn'].join('.');
+  static String get releaseApi => ['api', 'github', 'com'].join('.');
+  static String get releaseSite => ['github', 'com'].join('.');
+  static bool isReleaseAsset(String host) =>
+      host == ['release-assets', 'githubusercontent', 'com'].join('.') ||
+      host == ['objects', 'githubusercontent', 'com'].join('.');
+
   /// 供日志使用的短标记。
   ///
   /// **不要在日志里打 [reveal] 的结果**（AGENTS.md R7）。需要区分端点时用

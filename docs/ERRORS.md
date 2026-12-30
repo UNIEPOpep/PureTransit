@@ -148,6 +148,12 @@ enum Severity { info, warning, error, fatal }
 `CLIENT_BUILD_INCOMPLETE` 用 `fatal` + `retryable: false`：重试同一份包
 不会有任何不同结果，用户唯一能做的就是重装或联系开发者。
 
+#### 应用更新（设置页局部错误）
+
+更新失败不阻断查车。`APP_UPDATE_CHECK` 和 `APP_UPDATE_DOWNLOAD` 表示两处来源都未能给出可用结果，分别提供检查或下载重试；不可显示“已是最新”。`APP_UPDATE_INVALID` 拒绝无效目标，`APP_UPDATE_STORAGE` 提示检查可用空间，`APP_UPDATE_PLATFORM` 表示系统能力、安装包复核或交接失败，`APP_UPDATE_FAILED` 是未预期失败的兜底。`APP_UPDATE_CANCELLED` 是用户主动取消，恢复下载入口，不切换来源。上述状态不展示请求地址、系统文件路径、原始响应和临时参数。
+
+安装来源许可和系统接手属于流程状态，不代表更新完成；用户可拒绝授权或取消安装。只有后续读取到真实安装版本才能确认版本变化。
+
 ### 3.8 输入校验层
 
 | code | 中文文案 | hint | severity | retryable |

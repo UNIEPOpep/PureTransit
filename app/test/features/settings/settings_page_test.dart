@@ -5,7 +5,14 @@
 /// 而不是像素。
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:puretransit/domain/repositories/app_update_port.dart';
+import 'package:puretransit/features/shared/app_update_controller.dart';
+
+import 'update_fakes.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puretransit/core/error/error_codes.dart';
 import 'package:puretransit/core/error/failure.dart';
@@ -46,6 +53,47 @@ Widget _host(Widget child) {
 }
 
 void main() {
+  testWidgets('手动检查可重试，切源重置进度，授权与离线数据包互不干扰', (tester) async {
+    final prefs = UpdatePrefs()..values['appUpdate.auto'] = 'false';
+    final port = UpdatePort()..failed = true;
+    final c = AppUpdateController(port: port, preferences: prefs);
+    addTearDown(c.dispose);
+    await c.resume();
+    await tester.pumpWidget(
+      _host(
+        SettingsPage(
+          theme: ThemeModeController(preferences: prefs),
+          darkMap: DarkMapFilterController(preferences: prefs),
+          appUpdate: c,
+        ),
+      ),
+    );
+    expect(find.text('应用更新'), findsOneWidget);
+    Future<void> tap(String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pump();
+    }
+
+    await tap('检查应用更新');
+    expect(find.textContaining('已是最新'), findsNothing);
+    port.failed = false;
+    await tap('重新检查');
+    expect(find.textContaining('0.1.2'), findsOneWidget);
+    port.waiting = Completer<void>();
+    await tap('下载更新');
+    expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, 0.5);
+    port.report?.call((source: AppUpdateSource.github, received: 0));
+    await tester.pump();
+    expect(find.textContaining('GitHub'), findsOneWidget);
+    expect(tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value, 0);
+    port.outcome = InstallOutcome.permissionRequired;
+    port.waiting?.complete();
+    await tester.pumpAndSettle();
+    await tap('去授权');
+    expect(port.opens, 1);
+    expect(find.text('状态：未检查'), findsOneWidget);
+  });
   testWidgets('没装离线包时如实写「尚未安装」', (WidgetTester tester) async {
     final ThemeModeController theme = ThemeModeController(preferences: _MemoryPreferences());
 

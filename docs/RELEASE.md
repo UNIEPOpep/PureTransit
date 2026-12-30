@@ -18,6 +18,21 @@
 
 `build_runner` 生成后若本地 `dart format` 版本把 `app/lib/data/local/app_database.g.dart` 重排成非 100 列格式，先对该生成文件按 100 列格式化再跑格式门禁，保证本地与 CI 命令一致。
 
+## 应用版本与更新清单
+
+应用发布与下节离线数据包是两套流程。0.1.1 的公开版本名是 `0.1.1`，Android 整数版本码为 `2`，发布标签是 `v0.1.1`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+
+1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。将待发布附件命名为 `puretransit-release-v0.1.1.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
+
+   ```bash
+   python tools/prepare_app_update.py ../dist/puretransit-release-v0.1.1.apk --version 0.1.1 --notes "新增应用内检查更新与下载" --output ../dist/latest.json
+   ```
+
+   工具只写新文件，不签名、不上传、不替代 APK 验签。输出 UTF-8 对象：`version` 为三段数字字符串，`size` 为 APK 实际字节数，`sha256` 为 64 位十六进制，`notes` 为可选纯文本（最多 600 字符）。不要上传示例摘要或给清单添加可执行下载地址。
+2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.1.1.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
+3. 确认两个来源都能下载且摘要相同，**最后**更新主站 `/app/latest.json`，设 JSON 类型和短缓存或重新验证。主站直接返回 200，不依赖网页或跳转；应用清单上限 1 MiB，APK 上限 256 MiB。清单勿覆盖离线包索引。未上线前不得声称双源已实测。
+4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。首版不含该入口，需先手动覆盖；从 0.1.1 起才可验证应用内升级至更高版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
+
 ## 1.1 离线数据包托管与版本清单格式（阶段二）
 
 - 离线包目录 `app/assets/staticpack/v1/` 直接原样上传到对象存储的 `/v1/` 前缀（`manifest.json`、`routes.json`、`stops.json`、`stats/*.json` 等保持相对结构不变），再在同桶或同前缀放一个 `latest.json`（内容就是喂给 `PACK_MANIFEST_URL` 的索引）：
@@ -35,28 +50,28 @@
 以已通过检查的客户端提交为构建基线。构建机可以通过 `--dart-define-from-file` 指向受控配置文件；下文以构建环境中的相对路径为例。仅在正式构建环境提供签名配置，不要在日常开发目录长期保留发布凭据。
 发布时记录提交号、应用版本、内置包版本及每个附件的 SHA-256。APK 和压缩包作为发布附件分发，不加入源码提交。
 
-1. **版本号**：MVP 0.1.0 的 `app/pubspec.yaml` 为 `version: 0.1.0+1`，对应 `versionName=0.1.0`、`versionCode=1`。后续按 `x.y.z+n` 填写，同一渠道每个新包的构建号 `n` 必须递增。
+1. **版本号**：首版 `0.1.0+1` 对应 `versionName=0.1.0`、`versionCode=1`。从 0.1.1 起构建清单只写三段版本名，Android 版本码在 Gradle 中独立递增，见[应用版本与更新清单](#应用版本与更新清单)。
 2. **发布配置 `config/prod.json`**：仓库当前没有提交该文件（也不应提交，`/config/**/*.json` 已被 `.gitignore` 忽略）。从 `config/dev.example.json` 复制并在本地创建 `config/prod.json`，字段含义：
    - `TIANDITU_KEY`：发布专用天地图浏览器端 key（**可提取凭据**，不是秘密，见 `docs/MAP.md` §5.3）；
    - `TRAFFIC_TILE_TEMPLATE` / `TRAFFIC_TILE_CREDIT`：可选路况图层，未获准授权则留空；
    - `PACK_MANIFEST_URL`：可选远端离线包版本清单索引地址（HTTPS，JSON 形如 `{"version":"2026.12.26","manifestUrl":"https://自定义域名/v1/manifest.json"}`），留空时设置页「检查更新」禁用、状态显示「未配置更新源」；托管域名与对象存储选择见上文 §1.1 与下文「隐私与合规要点」；
    - 上游端点不是 `--dart-define-from-file` 读取的键，不要手改端点配置生成物。
 3. **Android 发布签名**（超详细双路径教程见 [docs/RELEASE_SIGNING.md](RELEASE_SIGNING.md)）：
-   - 本机无 `app/android/key.properties` 时，Gradle 产出的 `app-release.apk` 是**未签名包**（`apksigner verify` 报 `Missing META-INF/MANIFEST.MF`），不能直接安装。
-   - 正式签名需维护者自行准备 JKS/keystore（keystore 文件本身放在仓库目录**之外**），创建已被 Git 忽略的 `app/android/key.properties`（UTF-8 无 BOM），含四项：`storeFile`、`storePassword`、`keyAlias`、`keyPassword`。`storeFile` 相对 `app/android/` 解析（Gradle `rootProject.file(...)`），建议写正斜杠绝对路径；密码不加引号、行尾不留空格。
+   - 默认读取 `app/android/key.properties`；发布机也可仅在本次构建进程中以 `PURETRANSIT_SIGNING_PROPERTIES` 指定已受控的外部配置文件绝对路径。显式路径无效会停止构建，未指定且默认配置不存在时产物未签名，不能直接安装。不要将真实路径或签名字段放进 Dart 构建参数。
+   - 正式签名需维护者自行准备 JKS/keystore（keystore 文件本身放在仓库目录**之外**），创建已被 Git 忽略的 `app/android/key.properties`（UTF-8 无 BOM），含四项：`storeFile`、`storePassword`、`keyAlias`、`keyPassword`。`storeFile` 相对签名配置文件所在目录解析，建议写正斜杠绝对路径；密码不加引号、行尾不留空格。
    - `key.properties`、keystore 文件、密钥库口令不得进入聊天、日志、截图或仓库。代理不代建、不持有签名密钥。
 4. **混淆符号备份**：每次发布用独立目录保存 `--split-debug-info` 符号文件并离线私密备份。`.gitignore` 忽略 `.dsh-tmp/` 只是不提交，**不等于已备份**；清理 `.dsh-tmp/` 前先把当版符号复制到安全位置，否则线上混淆堆栈无法还原。
 
 ## 3. 正式构建命令（从 `app/` 执行）
 
 ```bash
-flutter build apk --release \
+flutter build apk --release --target-platform android-arm64 \
   --dart-define-from-file=../config/prod.json \
   --obfuscate \
   --split-debug-info=../.dsh-tmp/flutter-symbols/<发布版本标识>
 ```
 
-只分发真机所需 ABI 时也可加 `--target-platform android-arm64` 减小体积，但需明确放弃 32 位 ARM 设备；默认三 ABI 包体积约 59.4 MB，`android-arm64` 单 ABI 正式签名包（内置 `2026.12.26` 包）实测约 **21.5 MB**（`22517393` 字节）。
+默认交付与首版一致的 ARM64 单架构 APK，仅支持具备 `arm64-v8a` 的设备。不要省略 `--target-platform android-arm64`：Flutter 默认会打入三套应用和引擎。清单生成工具检查应用、引擎和 SQLite 库的实际架构，并执行[包体预算](ARCHITECTURE.md#7-性能预算)（小于 30,000,000 字节）。更改支持范围需另行确认。
 
 ## 4. 正式产物的离线核验（不要跳）
 

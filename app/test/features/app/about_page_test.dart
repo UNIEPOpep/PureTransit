@@ -89,7 +89,7 @@ void main() {
   testWidgets('一键复制与预览完全一致，只含安装版本和允许的环境字段', (tester) async {
     await pump(tester);
     const preview =
-        '问津净途 2.3.4+56\n系统：Android 14（API 34）\n设备：测试品牌 Model X\n'
+        '问津净途 2.3.4\n系统：Android 14（API 34）\n设备：测试品牌 Model X\n'
         '架构：arm64-v8a\n离线包：2026.12.13';
     expect(find.text(preview), findsOneWidget);
     expect(find.textContaining('不应出现的唯一标识'), findsNothing);

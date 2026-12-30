@@ -188,14 +188,14 @@ cd app
 # Copy-Item ..\config\dev.example.json ..\config\prod.json  # 若 prod.json 已存在不要覆盖！
 # 然后用编辑器在 prod.json 里填入正式 TIANDITU_KEY；PACK_MANIFEST_URL 若暂不上传离线包可留空 ""。
 
-flutter build apk --release --dart-define-from-file=../config/prod.json --obfuscate --split-debug-info=../.dsh-tmp/flutter-symbols/0.1.0+1
+flutter build apk --release --target-platform android-arm64 --dart-define-from-file=../config/prod.json --obfuscate --split-debug-info=../.dsh-tmp/flutter-symbols/0.1.1-arm64
 ```
 
 > **混淆符号必须备份**：`../.dsh-tmp/flutter-symbols/<版本>/` 下的 `app.android-arm64.symbols` 是以后把混淆崩溃堆栈还原回 Dart 类名方法名的唯一钥匙。**私密保存、绝不放进公开 APK 分发目录或对象存储公共目录。**
 
 ### 4.4 用 `apksigner` 验证真的签了名、且不是 debug 证书
 
-> 如果 `app/android/key.properties` 缺失或路径写错，Gradle 会产出**未签名包**（`Missing META-INF/MANIFEST.MF`），所以必须跑下面这一步验证。
+> 默认配置为 `app/android/key.properties`。隔离构建时可在本次进程用 `PURETRANSIT_SIGNING_PROPERTIES` 指定已有外部配置的绝对路径；密钥库相对路径以配置文件所在目录为准。指定的外部文件不存在会停止构建。两种配置都没提供时产生未签名包，必须运行下方命令核对成品。
 
 ```powershell
 # 在 app/ 目录执行
@@ -257,10 +257,10 @@ adb -s DEVICE_SERIAL shell am start -W -n com.puretransit.app/.MainActivity
 
 ### 6.2 验证「正式签名能覆盖升级且保留收藏」
 
-以 MVP 0.1.0 为升级起点，验证同证书签名的后续构建能直接覆盖 `0.1.0+1`，且用户收藏不丢。下面以 `0.1.0+2` 为例：
+以 MVP 0.1.0 为升级起点，验证同证书签名的后续构建能直接覆盖 `0.1.0+1`，且用户收藏不丢。下面以 `0.1.1`（内部版本码 `2`）为例：
 
 1. 在刚才已安装正式签名包的设备上，手动收藏 1–2 个站点或线路（例如 248 路某个站）。
-2. 把 `pubspec.yaml` 改成 `version: 0.1.0+2`，再次执行 `flutter build apk --release ...`（**不改 keystore，key.properties 不动**）。
+2. 按[版本和构建约定](RELEASE.md#应用版本与更新清单)核对版本名及独立版本码，再按 §4.3 打 ARM64 包（沿用已配置的发布证书，重打时使用新的符号目录）。
 3. **不要卸载手机上的应用**，直接覆盖安装：
 
    ```powershell
