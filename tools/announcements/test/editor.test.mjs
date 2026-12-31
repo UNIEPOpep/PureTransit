@@ -20,6 +20,34 @@ test('目录只输出线路、方向、站台和站序，保留同名站的不�
   for (const route of data.routes) assert.ok(route.directions.every(d => ['upper', 'down'].includes(d)));
 });
 
+test('按具体方向的站序展示起终点，保留两向不同站牌，环线补途经站', async () => {
+  const data = await loadCatalog();
+  const labels = name => data.routes.find(r => r.name === name).labels;
+  assert.equal(labels('240路').upper, '双龙实验中学 → 火车站');
+  assert.equal(labels('240路').down, '火车站 → 双龙实验中学');
+  assert.match(labels('245路').upper, /^小车河路首末站① → /);
+  assert.match(labels('245路').down, / → 小车河路首末站②$/);
+  assert.match(labels('10路').upper, /^园林路口 → 锦绣家园 → 园林路口/);
+  for (const route of data.routes) {
+    for (const dir of route.directions) assert.ok(route.labels[dir]);
+  }
+});
+
+test('现场公告可没有原文链接；保留发布单位和时间，填写链接仍只接受 HTTPS', () => {
+  for (const sourceUrl of [null, undefined, '', '   ']) {
+    const [notice] = buildSnapshot({ ...draft(), sourceUrl }, empty, catalog).notices;
+    assert.equal(notice.sourceUrl, null);
+    assert.equal(notice.source, '示例公交');
+    assert.equal(notice.sourcePublishedAt, '2026-09-29T00:00:00.000Z');
+    const [edited] = buildSnapshot({ ...notice, sourceUrl: draft().sourceUrl }, { sequence: 1, notices: [notice] }, catalog).notices;
+    assert.equal(edited.sourceUrl, draft().sourceUrl);
+  }
+  for (const sourceUrl of [false, 'http://example.invalid/a', '无', 'javascript:void(0)', 'https://user@example.invalid/']) {
+    assert.throws(() => buildSnapshot({ ...draft(), sourceUrl }, empty, catalog));
+  }
+  assert.throws(() => buildSnapshot({ ...draft(), sourceUrl: null, sourcePublishedAt: '' }, empty, catalog));
+});
+
 test('范围和时间须有依据，未知结束时间保留为空；不能伪造目录、原文或高修订号', () => {
   const first = buildSnapshot(draft(), empty, catalog);
   const notice = first.notices[0];

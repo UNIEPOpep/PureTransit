@@ -31,6 +31,17 @@ String _text(Object? value, int limit) {
   return value.trim();
 }
 
+Uri? _sourceUrl(Object? value) {
+  if (value == null || (value is String && value.trim().isEmpty)) return null;
+  final raw = _text(value, 1024);
+  if (RegExp(r'[\s\\]').hasMatch(raw)) _bad();
+  final url = Uri.parse(raw);
+  if (url.scheme != 'https' || url.host.isEmpty || url.userInfo.isNotEmpty || url.port != 443) {
+    _bad();
+  }
+  return url;
+}
+
 String _id(Object? raw) {
   final id = _text(raw, 64);
   if (!RegExp(r'^[a-zA-Z0-9_-]+$').hasMatch(id)) _bad();
@@ -70,7 +81,7 @@ final class Announcement {
       citywide = json['citywide'] as bool,
       withdrawn = json['withdrawn'] as bool,
       source = _text(json['source'], 100),
-      sourceUrl = Uri.parse(_text(json['sourceUrl'], 1024)),
+      sourceUrl = _sourceUrl(json['sourceUrl']),
       sourcePublishedAt = _date(json['sourcePublishedAt']),
       updatedAt = _date(json['updatedAt']),
       startsAt = _date(json['startsAt']),
@@ -96,10 +107,6 @@ final class Announcement {
         n.routes.map((r) => r.id).toSet().length != n.routes.length ||
         n.stops.map((s) => s.id).toSet().length != n.stops.length ||
         n.citywide != (n.routes.isEmpty && n.stops.isEmpty) ||
-        n.sourceUrl.scheme != 'https' ||
-        n.sourceUrl.host.isEmpty ||
-        n.sourceUrl.userInfo.isNotEmpty ||
-        n.sourceUrl.port != 443 ||
         n.sourcePublishedAt.isAfter(n.updatedAt) ||
         n.endsAt?.isAfter(n.startsAt) == false)
       _bad();
@@ -107,7 +114,7 @@ final class Announcement {
   }
 
   final String id, title, body, category, source;
-  final Uri sourceUrl;
+  final Uri? sourceUrl;
   final int revision;
   final NoticePriority priority;
   final bool citywide, withdrawn;

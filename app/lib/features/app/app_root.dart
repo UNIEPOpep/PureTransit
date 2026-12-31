@@ -422,7 +422,8 @@ final class _LivePages implements RouterPages {
     _packUpdate?.dispose();
     appUpdate?.dispose();
     announcements?.dispose();
-    announcements = AnnouncementController(port: deps.announcements, preferences: deps.preferences);
+    announcements = AnnouncementController(port: deps.announcements, preferences: deps.preferences)
+      ..setCatalog(deps.catalogDirections);
     appUpdate = AppUpdateController(
       port: deps.appUpdater,
       preferences: deps.preferences,
@@ -442,6 +443,7 @@ final class _LivePages implements RouterPages {
     if (!identical(_deps, deps)) return;
     _stopTransfers = StopTransferIndex.fromDirections(deps.catalogDirections);
     _stopTermini = TerminusIndex(deps.catalogDirections);
+    announcements?.setCatalog(deps.catalogDirections);
     // 路由持有已创建的页面，单独刷新根主题无法更新首页中的旧目录引用。
     _router?.refresh();
     _refreshHome();

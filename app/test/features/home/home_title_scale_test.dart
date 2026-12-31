@@ -12,11 +12,15 @@
 ///    与列表小节是同一量级。
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puretransit/core/error/error_codes.dart';
 import 'package:puretransit/core/error/failure.dart';
 import 'package:puretransit/design_system/design_system.dart' hide Size;
+import 'package:puretransit/core/time/clock.dart';
+import 'package:puretransit/domain/entities/announcement.dart';
 import 'package:puretransit/domain/entities/favorite.dart';
 import 'package:puretransit/domain/entities/route_direction_key.dart';
 import 'package:puretransit/domain/entities/stop_eta.dart';
@@ -29,6 +33,7 @@ import 'package:puretransit/features/home/home_feed.dart';
 import 'package:puretransit/features/shared/announcement_controller.dart';
 import 'package:puretransit/data/announcements/announcement_repository.dart';
 
+import '../../notice_fixture.dart';
 import '../settings/update_fakes.dart';
 
 /// 空收藏仓库：这组测试只关心标题字阶。
@@ -79,6 +84,105 @@ void main() {
   });
 
   tearDown(() => favorites.dispose());
+
+  group('首页公告', () {
+    late FakeAnnouncementPort source;
+    late AnnouncementController notices;
+    late FakeClock clock;
+    setUp(() {
+      source = FakeAnnouncementPort();
+      clock = FakeClock(DateTime.utc(2027));
+      notices = AnnouncementController(port: source, preferences: UpdatePrefs(), clock: clock);
+    });
+    tearDown(() => notices.dispose());
+
+    Future<void> showHome(WidgetTester tester, {double width = 376, double scale = 1}) async {
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await notices.resume();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: MediaQuery(
+            data: MediaQueryData(size: Size(width, 800), textScaler: TextScaler.linear(scale)),
+            child: HomeFeed(
+              favorites: favorites,
+              announcements: notices,
+              clock: clock,
+              onOpenSearch: () {},
+              onOpenSettings: () {},
+              onOpenAbout: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('下拉立即显示新发布的公告，短时重复合并，失败保留旧内容', (tester) async {
+      source.next = AnnouncementFeed.fromJson(feedJson()..['notices'] = []);
+      await showHome(tester);
+      expect(find.textContaining('未读'), findsNothing);
+      source.next = AnnouncementFeed.fromJson(
+        feedJson(sequence: 2)
+          ..['notices'] = [
+            noticeJson()..addAll({'citywide': true, 'routes': [], 'stops': [], 'title': '明日临时绕行'}),
+          ],
+      );
+      source.gate = Completer<void>();
+      Future<void> pull() => tester.drag(find.text('收藏'), const Offset(0, 420));
+      await pull();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(source.attempts, 2, reason: '手动下拉不应被 15 分钟自动间隔拦住');
+      expect(find.byType(RefreshProgressIndicator), findsOneWidget);
+      source.gate?.complete();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('1 未读'), findsOneWidget);
+      expect(find.textContaining('明日临时绕行'), findsOneWidget);
+      await pull();
+      await tester.pumpAndSettle();
+      expect(source.attempts, 2);
+      clock.advance(const Duration(seconds: 3));
+      source.problem = Failure.of(ErrorCodes.netOffline);
+      await pull();
+      await tester.pumpAndSettle();
+      expect(source.attempts, 3);
+      expect(find.textContaining('明日临时绕行'), findsOneWidget);
+      expect(find.byType(RefreshProgressIndicator), findsNothing);
+      notices.pause();
+    });
+
+    for (final (width, scale) in [(376.0, 1.0), (320.0, 1.5), (768.0, 1.0)]) {
+      testWidgets('读完后公告、关于和设置保持右对齐（宽 $width，字号 $scale）', (tester) async {
+        await showHome(tester, width: width, scale: scale);
+        final settings = find.byTooltip('设置');
+        final about = find.byTooltip('关于');
+        final before = tester.getRect(settings);
+        expect(find.textContaining('1 未读'), findsOneWidget);
+        await tester.tap(find.text('出行公告'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('示例线临时绕行'));
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.textContaining('未读'), findsNothing);
+        final after = tester.getRect(settings);
+        expect(after.right, closeTo(width - AppSpacing.pageHorizontal, 0.5));
+        expect(before.right, closeTo(after.right, 0.5));
+        expect(tester.getRect(about).right, closeTo(after.left, 0.5));
+        final entry = find.widgetWithText(TextButton, '出行公告');
+        expect(tester.getRect(entry).right, closeTo(tester.getRect(about).left, 0.5));
+        expect(tester.getRect(find.text('贵阳')).left, closeTo(AppSpacing.pageHorizontal, 0.5));
+        expect(tester.takeException(), isNull);
+        notices.pause();
+      });
+    }
+  });
 
   testWidgets('窄屏未配置公告也能查车，入口保留且可说明未配置', (tester) async {
     tester.view.physicalSize = const Size(320, 640);

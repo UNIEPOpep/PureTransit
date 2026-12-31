@@ -32,8 +32,10 @@
 | `title`、`body`、`category`、`priority` | 纯文本标题和事实摘要。分类 `detour/suspension/route/stop/hours/holiday/new/recovery/other`；优先级 `normal/high/urgent`。 |
 | `citywide`、`routes`、`stops` | 全市为真时两个数组均为空，否则至少选一项。线路 `{id,name,direction}`，方向取 `upper/down/both`；站台 `{id,name}`。先匹配 ID，用名称复核是否被复用；同名不是替代标识。 |
 | `startsAt`、`endsAt` | 包含开始、不包含结束；未知结束为 `null`。到期是历史，不表示恢复。 |
-| `source`、`sourceUrl`、`sourcePublishedAt`、`updatedAt` | 原文发布单位、公开 HTTPS 链接、原文发布时间和维护者整理时间。全部时间采用带时区的 ISO 8601，展示按北京时间。 |
+| `source`、`sourceUrl`、`sourcePublishedAt`、`updatedAt` | 必填发布单位、原文发布时间和整理时间；原文链接选填，未提供时写 `null`，读取时也接受缺省或空白。有链接时仍须为不含登录信息的公开 HTTPS 地址。全部时间采用带时区的 ISO 8601，展示按北京时间。 |
 | `withdrawn`、`relatedId` | 撤回立即退出提醒。恢复公告是新 ID，关联快照内的原 ID，普通公告为 `null`。 |
+
+`upper/down` 只用于匹配。选线与公告详情按该方向站序显示起点和终点，首尾同名时补途经站，缺资料时显示「方向未知」。修订后的客户端兼容既有带链接的快照；早期要求链接的开发构建会拒收包含无链接公告的整期快照，使用无链接公告前须先更新客户端。
 
 这里只定义维护者分发格式，不修改实时服务、离线包或 ETA 字段。见[维护说明](../tools/announcements/README.md)与[签名互通测试](../app/test/data/announcement_feed_test.dart)。
 

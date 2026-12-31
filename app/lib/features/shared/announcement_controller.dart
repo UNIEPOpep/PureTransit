@@ -9,6 +9,7 @@ import '../../core/net/rate_limiter.dart';
 import '../../core/time/clock.dart';
 import '../../domain/entities/announcement.dart';
 import '../../domain/entities/favorite.dart';
+import '../../domain/entities/route_direction.dart';
 import '../../domain/repositories/announcement_port.dart';
 import '../../domain/repositories/preferences_repository.dart';
 
@@ -24,6 +25,15 @@ final class AnnouncementController extends ChangeNotifier {
   final AnnouncementPort port;
   final PreferencesRepository preferences;
   final Clock clock;
+
+  // 复用当前静态包的目录引用。换包后，已打开的公告也要重算方向说明。
+  List<RouteDirection> _catalog = const [];
+  List<RouteDirection> get catalog => _catalog;
+  void setCatalog(List<RouteDirection> catalog) {
+    _catalog = catalog;
+    if (!_disposed) notifyListeners();
+  }
+
   static const _attemptKey = 'announcements.lastAttempt';
   static const _readsKey = 'announcements.read';
   final _read = <String, int>{};

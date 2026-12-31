@@ -8,6 +8,7 @@ import '../../domain/entities/favorite.dart';
 import '../../domain/entities/route_direction.dart';
 import 'announcement_controller.dart';
 import 'project_actions.dart';
+import 'route/direction_label.dart';
 
 String _time(DateTime value) {
   // 贵阳公交统一使用北京时间，与设备漫游后的系统时区无关。
@@ -29,17 +30,51 @@ String _priority(Announcement n) => switch (n.priority) {
   NoticePriority.high => '重要',
   NoticePriority.urgent => '紧急',
 };
-String _scope(Announcement n) => n.citywide
-    ? '全市'
-    : [
-        for (final r in n.routes)
-          '${r.name}（${switch (r.direction) {
-            'upper' => '上行',
-            'down' => '下行',
-            _ => '双向',
-          }}）',
-        for (final s in n.stops) '${s.name}（${s.id}）',
-      ].join('、');
+String _directionText(RouteDirection? line, {bool sameEnd = false}) {
+  if (line == null || line.stops.isEmpty) return unknownDirectionLabel;
+  final start = line.stops.first.name.trim();
+  final end = line.stops.last.name.trim();
+  if (start.isEmpty || end.isEmpty) return unknownDirectionLabel;
+  if (start == end || sameEnd) {
+    final via = line.stops
+        .map((s) => s.name.trim())
+        .where((name) => name.isNotEmpty && name != start && name != end)
+        .firstOrNull;
+    if (via != null) return '$start → $via → $end';
+  }
+  return '$start → $end';
+}
+
+String _scope(Announcement n, List<RouteDirection> catalog) {
+  if (n.citywide) return '全市';
+  final labels = <String>[];
+  for (final r in n.routes) {
+    if (r.direction == 'both') {
+      labels.add('${r.name}（双向）');
+      continue;
+    }
+    final matches = catalog.where((d) => d.route.id == r.id && d.route.name == r.name);
+    final line = matches.where((d) => d.direction.name == r.direction).firstOrNull;
+    final sameEnd = sharesTerminus([for (final d in matches) d.stops.lastOrNull?.name]);
+    labels.add('${r.name}（${_directionText(line, sameEnd: sameEnd)}）');
+  }
+  // 站台标识可能含内部方向编号。仅在当前目录的 ID 与名称都吻合时显示线路和站序。
+  final wanted = {for (final stop in n.stops) stop.id: stop.name};
+  final platforms = <String, String>{};
+  if (wanted.isNotEmpty) {
+    for (final line in catalog) {
+      for (final (index, stop) in line.stops.indexed) {
+        if (wanted[stop.id] != stop.name) continue;
+        platforms[stop.id] =
+            '${line.route.name} · ${_directionText(line)} · 第 ${stop.sequence ?? index + 1} 站';
+      }
+    }
+  }
+  for (final s in n.stops) {
+    labels.add('${s.name}（${platforms[s.id] ?? unknownDirectionLabel}）');
+  }
+  return labels.join('、');
+}
 
 void _open(BuildContext context, Widget page) {
   unawaited(Navigator.of(context).push<void>(MaterialPageRoute(builder: (_) => page)));
@@ -232,7 +267,7 @@ class _Detail extends StatelessWidget {
                     if (controller.phase(n) == AnnouncementPhase.history)
                       const Text('仅供查阅，不能据此判断是否恢复运营。'),
                     const SizedBox(height: AppSpacing.md),
-                    Text('影响范围：${_scope(n)}'),
+                    Text('影响范围：${_scope(n, controller.catalog)}'),
                     Text('${_period(n)}（北京时间）'),
                     const SizedBox(height: AppSpacing.lg),
                     SelectableText(n.body, style: type.bodyLarge),
@@ -246,14 +281,16 @@ class _Detail extends StatelessWidget {
                     const Divider(height: AppSpacing.xl),
                     Text('原文：${n.source} · ${_time(n.sourcePublishedAt)}'),
                     Text('整理时间：${_time(n.updatedAt)}'),
-                    SelectableText(n.sourceUrl.toString()),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton(
-                        onPressed: () => copyText(context, n.sourceUrl.toString(), '原文链接已复制'),
-                        child: const Text('复制原文链接'),
+                    if (n.sourceUrl case final url?) ...[
+                      SelectableText(url.toString()),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () => copyText(context, url.toString(), '原文链接已复制'),
+                          child: const Text('复制原文链接'),
+                        ),
                       ),
-                    ),
+                    ],
                     const Text('由项目维护者独立整理，非官方发布。请以运营企业最新通知为准。'),
                   ],
                 ),

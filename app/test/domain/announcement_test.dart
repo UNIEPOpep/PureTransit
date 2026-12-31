@@ -59,6 +59,26 @@ void main() {
     );
   });
 
+  test('原文链接可以缺失或留空，填写时拒绝不安全或非字符串的值', () {
+    expect(Announcement.fromJson(noticeJson()..remove('sourceUrl')).sourceUrl, isNull);
+    for (final value in [null, '', '   ']) {
+      expect(Announcement.fromJson(noticeJson()..['sourceUrl'] = value).sourceUrl, isNull);
+    }
+    for (final value in [
+      false,
+      'http://example.invalid/n',
+      'https://user@example.invalid/n',
+      '随便写',
+      'https://example.invalid/a b',
+    ]) {
+      expect(
+        () => Announcement.fromJson(noticeJson()..['sourceUrl'] = value),
+        throwsFormatException,
+      );
+    }
+    expect(() => Announcement.fromJson(noticeJson()..['source'] = ''), throwsFormatException);
+  });
+
   test('拒绝模糊时间、空范围、失效原文和重复 ID，避免局部错误被当成正常空公告', () {
     for (final diff in <Map<String, Object?>>[
       {'startsAt': '2027-01-01T08:00'},

@@ -2,43 +2,24 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:puretransit/core/coord/gcj02.dart';
 import 'package:puretransit/core/error/error_codes.dart';
 import 'package:puretransit/core/error/failure.dart';
 import 'package:puretransit/core/time/clock.dart';
 import 'package:puretransit/domain/entities/announcement.dart';
 import 'package:puretransit/domain/entities/favorite.dart';
 import 'package:puretransit/domain/entities/direction.dart';
-import 'package:puretransit/domain/repositories/announcement_port.dart';
+import 'package:puretransit/domain/entities/route.dart' as transit;
+import 'package:puretransit/domain/entities/route_direction.dart';
+import 'package:puretransit/domain/entities/stop.dart';
 import 'package:puretransit/features/shared/announcement_controller.dart';
 import 'package:puretransit/features/shared/announcement_views.dart';
 
 import '../notice_fixture.dart';
 import 'settings/update_fakes.dart';
 
-class _Source implements AnnouncementPort {
-  @override
-  bool configured = true;
-  @override
-  DateTime? syncedAt;
-  int attempts = 0;
-  AnnouncementFeed? cache;
-  AnnouncementFeed next = AnnouncementFeed.fromJson(feedJson());
-  Failure? problem;
-  Completer<void>? gate;
-  @override
-  Future<AnnouncementFeed?> cached() async => cache;
-  @override
-  Future<AnnouncementFeed> refresh() async {
-    attempts++;
-    await gate?.future;
-    if (problem case final error?) throw error;
-    syncedAt = DateTime.utc(2027);
-    return cache = next;
-  }
-}
-
 void main() {
-  late _Source source;
+  late FakeAnnouncementPort source;
   late UpdatePrefs prefs;
   late FakeClock clock;
   late AnnouncementController controller;
@@ -46,7 +27,7 @@ void main() {
   AnnouncementController create() =>
       AnnouncementController(port: source, preferences: prefs, clock: clock);
   setUp(() {
-    source = _Source();
+    source = FakeAnnouncementPort();
     prefs = UpdatePrefs();
     clock = FakeClock(DateTime.utc(2027));
     controller = create();
@@ -149,6 +130,35 @@ void main() {
     await tester.pumpAndSettle();
     controller.pause();
   });
+  testWidgets('无链接只展示单位和时间，方向用该向站序，站点不显示内部标识', (tester) async {
+    source.next = AnnouncementFeed.fromJson(
+      feedJson()..['notices'] = [noticeJson()..['sourceUrl'] = null],
+    );
+    final route = RouteDirection(
+      route: const transit.Route(id: 'R1', name: '示例线', displayName: '示例线'),
+      direction: Direction.upper,
+      stops: const [
+        Stop(id: 'A', name: '同名站', position: GeoPoint(26, 106)),
+        Stop(id: 'B', name: '乙站', position: GeoPoint(26, 106)),
+      ],
+    );
+    controller.setCatalog([route]);
+    await controller.resume();
+    await tester.pumpWidget(MaterialApp(home: AnnouncementCenter(controller: controller)));
+    await tester.tap(find.text('示例线临时绕行'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('同名站 → 乙站'), findsOneWidget);
+    expect(find.textContaining('上行'), findsNothing);
+    expect(find.textContaining('同名站（A）'), findsNothing);
+    expect(find.textContaining('示例公交'), findsWidgets);
+    expect(find.text('复制原文链接'), findsNothing);
+    expect(find.text('null'), findsNothing);
+    controller.setCatalog([]);
+    await tester.pump();
+    expect(find.textContaining('方向未知'), findsOneWidget);
+    controller.pause();
+  });
+
   testWidgets('线路反向无入口、合并站台可进入；全市摘要可关闭且不隐藏详情入口', (tester) async {
     await controller.resume();
     final favorites = ValueNotifier<int>(0);

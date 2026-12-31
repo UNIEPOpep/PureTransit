@@ -11,7 +11,7 @@
 <p>
   <a href="SUPPORT.md#支持矩阵"><img src="docs/images/readme/android.png" height="23" alt="平台：Android"></a>
   <a href="app/pubspec.yaml"><img src="docs/images/readme/flutter.png" height="23" alt="客户端：Flutter"></a>
-  <a href="CHANGELOG.md"><img src="docs/images/readme/stage.png" height="23" alt="状态：MVP 0.1.0"></a>
+  <a href="https://github.com/UNIEPOpep/PureTransit/releases/latest"><img src="https://img.shields.io/github/v/release/UNIEPOpep/PureTransit?logo=github&amp;label=Release" height="23" alt="GitHub 最新正式版"></a>
   <a href="LICENSE"><img src="docs/images/readme/license.png" height="23" alt="许可：BY-NC-SA-NCA 1.0"></a>
 </p>
 
@@ -43,8 +43,9 @@
 
 如果需要换乘，还可以在[地图上对比](docs/images/readme/compare-dark.webp)多条线路的走向和共线段。
 
-**[MVP 0.1.0 发布](CHANGELOG.md)**。Android 安装包（`0.1.0+1`，包名 `com.puretransit.app`）仅通过本项目的 GitHub Releases 分发。安装前请[核对版本与签名](SUPPORT.md#android)。
-### 注意：**目前仅支持【贵州省贵阳市】。**
+[最新发行说明](https://github.com/UNIEPOpep/PureTransit/releases/latest) · [下载 Android 安装包](https://github.com/UNIEPOpep/PureTransit/releases) · [变更日志](CHANGELOG.md)
+
+请在发行列表中选择最近一个附带 `.apk` 的正式版。部分版本只发布源码和说明，安装前请[核对版本与签名](SUPPORT.md#android)。
 
 ## 界面预览
 
@@ -71,7 +72,7 @@
   <tr>
     <td width="50%" valign="middle">
       <h3>公交首页</h3>
-      <p>在「出行公告」查看绕行、停运和站点调整。重要提醒按全市范围或本地收藏展示，只在应用内可见。<a href="docs/RIDER-GUIDE.md#出行公告">了解公告范围与时效</a></p>
+      <p>从 0.2.0 起，首页下拉也会刷新「出行公告」。全市或与收藏相关的重要、紧急公告会在搜索框下提示，不发系统通知。<a href="docs/RIDER-GUIDE.md#出行公告">了解公告范围与时效</a></p>
       <p>收藏的是<b>线路方向</b>，候车站每次可另选。长按拖动排序，原地松手可置顶、加入对比或取消收藏。</p>
       <p>允许定位后可展开“附近”站点。不开定位，搜线路或站名也能查。</p>
     </td>
@@ -128,6 +129,7 @@ pipeline/                离线数据管道说明（仅 README）
 config/                  本地构建配置模板
 docs/                    使用指南、数据契约与架构决策
 tools/                   文档检查与发布辅助工具
+└── announcements/       维护者本机公告编辑器（Node.js 22）
 ```
 
 项目无后端/服务器，客户端直接查询第三方实时服务。`features` 依赖 `domain` 的接口，由 `data` 提供实现。[离线数据管道](pipeline/README.md)因数据提供方相关要求不予公开，只通过静态包与客户端交接，**运行应用不需要部署后端，也不需要启动采集器**。
@@ -213,7 +215,7 @@ flutter build apk --debug --dart-define-from-file=../config/dev.json
 
 ## 地图与数据配置
 
-- **出行公告**：`ANNOUNCEMENT_PUBLIC_KEY` 为独立的 Ed25519 验签公钥。留空时保留入口但不联网，不影响查车。启用后仅在前台检查，使用项目分发站和可选的离线索引同源备用站。参见[维护者编辑器与发布说明](tools/announcements/README.md)。
+- **出行公告**：`ANNOUNCEMENT_PUBLIC_KEY` 填公告专用 Ed25519 公钥（32 字节原始公钥的标准 Base64）。留空时不请求公告，不影响查车。启用后优先读取项目分发站；失败时，若 `PACK_MANIFEST_URL` 指向另一有效 HTTPS 源，则尝试同源的公告副本。签名私钥和上传凭据仅供[本机编辑器](tools/announcements/README.md)使用，不放入客户端配置。
 
 - **底图**：`TIANDITU_KEY` 填天地图浏览器端密钥。缺少有效密钥时，标准和卫星底图无法正常加载。
 - **全图路况**：仅在取得兼容图源授权后，配套填写 `TRAFFIC_TILE_TEMPLATE` 和 `TRAFFIC_TILE_CREDIT`。留空时显示「未接入」，不影响已有的线路区间路况。

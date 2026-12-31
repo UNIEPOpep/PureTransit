@@ -11,13 +11,32 @@ export async function loadCatalog() {
   const read = async name => JSON.parse(await readFile(new URL(`${name}.json`, root), 'utf8'))[name];
   const [routes, stops, links] = await Promise.all(['routes', 'stops', 'route_stops'].map(read));
   const names = new Map(stops.map(stop => [stop.id, stop.name]));
-  const byName = new Map(routes.map(({ id, name }) => [name, { id, name, directions: [] }]));
+  const byName = new Map(routes.map(({ id, name }) => [name, { id, name, directions: [], labels: {} }]));
+  const sequences = new Map();
   const platforms = links.map(({ line, direction, sequence, stop_id: id }) => {
     const route = byName.get(line);
     if (!route || !names.has(id)) throw new InputError('线路或站点目录缺失，请先核对内置数据包。');
+    if (!['upper', 'down'].includes(direction) || !Number.isInteger(sequence) || sequence < 1) {
+      throw new InputError('请核对线路方向和站序。');
+    }
     if (!route.directions.includes(direction)) route.directions.push(direction);
-    return { id, name: names.get(id), line, direction, sequence };
+    const key = `${line}/${direction}`;
+    if (!sequences.has(key)) sequences.set(key, []);
+    const platform = { id, name: names.get(id), line, direction, sequence };
+    sequences.get(key).push(platform);
+    return platform;
   });
+  for (const route of byName.values()) {
+    for (const dir of route.directions) {
+      const stops = sequences.get(`${route.name}/${dir}`).sort((a, b) => a.sequence - b.sequence);
+      const start = stops[0].sequence === 1 ? stops[0].name : null;
+      const end = stops.at(-1).name;
+      const other = sequences.get(`${route.name}/${dir === 'upper' ? 'down' : 'upper'}`);
+      const sameEnd = other && other.reduce((a, b) => a.sequence > b.sequence ? a : b).name === end;
+      const via = (start === end || sameEnd) && stops.find(s => s.name && s.name !== start && s.name !== end);
+      route.labels[dir] = !start || !end ? '方向未知' : [start, via?.name, end].filter(Boolean).join(' → ');
+    }
+  }
   return { routes: [...byName.values()], stops: platforms };
 }
 
@@ -56,16 +75,22 @@ function scope(items, directory, isRoute) {
 
 const categories = ['detour', 'suspension', 'route', 'stop', 'hours', 'holiday', 'new', 'recovery', 'other'];
 
+function optionalSourceUrl(value) {
+  if (value == null || (typeof value === 'string' && !value.trim())) return null;
+  const sourceUrl = text(value, 1024, '原文链接');
+  const url = URL.parse(sourceUrl);
+  requireInput(url?.protocol === 'https:' && /^https:\/\//i.test(sourceUrl) && !url.port && !url.username && !url.password &&
+    !/[\s\\]/.test(sourceUrl) && url.href.length <= 1024, '原文须为不含登录信息的 HTTPS 链接。');
+  return url.href;
+}
+
 function buildNotice(input, catalog, previous, now) {
   const { category, priority, citywide } = input;
   requireInput(categories.includes(category) && ['urgent', 'high', 'normal'].includes(priority), '请选择分类和重要程度。');
   const routes = scope(input.routes, catalog.routes, true);
   const stops = scope(input.stops, catalog.stops, false);
   requireInput(citywide === (routes.length + stops.length === 0), '请指定线路或站台，或明确选择全市。');
-  const sourceUrl = text(input.sourceUrl, 1024, '原文链接');
-  const url = URL.parse(sourceUrl);
-  requireInput(url?.protocol === 'https:' && /^https:\/\//i.test(sourceUrl) && !url.port && !url.username && !url.password &&
-    !/[\s\\]/.test(sourceUrl) && url.href.length <= 1024, '原文须为不含登录信息的 HTTPS 链接。');
+  const sourceUrl = optionalSourceUrl(input.sourceUrl);
   const sourcePublishedAt = iso(input.sourcePublishedAt, '原文时间');
   requireInput(sourcePublishedAt <= now, '原文时间不能晚于当前时间。');
   const startsAt = iso(input.startsAt, '生效时间');
@@ -75,7 +100,7 @@ function buildNotice(input, catalog, previous, now) {
     id: previous?.id ?? randomUUID(), revision: (previous?.revision ?? 0) + 1,
     title: text(input.title, 80, '标题'), body: text(input.body, 4000, '正文'), category, priority,
     citywide, routes, stops, startsAt, endsAt, source: text(input.source, 100, '来源单位'),
-    sourceUrl: url.href, sourcePublishedAt, updatedAt: now, withdrawn: false,
+    sourceUrl, sourcePublishedAt, updatedAt: now, withdrawn: false,
     relatedId: input.relatedId || null,
   };
 }

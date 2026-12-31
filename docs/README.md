@@ -7,7 +7,7 @@
 - [从找站到等车](RIDER-GUIDE.md)：辨别同名站、选择方向、比较候选线路、读懂预测。
 - [平台支持与排错](../SUPPORT.md)：分清定位、底图和实时服务的问题，选择反馈模板。
 - [数据与隐私](../PRIVACY.md) · [安全报告](../SECURITY.md)：哪些信息不适合公开，如何处理误发。
-- [MVP 0.1.0 发布说明](../CHANGELOG.md) · [产品定义](PRODUCT.md) · [路线图](ROADMAP.md)：本版功能、产品边界与后续计划。
+- [最新正式版](https://github.com/UNIEPOpep/PureTransit/releases/latest) · [变更日志](../CHANGELOG.md) · [产品定义](PRODUCT.md) · [路线图](ROADMAP.md)：区分已发行版本、开发中改动与后续计划。
 
 ## 工程与数据
 

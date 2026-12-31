@@ -45,6 +45,16 @@ void main() {
     hits = [];
     responses = {};
   });
+  test('同一签名快照兼容有链接和无链接公告，重新打开缓存仍可查看', () async {
+    responses[mirror.host] = await signed(
+      feedJson()..['notices'] = [noticeJson(), noticeJson(id: 'paper')..['sourceUrl'] = null],
+    );
+    final feed = await repo().refresh();
+    expect(feed.notices.first.sourceUrl, isNotNull);
+    expect(feed.notices.last.sourceUrl, isNull);
+    expect((await repo().cached())?.notices.last.source, '示例公交');
+  });
+
   test('缺少公钥或非法公钥时不联网、不信任本地内容', () async {
     for (final k in ['', 'bad', releasePublicKeyBase64, base64Encode(List.filled(32, 0))]) {
       final r = repo(overrideKey: k);

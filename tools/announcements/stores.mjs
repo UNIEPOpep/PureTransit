@@ -1,6 +1,6 @@
 import { createPrivateKey, createPublicKey } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
-import { isAbsolute, relative } from 'node:path';
+import { isAbsolute, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { requireInput } from './notices.mjs';
 
@@ -17,14 +17,36 @@ export async function externalPath(path) {
   return target;
 }
 
-export async function signingKey(env) {
-  if (!env.NOTICE_SIGNING_KEY_FILE || !env.ANNOUNCEMENT_PUBLIC_KEY) return null;
-  const key = createPrivateKey(await readFile(await externalPath(env.NOTICE_SIGNING_KEY_FILE)));
-  requireInput(key.asymmetricKeyType === 'ed25519', '公告私钥类型不正确。');
-  const raw = createPublicKey(key).export({ type: 'spki', format: 'der' }).subarray(-32).toString('base64');
-  requireInput(raw === env.ANNOUNCEMENT_PUBLIC_KEY && raw !== 'KmgtEYK6cYHhxxg3JCD9YcM2vKnGNJEyWKqfS83mxcs=',
+const cloudFields = [
+  'R2_ACCOUNT_ID', 'R2_BUCKET', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY',
+  'OSS_REGION', 'OSS_BUCKET', 'OSS_ACCESS_KEY_ID', 'OSS_ACCESS_KEY_SECRET',
+];
+
+// 只允许仓库外约定目录内的两个固定文件；不从网页、草稿或 JSON 接受文件路径。
+async function readKeyFile(directory, name) {
+  const target = await externalPath(join(directory, name));
+  requireInput(relative(directory, target) === name, '公告密钥文件不能指向其他位置。');
+  return readFile(target, 'utf8');
+}
+
+export async function loadPublishing(home, env) {
+  const directory = await externalPath(join(home, 'keystores', 'PureTransit', 'notice-keys'));
+  const json = await readKeyFile(directory, 'publish.json');
+  const config = JSON.parse(json.replace(/^\uFEFF/, ''));
+  // 整套读取，不把其他进程或旧环境的凭据混入当前存储桶。
+  requireInput(config && typeof config === 'object' && !Array.isArray(config) &&
+    Object.keys(config).length === cloudFields.length && cloudFields.every(name =>
+      typeof config[name] === 'string' && config[name].trim() && config[name] === config[name].trim()),
+    '请检查发布配置的八个字段。');
+  const privateKey = createPrivateKey(await readKeyFile(directory, 'ed25519.pem'));
+  requireInput(privateKey.asymmetricKeyType === 'ed25519', '公告私钥类型不正确。');
+  const publicKey = createPublicKey(privateKey).export({ type: 'spki', format: 'der' })
+    .subarray(-32).toString('base64');
+  requireInput(publicKey !== 'KmgtEYK6cYHhxxg3JCD9YcM2vKnGNJEyWKqfS83mxcs=' &&
+    (!env.ANNOUNCEMENT_PUBLIC_KEY || publicKey === env.ANNOUNCEMENT_PUBLIC_KEY),
     '公钥不匹配或与数据包公钥相同。');
-  return key;
+  const stores = await createStores(config);
+  return { privateKey, stores };
 }
 
 async function readBounded(stream) {
@@ -38,9 +60,9 @@ async function readBounded(stream) {
   return Buffer.concat(chunks);
 }
 
-export async function createStores(env) {
+export async function createStores(config) {
   const { R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
-    OSS_REGION, OSS_BUCKET, OSS_ACCESS_KEY_ID, OSS_ACCESS_KEY_SECRET } = env;
+    OSS_REGION, OSS_BUCKET, OSS_ACCESS_KEY_ID, OSS_ACCESS_KEY_SECRET } = config;
   if (![R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
     OSS_REGION, OSS_BUCKET, OSS_ACCESS_KEY_ID, OSS_ACCESS_KEY_SECRET].every(Boolean)) return null;
   const bucket = /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/;

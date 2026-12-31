@@ -26,6 +26,7 @@ try {
     page.setDefaultTimeout(4500);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     page.on('dialog', d => d.accept());
     await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
     const button = name => page.getByRole('button', { name, exact: true });
@@ -40,16 +41,41 @@ try {
       await fill('title', '10 路临时绕行');
       await fill('body', '示例：施工期间暂不停靠园林路口。\n请提前规划出行，实际情况以站台公告为准。');
       await page.selectOption('[name=priority]', 'high');
+      await page.fill('#search', '24');
+      const route = page.locator('#results .choice').filter({ has: page.getByText('240路', { exact: true }) });
+      const checkSize = async () => assert.ok(await page.locator('#results').evaluate(box =>
+        box.scrollWidth <= box.clientWidth && [...box.querySelectorAll('button')].every(node =>
+          node.scrollWidth <= node.clientWidth + 1 && node.getBoundingClientRect().right <= box.getBoundingClientRect().right + 1)));
+      const scope = async name => {
+        if (screenshots) await page.locator('#targeting').screenshot({ path: join(screenshots, `${name}.png`) });
+        await checkSize();
+      };
+      await scope('directions');
+      assert.doesNotMatch(await page.locator('#results').innerText(), /上行|下行/);
+      await route.getByText('双龙实验中学 → 火车站', { exact: true }).click();
+      assert.match(await page.locator('#phone').innerText(), /240路 · 双龙实验中学 → 火车站/);
+      await page.setViewportSize({ width: 375, height: 800 });
+      await route.getByText('火车站 → 双龙实验中学', { exact: true }).click();
+      await scope('directions-mobile');
+      assert.equal(await page.locator('#selection button').count(), 1);
+      assert.match(await page.locator('#selection').innerText(), /火车站 → 双龙实验中学/);
+      await route.getByText('双向', { exact: true }).click();
+      assert.match(await page.locator('#phone').innerText(), /240路 · 双向/);
+      await page.locator('#selection button').click();
       await page.fill('#search', '10路');
-      await page.locator('#results .choice').first().getByText('上行', { exact: true }).click();
+      await page.locator('#results .choice').first().getByText(/园林路口 → 锦绣家园 → 园林路口/).click();
       await page.selectOption('#kind', 'stops');
       await page.fill('#search', '园林路口');
+      await scope('platforms-mobile');
+      assert.doesNotMatch(await page.locator('#results').innerText(), /上行|下行/);
       await page.locator('#results button').first().click();
+      await page.setViewportSize({ width: 1366, height: 880 });
       await page.fill('#search', '');
       await fill('startsAt', '2026-10-01T08:00');
       await fill('source', '示例公交');
       await fill('sourcePublishedAt', '2026-09-30T12:00');
-      await fill('sourceUrl', 'https://example.invalid/news');
+      assert.equal(await page.locator('[name=sourceUrl]').evaluate(node => node.required), false);
+      assert.doesNotMatch(await page.locator('#phone').innerText(), /待填写原文链接|上行|下行/);
       await button('保存草稿').click();
       await page.getByText('已在本机保存草稿。').waitFor();
       await page.reload();
@@ -61,6 +87,8 @@ try {
       await capture('mobile');
       await button('核对发布').click();
       await page.locator('dialog[open]').waitFor();
+      assert.doesNotMatch(await page.locator('#proof').innerText(), /待填写原文链接|上行|下行/);
+      assert.match(await page.locator('#proof').innerText(), /园林路口 → 锦绣家园/);
       assert.equal(await button('确认签名并发布').isDisabled(), !enabled);
       assert.equal(stores.r2.writes, 0);
       if (!enabled) {
@@ -77,6 +105,9 @@ try {
         await page.getByText(/仅 OSS 同步/).waitFor();
         await capture('partial');
         const bytes = stores.oss.bytes;
+        const [published] = JSON.parse(Buffer.from(JSON.parse(bytes).payload, 'base64')).notices;
+        assert.equal(published.sourceUrl, null);
+        assert.equal(published.routes[0].direction, 'upper');
         stores.r2.reject = false;
         await button('补传未同步端').click();
         await page.getByText(/R2 已核对.*OSS 已核对/).waitFor();

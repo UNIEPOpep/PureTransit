@@ -6,8 +6,9 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { InputError, loadCatalog, requireInput } from './notices.mjs';
 import { createPublisher } from './publish.mjs';
-import { createStores, externalPath, signingKey } from './stores.mjs';
+import { externalPath, loadPublishing } from './stores.mjs';
 
+const editorPort = 41735;
 const pages = new Map([
   ['/', ['index.html', 'text/html']], ['/style.css', ['style.css', 'text/css']],
   ['/editor.js', ['editor.js', 'text/javascript']],
@@ -25,7 +26,7 @@ async function readBody(req) {
   catch { throw new InputError('无法解析表单。'); }
 }
 
-export async function serve({ publisher, catalog }) {
+export async function serve({ publisher, catalog, port = 0 }) {
   const csrf = randomUUID();
   let origin;
   const server = createServer(async (req, res) => {
@@ -75,7 +76,7 @@ export async function serve({ publisher, catalog }) {
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(0, '127.0.0.1', resolve);
+    server.listen(port, '127.0.0.1', resolve);
   });
   origin = `http://127.0.0.1:${server.address().port}`;
   return { origin, async close() {
@@ -84,29 +85,38 @@ export async function serve({ publisher, catalog }) {
   } };
 }
 
-async function main() {
-  const env = process.env;
-  const directory = env.NOTICE_STATE_DIR || join(homedir(), '.puretransit-notices');
+export async function startEditor(home, env, port = editorPort) {
+  const directory = env.NOTICE_STATE_DIR || join(home, '.puretransit-notices');
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const outside = await externalPath(directory);
   const catalog = await loadCatalog();
-  let stores = null, privateKey = null;
+  let publishing = {};
   try {
-    privateKey = await signingKey(env);
-    if (privateKey) stores = await createStores(env);
+    publishing = await loadPublishing(home, env);
   } catch {
-    console.error('发布配置未通过检查，已禁用上传。');
+    // 文件解析及 SDK 异常可能含路径、配置片段或凭据，不能直接输出。
+    console.error('仅本地编辑：请核对 notice-keys 中的 publish.json、ed25519.pem 与发布配置。');
   }
-  const publisher = await createPublisher({ directory: outside, privateKey, stores, catalog });
-  const editor = await serve({ publisher, catalog }).catch(async error => { await publisher.close(); throw error; });
+  const publisher = await createPublisher({ directory: outside, catalog, ...publishing });
+  return serve({ publisher, catalog, port }).catch(async error => { await publisher.close(); throw error; });
+}
+
+async function main() {
+  const editor = await startEditor(homedir(), process.env);
   console.log(`出行公告编辑器：${editor.origin}（仅限本机，按 Ctrl+C 关闭）`);
   process.once('SIGINT', () => editor.close());
   process.once('SIGTERM', () => editor.close());
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(() => {
-    console.error('编辑器启动失败，请检查目录权限、编辑器锁、公告公钥和历史快照。');
+  main().catch(error => {
+    if (error.code === 'EADDRINUSE') {
+      console.error(`本机端口 ${editorPort} 已被占用，编辑器未启动。请检查已运行的进程，释放端口后重试。`);
+    } else if (error.code === 'EEXIST') {
+      console.error('发布目录已锁定。请检查编辑器是否已在运行，不要同时启动多个实例。');
+    } else {
+      console.error('编辑器启动失败，请检查目录权限、公告公钥和历史快照。');
+    }
     process.exitCode = 1;
   });
 }

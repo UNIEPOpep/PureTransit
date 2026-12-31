@@ -2,7 +2,8 @@ const $ = id => document.getElementById(id);
 const form = $('form');
 const field = name => form.elements.namedItem(name);
 const actions = { initialize: '首次分发', create: '新建公告', edit: '更正公告', extend: '延期', withdraw: '撤回', recover: '关联恢复', archive: '移除历史' };
-const directions = { upper: '上行', down: '下行', both: '双向' };
+const linesByName = new Map();
+const stopsById = new Map();
 const priorities = { normal: '一般', high: '重要', urgent: '紧急' };
 const statuses = { pending: '待核对', failed: '未同步', ok: '已核对', conflict: '版本冲突' };
 const fields = ['title', 'body', 'priority', 'category', 'source', 'sourceUrl'];
@@ -72,9 +73,15 @@ function phase(item) {
   return Date.parse(item.startsAt) > Date.now() ? '即将生效' : '生效中';
 }
 function scopeText(row) {
-  if (row.direction) return `${row.name} · ${directions[row.direction]}`;
-  const stop = catalog.stops.find(s => s.id === row.id);
-  return stop ? `${row.name} · ${stop.line}${directions[stop.direction]}第 ${stop.sequence} 站` : `${row.name}（${row.id}）`;
+  if (row.direction) {
+    const route = linesByName.get(row.name);
+    const label = row.direction === 'both' ? '双向' : route?.id === row.id && route.labels[row.direction];
+    return `${row.name} · ${label || '方向未知'}`;
+  }
+  const stop = stopsById.get(row.id);
+  if (!stop || stop.name !== row.name) return `${row.name} · 方向未知`;
+  const label = linesByName.get(stop.line)?.labels[stop.direction] || '方向未知';
+  return `${row.name} · ${stop.line}（${label}）第 ${stop.sequence} 站`;
 }
 function renderNotice(box, n) {
   const label = [...field('category').options].find(o => o.value === n.category)?.textContent;
@@ -87,7 +94,7 @@ function renderNotice(box, n) {
     tag('small', `${start || '待填写生效时间'}${n.endsAt ? ` 至 ${time(n.endsAt)}` : ' 起，结束时间未公布'}（北京时间）`),
     tag('p', n.body || '公告正文', 'detail'),
     tag('small', `原文：${n.source || '待填写发布单位'}　${time(n.sourcePublishedAt)}`, 'credit'),
-    tag('small', n.sourceUrl || '待填写原文链接'),
+    ...(n.sourceUrl?.trim() ? [tag('small', n.sourceUrl.trim())] : []),
   );
   if (n.updatedAt) box.append(tag('small', `整理时间：${time(n.updatedAt)} · 第 ${n.revision} 版`));
   if (n.relatedId) box.append(tag('small', `关联：${state.current.notices.find(p => p.id === n.relatedId)?.title || n.relatedId}`));
@@ -146,11 +153,13 @@ function search() {
       renderSelection(); changed();
     };
     if (kind === 'routes') {
-      for (const dir of row.directions) buttons.append(button(directions[dir], () => select(dir)));
+      group.classList.add('line-choice');
+      for (const dir of row.directions) buttons.append(button(row.labels[dir], () => select(dir)));
       if (row.directions.length === 2) buttons.append(button('双向', () => select('both')));
     } else buttons.append(button('选取', () => select()));
     $('results').append(group);
   }
+  $('results').scrollTop = 0;
   $('hint').textContent = found.length ? `共 ${found.length} 项${found.length > 40 ? '，显示前 40 项，请缩小搜索范围' : ''}。` : '没有匹配项，请更换关键词。';
 }
 function start(data = {}, action = data.action || 'create') {
@@ -293,6 +302,8 @@ for (const tab of document.querySelectorAll('[data-page]')) tab.onclick = () => 
 window.onbeforeunload = event => { if (dirty || busy) event.preventDefault(); };
 await run(async () => {
   catalog = await api('catalog');
+  for (const line of catalog.routes) linesByName.set(line.name, line);
+  for (const stop of catalog.stops) stopsById.set(stop.id, stop);
   await reload();
   start(state.draft || {});
   if (state.draft) message('已打开本机草稿。');

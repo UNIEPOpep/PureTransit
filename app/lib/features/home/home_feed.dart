@@ -139,6 +139,7 @@ class HomeFeed extends StatelessWidget {
           clock: clock,
           favorites: favorites,
           nearby: nearby,
+          announcements: announcements,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -240,12 +241,14 @@ class _HomeRefresh extends StatefulWidget {
     required this.clock,
     required this.favorites,
     required this.nearby,
+    required this.announcements,
     required this.child,
   });
 
   final Clock clock;
   final FavoritesController favorites;
   final NearbyController? nearby;
+  final AnnouncementController? announcements;
   final Widget child;
 
   @override
@@ -264,19 +267,20 @@ class _HomeRefreshState extends State<_HomeRefresh> {
     await Future.wait([
       widget.favorites.refreshEta(),
       if (widget.nearby case final nearby?) nearby.refresh(),
+      if (widget.announcements case final notices?) notices.refresh(),
     ]);
   }
 
   @override
   Widget build(BuildContext context) => RefreshIndicator(
     onRefresh: _refresh,
-    semanticsLabel: '刷新收藏和附近站点',
+    semanticsLabel: widget.announcements?.port.configured == true ? '刷新收藏、附近站点和出行公告' : '刷新收藏和附近站点',
     color: context.colors.ink,
     child: widget.child,
   );
 }
 
-/// 顶部：「贵阳」城市标题 + 关于 + 设置。
+/// 顶部：城市名靠左，出行公告、关于和设置靠右。
 ///
 /// 城市标题是 trackr 的标志性元素之一，也是这一页唯一能一眼说明「数据属于
 /// 哪座城市」的地方 —— 静态包只覆盖贵阳，用户不该猜。
@@ -296,21 +300,19 @@ class _CityHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
+        Text('贵阳', style: context.type.cityTitle),
+        // 公告占用剩余宽度并贴右；未读数消失时留白在城市名一侧，不移动图标。
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(
-              '贵阳',
-              // 用专门的 `cityTitle`（24/32 Bold，不带 tnum）：`routeTitle`
-              // 是给线路名的、带等宽数字；`etaHero` 是 ETA 主数字。城市名两者
-              // 都不该复用（2026-12-11 真机缺陷）。
-              style: context.type.cityTitle,
-            ),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: switch (announcements) {
+              final c? => AnnouncementEntry(controller: c),
+              null => null,
+            },
           ),
         ),
-        if (announcements case final c?) Flexible(child: AnnouncementEntry(controller: c)),
         if (onOpenAbout case final VoidCallback about)
           IconButton(
             tooltip: '关于',

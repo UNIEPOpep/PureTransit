@@ -1,3 +1,31 @@
+import 'dart:async';
+
+import 'package:puretransit/core/error/failure.dart';
+import 'package:puretransit/domain/entities/announcement.dart';
+import 'package:puretransit/domain/repositories/announcement_port.dart';
+
+class FakeAnnouncementPort implements AnnouncementPort {
+  @override
+  bool configured = true;
+  @override
+  DateTime? syncedAt;
+  int attempts = 0;
+  AnnouncementFeed? cache;
+  AnnouncementFeed next = AnnouncementFeed.fromJson(feedJson());
+  Failure? problem;
+  Completer<void>? gate;
+  @override
+  Future<AnnouncementFeed?> cached() async => cache;
+  @override
+  Future<AnnouncementFeed> refresh() async {
+    attempts++;
+    await gate?.future;
+    if (problem case final error?) throw error;
+    syncedAt = DateTime.utc(2027);
+    return cache = next;
+  }
+}
+
 Map<String, Object?> noticeJson({String id = 'demo-1', int revision = 1}) => {
   'id': id,
   'revision': revision,

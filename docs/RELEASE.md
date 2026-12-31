@@ -20,7 +20,9 @@
 
 ## 应用版本与更新清单
 
-应用、出行公告和离线数据包分别发布。当前目标版本名是 `0.2.0`，Android 整数版本码为 `4`，目标标签是 `v0.2.0`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+应用、出行公告和离线数据包分别发布。[首页](../README.md)的 Release 徽章根据 [GitHub Latest Release](https://github.com/UNIEPOpep/PureTransit/releases/latest) 自动更新，可能有短暂缓存。徽章不读取开发分支版本，也不检查是否存在 APK。只发布源码和说明时，请在发行页明确标注不提供安装包，不要更新主站的 APK 清单。以下步骤用于附带 APK 的正式发行。
+
+当前目标版本名是 `0.2.0`，Android 整数版本码为 `4`，目标标签是 `v0.2.0`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
 
 1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.0.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
@@ -37,7 +39,8 @@
 
 - 核对来源、分发权和[编辑器说明](../tools/announcements/README.md)。客户端仅配置 `ANNOUNCEMENT_PUBLIC_KEY` 公钥，未配置的构建不联网。不得将签名私钥或两个存储桶的凭据放进构建参数、客户端或公开附件。
 - 核对 R2 主域名及 `PACK_MANIFEST_URL` 同源 OSS 备站的 `/announcements/latest.json`，确保两端都有可验签、序号相同、逐字节一致的快照。无公告时使用已签名的空数组。不要覆盖应用清单或离线索引。
-- `tools/announcements/` 内执行 `npm ci --ignore-scripts` 和 `npm test`。模拟测试不能代替生产验收。启用前人工核对回读和公网缓存，验证前台冷启动、断网、主源失败、已读后更正和撤回；只有备站更新时必须补传主站。确认无通知权限或后台接收。
+- 在 `tools/announcements/` 执行 `npm ci --ignore-scripts` 和 `npm test`。日常运行 `npm start`，确认终端报告已启动后打开 `http://127.0.0.1:41735/`。密钥和上传配置只从仓库外的专用目录读取，见[一次性配置](../tools/announcements/README.md#发布前准备)。
+- 模拟测试不能代替生产验收。核对两端回读和公网缓存，验证冷启动、首页下拉、公告中心刷新、断网、主源失败、已读后更正和撤回。用一条没有原文链接的样例检查预览和详情，确保不显示无效复制入口。只有备站更新时必须补传主站。确认无通知权限或后台接收。
 
 ## 1.1 离线数据包托管与版本清单格式（阶段二）
 
@@ -61,6 +64,7 @@
    - `TIANDITU_KEY`：发布专用天地图浏览器端 key（**可提取凭据**，不是秘密，见 `docs/MAP.md` §5.3）；
    - `TRAFFIC_TILE_TEMPLATE` / `TRAFFIC_TILE_CREDIT`：可选路况图层，未获准授权则留空；
    - `PACK_MANIFEST_URL`：可选远端离线包版本清单索引地址（HTTPS，JSON 形如 `{"version":"2026.12.26","manifestUrl":"https://自定义域名/v1/manifest.json"}`），留空时设置页「检查更新」禁用、状态显示「未配置更新源」；托管域名与对象存储选择见上文 §1.1 与下文「隐私与合规要点」；
+   - `ANNOUNCEMENT_PUBLIC_KEY`：公告专用的 32 字节原始 Ed25519 公钥，以标准 Base64 编码。留空不请求公告；备用站仅复用 `PACK_MANIFEST_URL` 的有效 HTTPS 主机和端口。不得复用离线包公钥或填写私钥。
    - 上游端点不是 `--dart-define-from-file` 读取的键，不要手改端点配置生成物。
 3. **Android 发布签名**（超详细双路径教程见 [docs/RELEASE_SIGNING.md](RELEASE_SIGNING.md)）：
    - 默认读取 `app/android/key.properties`；发布机也可仅在本次构建进程中以 `PURETRANSIT_SIGNING_PROPERTIES` 指定已受控的外部配置文件绝对路径。显式路径无效会停止构建，未指定且默认配置不存在时产物未签名，不能直接安装。不要将真实路径或签名字段放进 Dart 构建参数。
