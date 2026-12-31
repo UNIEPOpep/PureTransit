@@ -4,6 +4,10 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 未发布
+
+- **Android 应用更新**：修复部分设备把已完整下载的安装包误判为已变更的问题。若旧版反复提示重新下载，请按[手动覆盖指引](docs/RIDER-GUIDE.md#更新应用)升级，不要卸载或清除数据。
+
 ## 0.2.0 · 出行公告
 
 [发行说明与安装包校验信息](docs/RELEASE-0.2.0.md) · Android ARM64，版本码 `4`。
