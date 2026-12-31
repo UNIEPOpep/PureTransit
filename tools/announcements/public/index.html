@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出行公告 · 问津净途</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <strong>问津净途 <span>出行公告</span></strong>
+    <nav aria-label="工作区">
+      <button data-page="compose" aria-current="page">编辑公告</button>
+      <button data-page="manage">公告管理</button>
+      <button data-page="history">发布记录</button>
+    </nav>
+    <span id="mode">正在载入目录…</span>
+  </div></header>
+  <main>
+    <p id="sync" hidden></p>
+    <p id="message" role="status" hidden></p>
+    <section id="compose">
+      <div class="heading"><h1 id="operation">新建公告</h1>
+        <div class="actions"><button id="new">新建</button><button id="save">保存草稿</button><button id="review" class="primary">核对发布</button></div>
+      </div>
+      <div class="workspace">
+        <form id="form" autocomplete="off">
+          <fieldset>
+            <legend>公告内容</legend>
+            <label>标题<input name="title" required maxlength="80" placeholder="用一句话说明哪条线路、有什么变化"></label>
+            <div class="pair">
+              <label>分类<select name="category">
+                <option value="detour">临时绕行</option><option value="suspension">临时停运</option>
+                <option value="route">线路调整</option><option value="stop">站点调整</option>
+                <option value="hours">运营时间</option><option value="holiday">节假日安排</option>
+                <option value="new">新增线路</option><option value="recovery" disabled>恢复运营</option><option value="other">其他重要信息</option>
+              </select></label>
+              <label>重要程度<select name="priority"><option value="normal">一般</option><option value="high">重要</option><option value="urgent">紧急</option></select></label>
+            </div>
+            <label>正文<textarea name="body" required maxlength="4000" rows="5" placeholder="简述对乘车的影响、受影响的站点和可替代方案，不转载原文。"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend>影响范围</legend>
+            <label class="check"><input name="citywide" type="checkbox">全市公告，不限定线路与站台</label>
+            <div id="targeting">
+              <div id="selection" aria-live="polite"></div>
+              <div class="lookup">
+                <label>查找范围<select id="kind"><option value="routes">线路</option><option value="stops">站台</option></select></label>
+                <label>目录搜索<input type="search" id="search" placeholder="输入线路名或编号"></label>
+              </div>
+              <div id="results"></div>
+              <small id="hint"></small>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>有效时间与来源</legend>
+            <small>全部使用北京时间。原文未公布截止时间时留空。</small>
+            <div class="pair">
+              <label>开始生效<input name="startsAt" type="datetime-local" required></label>
+              <label>结束时间（可选）<input name="endsAt" type="datetime-local"></label>
+              <label>原文发布单位<input name="source" required maxlength="100" placeholder="填写公开发布单位"></label>
+              <label>原文发布时间<input name="sourcePublishedAt" type="datetime-local" required></label>
+            </div>
+            <label>原文链接<input name="sourceUrl" type="url" required maxlength="1024" placeholder="https://"></label>
+          </fieldset>
+        </form>
+        <aside>
+          <div class="preview-title"><h2>乘客预览</h2><small>手机宽度</small></div>
+          <article id="phone" aria-label="公告详情预览"></article>
+          <p id="exposure"></p>
+        </aside>
+      </div>
+    </section>
+    <section id="manage" hidden>
+      <div class="heading"><h1>公告管理</h1><button id="create" class="primary">新建公告</button></div>
+      <div id="notices" class="list"></div>
+    </section>
+    <section id="history" hidden>
+      <div class="heading"><h1>发布记录</h1><button id="reload">刷新记录</button></div>
+      <div id="receipts" class="list"></div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle">确认发布</h2>
+    <div id="proof"></div>
+    <p id="confirmation"></p>
+    <div class="actions"><button id="back">返回</button><button id="confirm" class="primary">确认签名并发布</button></div>
+  </dialog>
+</body>
+</html>

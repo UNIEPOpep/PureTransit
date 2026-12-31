@@ -73,6 +73,29 @@ final class _Responses implements HttpClientAdapter {
 }
 
 void main() {
+  test('公告传输禁用跳转，不能被 302 引向第三个来源', () async {
+    final uri = Uri.https('example.invalid', '/announcements/latest.json');
+    final adapter = _Responses([
+      ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          'location': ['/other'],
+        },
+      ),
+      ResponseBody.fromString('unexpected', 200),
+    ]);
+    final dio = Dio()..httpClientAdapter = adapter;
+    final getter = DioRemoteBytesGetter(
+      dio: dio,
+      maxRedirects: 0,
+      deadline: const Duration(seconds: 12),
+    );
+    await expectLater(getter.get(uri), throwsA(isA<Failure>()));
+    expect(adapter.requested, hasLength(1));
+    dio.close(force: true);
+  });
+
   test('数据包传输只逐跳跟随 HTTPS，拒绝降级并停止读取超限响应', () async {
     final uri = Uri.https('example.invalid', '/index');
     final adapter = _Responses([

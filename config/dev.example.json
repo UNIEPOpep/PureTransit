@@ -7,6 +7,8 @@
   "TRAFFIC_TILE_CREDIT": "",
   "_comment_pack_update": "可选：离线数据包版本清单索引（JSON）的 HTTPS 地址，例如 {\"version\":\"2026.12.26\",\"manifestUrl\":\"https://你的自定义域名/v1/manifest.json\"}。留空时设置页离线包「检查更新」按钮保持禁用；配置后 0.1.2 起默认每 24 小时最多在前台自动检查并更新一次，可在设置中关闭。通过 --dart-define-from-file 注入，下载后仍走 Ed25519 验签与 SHA-256 校验。不要填大陆地域默认域名或未经备案域名。",
   "PACK_MANIFEST_URL": "",
+  "_comment_announcements": "出行公告专用 Ed25519 公钥（32 字节的标准 Base64）。留空不请求；备用源只复用 PACK_MANIFEST_URL 的 HTTPS 主机和端口。不要填写私钥或上传凭据。",
+  "ANNOUNCEMENT_PUBLIC_KEY": "",
   "_comment_upstream": "上游公交接口配置，由 pipeline/tools/gen_vault.dart 读取并生成 app/lib/core/endpoint/vault_data.dart。不要在代码里写完整 URL（红线 R1）。",
   "MYGOLBS_HOST": "",
   "MYGOLBS_PATH": ""

@@ -22,6 +22,8 @@
 
 ## 贡献与维护
 
+- [出行公告编辑器](../tools/announcements/README.md) · [分发和签名方案](decisions-announcements.md)
+
 - [贡献流程](../CONTRIBUTING.md) · [行为准则](../CODE_OF_CONDUCT.md) · [工作流评审稿](WORKFLOWS.md)
 - [代理入口](../AGENTS.md) · [代码约定](ai/CONVENTIONS.md) · [协作说明](ai/README.md) · [决策笔记](ai/notes/README.md)
 - [Android 发布检查单](RELEASE.md)：正式签名、包体验核与真机覆盖升级验收清单。

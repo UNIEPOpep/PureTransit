@@ -20,18 +20,24 @@
 
 ## 应用版本与更新清单
 
-应用发布与下节离线数据包是两套流程。0.1.2 的公开版本名是 `0.1.2`，Android 整数版本码为 `3`，发布标签是 `v0.1.2`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+应用、出行公告和离线数据包分别发布。当前目标版本名是 `0.2.0`，Android 整数版本码为 `4`，目标标签是 `v0.2.0`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
 
-1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。将待发布附件命名为 `puretransit-release-v0.1.2.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
+1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.0.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
    ```bash
-   python tools/prepare_app_update.py ../dist/puretransit-release-v0.1.2.apk --version 0.1.2 --notes "改用系统安装会话，支持离线数据包自动更新" --output ../dist/latest.json
+   python tools/prepare_app_update.py ../dist/puretransit-release-v0.2.0.apk --version 0.2.0 --notes "新增出行公告，查车时查看相关运营调整" --output ../dist/latest.json
    ```
 
    工具只写新文件，不签名、不上传、不替代 APK 验签。输出 UTF-8 对象：`version` 为三段数字字符串，`size` 为 APK 实际字节数，`sha256` 为 64 位十六进制，`notes` 为可选纯文本（最多 600 字符）。不要上传示例摘要或给清单添加可执行下载地址。
-2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.1.2.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
+2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.2.0.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
 3. 确认两个来源都能下载且摘要相同，**最后**更新主站 `/app/latest.json`，设 JSON 类型和短缓存或重新验证。主站直接返回 200，不依赖网页或跳转；应用清单上限 1 MiB，APK 上限 256 MiB。清单勿覆盖离线包索引。未上线前不得声称双源已实测。
 4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。首版不含该入口，需先手动覆盖；从 0.1.1 起才可验证应用内升级至更高版本。**从 0.1.1 升级到 0.1.2 走的是旧安装逻辑**；验证新 `PackageInstaller` 会话须从含新实现的版本发起，使用同证书、更高版本码的测试目标，分别测试取消、权限返回及重启后版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
+
+## 出行公告分发检查
+
+- 核对来源、分发权和[编辑器说明](../tools/announcements/README.md)。客户端仅配置 `ANNOUNCEMENT_PUBLIC_KEY` 公钥，未配置的构建不联网。不得将签名私钥或两个存储桶的凭据放进构建参数、客户端或公开附件。
+- 核对 R2 主域名及 `PACK_MANIFEST_URL` 同源 OSS 备站的 `/announcements/latest.json`，确保两端都有可验签、序号相同、逐字节一致的快照。无公告时使用已签名的空数组。不要覆盖应用清单或离线索引。
+- `tools/announcements/` 内执行 `npm ci --ignore-scripts` 和 `npm test`。模拟测试不能代替生产验收。启用前人工核对回读和公网缓存，验证前台冷启动、断网、主源失败、已读后更正和撤回；只有备站更新时必须补传主站。确认无通知权限或后台接收。
 
 ## 1.1 离线数据包托管与版本清单格式（阶段二）
 

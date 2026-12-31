@@ -71,6 +71,7 @@
   <tr>
     <td width="50%" valign="middle">
       <h3>公交首页</h3>
+      <p>在「出行公告」查看绕行、停运和站点调整。重要提醒按全市范围或本地收藏展示，只在应用内可见。<a href="docs/RIDER-GUIDE.md#出行公告">了解公告范围与时效</a></p>
       <p>收藏的是<b>线路方向</b>，候车站每次可另选。长按拖动排序，原地松手可置顶、加入对比或取消收藏。</p>
       <p>允许定位后可展开“附近”站点。不开定位，搜线路或站名也能查。</p>
     </td>
@@ -211,6 +212,8 @@ flutter build apk --debug --dart-define-from-file=../config/dev.json
 
 
 ## 地图与数据配置
+
+- **出行公告**：`ANNOUNCEMENT_PUBLIC_KEY` 为独立的 Ed25519 验签公钥。留空时保留入口但不联网，不影响查车。启用后仅在前台检查，使用项目分发站和可选的离线索引同源备用站。参见[维护者编辑器与发布说明](tools/announcements/README.md)。
 
 - **底图**：`TIANDITU_KEY` 填天地图浏览器端密钥。缺少有效密钥时，标准和卫星底图无法正常加载。
 - **全图路况**：仅在取得兼容图源授权后，配套填写 `TRAFFIC_TILE_TEMPLATE` 和 `TRAFFIC_TILE_CREDIT`。留空时显示「未接入」，不影响已有的线路区间路况。

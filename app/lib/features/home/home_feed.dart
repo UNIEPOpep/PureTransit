@@ -29,6 +29,8 @@ import '../../domain/entities/nearby_stop.dart';
 import '../../domain/entities/route_direction.dart';
 import '../compare/compare_controller.dart';
 import '../favorites/favorites_controller.dart';
+import '../shared/announcement_controller.dart';
+import '../shared/announcement_views.dart';
 import '../shared/nearby/nearby_controller.dart';
 import '../shared/nearby/nearby_eta_controller.dart';
 import '../shared/nearby/nearby_tab.dart';
@@ -48,6 +50,7 @@ import 'home_panel.dart' show CompareTab, FavoritesTab, FavoriteFeedActions;
 class HomeFeed extends StatelessWidget {
   const HomeFeed({
     required this.favorites,
+    this.announcements,
     this.clock = const SystemClock(),
     this.termini,
     this.transfers,
@@ -86,6 +89,7 @@ class HomeFeed extends StatelessWidget {
 
   final VoidCallback? onOpenSettings;
   final VoidCallback? onOpenAbout;
+  final AnnouncementController? announcements;
 
   /// 附近站点控制器。`null` = 这个构建没有接定位。
   final NearbyController? nearby;
@@ -149,11 +153,22 @@ class HomeFeed extends StatelessWidget {
                   slivers: [
                     SliverList.list(
                       children: <Widget>[
-                        _CityHeader(onOpenSettings: onOpenSettings, onOpenAbout: onOpenAbout),
+                        _CityHeader(
+                          onOpenSettings: onOpenSettings,
+                          onOpenAbout: onOpenAbout,
+                          announcements: announcements,
+                        ),
                         if (onOpenSearch case final VoidCallback openSearch) ...<Widget>[
                           const SizedBox(height: AppSpacing.md),
                           _SearchField(onTap: openSearch),
                         ],
+                        if (announcements case final c?)
+                          AnnouncementSummary(
+                            controller: c,
+                            favorites: favorites,
+                            keys: () => favorites.favorites.map((f) => f.key),
+                            catalog: catalog,
+                          ),
                         const SizedBox(height: AppSpacing.lg),
                         const _SectionHeader(title: '收藏'),
                         const SizedBox(height: AppSpacing.xs),
@@ -272,7 +287,8 @@ class _HomeRefreshState extends State<_HomeRefresh> {
 /// 二来 40pt 的中文是下面小节标题（20pt）的两倍，一进 App 就是两个字压满屏宽。
 /// 这里用 `title` 字阶（20/28 SemiBold），与小节标题同量级、靠字重区分。
 class _CityHeader extends StatelessWidget {
-  const _CityHeader({this.onOpenSettings, this.onOpenAbout});
+  const _CityHeader({this.onOpenSettings, this.onOpenAbout, this.announcements});
+  final AnnouncementController? announcements;
 
   final VoidCallback? onOpenSettings;
   final VoidCallback? onOpenAbout;
@@ -294,6 +310,7 @@ class _CityHeader extends StatelessWidget {
             ),
           ),
         ),
+        if (announcements case final c?) Flexible(child: AnnouncementEntry(controller: c)),
         if (onOpenAbout case final VoidCallback about)
           IconButton(
             tooltip: '关于',

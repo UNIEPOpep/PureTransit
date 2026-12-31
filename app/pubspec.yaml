@@ -1,7 +1,7 @@
 name: puretransit
 description: 问津净途（PureTransit），面向贵阳的实时公交查询应用。无运行时后端，数据来自掌上公交内部接口与离线静态包。
 publish_to: none
-version: 0.1.2
+version: 0.2.0
 
 environment:
   sdk: ^3.13.0

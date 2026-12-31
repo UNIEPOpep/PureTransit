@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puretransit/core/error/error_codes.dart';
 import 'package:puretransit/core/error/failure.dart';
-import 'package:puretransit/design_system/design_system.dart';
+import 'package:puretransit/design_system/design_system.dart' hide Size;
 import 'package:puretransit/domain/entities/favorite.dart';
 import 'package:puretransit/domain/entities/route_direction_key.dart';
 import 'package:puretransit/domain/entities/stop_eta.dart';
@@ -26,6 +26,10 @@ import 'package:puretransit/domain/usecases/get_eta_for_stops.dart';
 import 'package:puretransit/domain/usecases/toggle_favorite.dart';
 import 'package:puretransit/features/favorites/favorites_controller.dart';
 import 'package:puretransit/features/home/home_feed.dart';
+import 'package:puretransit/features/shared/announcement_controller.dart';
+import 'package:puretransit/data/announcements/announcement_repository.dart';
+
+import '../settings/update_fakes.dart';
 
 /// 空收藏仓库：这组测试只关心标题字阶。
 final class _EmptyFavorites implements FavoriteRepository {
@@ -75,6 +79,38 @@ void main() {
   });
 
   tearDown(() => favorites.dispose());
+
+  testWidgets('窄屏未配置公告也能查车，入口保留且可说明未配置', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final prefs = UpdatePrefs();
+    final controller = AnnouncementController(
+      port: AnnouncementRepository(preferences: prefs, publicKey: ''),
+      preferences: prefs,
+    );
+    addTearDown(controller.dispose);
+    var searches = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: HomeFeed(
+          favorites: favorites,
+          announcements: controller,
+          onOpenSearch: () => searches++,
+          onOpenSettings: () {},
+          onOpenAbout: () {},
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('搜线路、车站'));
+    expect(searches, 1);
+    await tester.tap(find.text('出行公告'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('未配置公告公钥'), findsOneWidget);
+  });
 
   testWidgets('城市标题不再用 ETA 主数字字阶', (WidgetTester tester) async {
     await tester.pumpWidget(_feed());
