@@ -22,20 +22,20 @@
 
 应用、出行公告和离线数据包分别发布。[首页](../README.md)的 Release 徽章根据 [GitHub Latest Release](https://github.com/UNIEPOpep/PureTransit/releases/latest) 自动更新，可能有短暂缓存。徽章不读取开发分支版本，也不检查是否存在 APK。只发布源码和说明时，请在发行页明确标注不提供安装包，不要更新主站的 APK 清单。以下步骤用于附带 APK 的正式发行。
 
-本版使用 `0.2.0`、Android 版本码 `4` 和标签 `v0.2.0`。[本版发行说明](RELEASE-0.2.0.md)列出了最终签名包的大小、文件摘要和证书指纹。发布前请逐项比对：同版本重打的文件名和大小可能完全相同，不能代替 SHA-256 核对。若更换附件，须重新验签、核对摘要并同步更新发行说明和下载清单。
+本版使用 `0.2.1`、Android 版本码 `5` 和标签 `v0.2.1`。[本版发行说明](RELEASE-0.2.1.md)列出了最终签名包的大小、文件摘要和证书指纹。发布前请逐项比对：同版本重打的文件名和大小可能完全相同，不能代替 SHA-256 核对。若更换附件，须重新验签、核对摘要并同步更新发行说明和下载清单。
 
 在 GitHub 创建正式发行时，确认标签所指提交包含本版变更。上传验收过的 APK，勿勾选预发布，选择 **Set as the latest release**。发布后核对 [Latest 入口](https://github.com/UNIEPOpep/PureTransit/releases/latest) 指向本版，并检查附件名称和摘要；徽章缓存刷新后会跟随该入口。
 
 后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
 
-1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.0.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
+1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.1.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
    ```bash
-   python tools/prepare_app_update.py ../dist/puretransit-release-v0.2.0.apk --version 0.2.0 --notes "新增出行公告，查车时查看相关运营调整" --output ../dist/latest.json
+   python tools/prepare_app_update.py ../dist/puretransit-release-v0.2.1.apk --version 0.2.1 --notes "修复部分 Android 设备误报安装包不完整的问题。若旧版仍提示重新下载，请从正式发行页下载 APK 直接覆盖安装，无需卸载。" --output ../dist/latest.json
    ```
 
    工具只写新文件，不签名、不上传、不替代 APK 验签。输出 UTF-8 对象：`version` 为三段数字字符串，`size` 为 APK 实际字节数，`sha256` 为 64 位十六进制，`notes` 为可选纯文本（最多 600 字符）。不要上传示例摘要或给清单添加可执行下载地址。
-2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.2.0.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
+2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.2.1.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
 3. 确认两个来源都能下载且摘要相同，**最后**更新主站 `/app/latest.json`，设 JSON 类型和短缓存或重新验证。主站直接返回 200，不依赖网页或跳转；应用清单上限 1 MiB，APK 上限 256 MiB。清单勿覆盖离线包索引。未上线前不得声称双源已实测。
 4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。**执行校验的是发起升级的版本**：0.1.0 没有更新入口，0.1.1 和 0.2.0 在部分设备上会误判缓存路径，遇到反复重新下载时请[手动覆盖](RIDER-GUIDE.md#更新应用)。验证本次修复时，须从包含修复的版本发起更新，目标为同证书、更高版本码的 APK，安装后重启并回读版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
 
