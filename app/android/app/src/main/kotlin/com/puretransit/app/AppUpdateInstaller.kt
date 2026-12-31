@@ -52,7 +52,8 @@ class AppInstallReceiver : BroadcastReceiver() {
 /** 只接受本应用私有缓存中的同包名、同证书、更高版本码安装包。 */
 internal class AppUpdateInstaller(private val activity: Activity) {
     var foreground = false
-    private val directory get() = File(activity.cacheDir, "app-updates")
+    // Android 的缓存根可能有系统别名。只解析可信根，保留对子目录和 APK 链接的检查。
+    private val directory get() = File(activity.cacheDir.canonicalFile, "app-updates")
     private val handler = Handler(Looper.getMainLooper())
     private var reply: MethodChannel.Result? = null
     private var sessionId: Int? = null
@@ -63,7 +64,9 @@ internal class AppUpdateInstaller(private val activity: Activity) {
     fun owns(id: Int) = sessionId == id && reply != null
 
     fun cachePath(): String? = try {
-        directory.takeIf { it.isDirectory || it.mkdirs() }?.absolutePath
+        directory.takeIf { (it.isDirectory || it.mkdirs()) && it.canonicalFile == it }?.path
+    } catch (_: IOException) {
+        null // 无法确认缓存目录时不允许下载。
     } catch (_: SecurityException) {
         null // Flutter 显示缓存不可用，不回传本地路径。
     }
@@ -101,11 +104,11 @@ internal class AppUpdateInstaller(private val activity: Activity) {
             return
         }
         reply = result
-        val apk = File(directory, "$hash.apk")
         thread(name = "app-update-stage") {
             val installer = activity.packageManager.packageInstaller
             var id: Int? = null
             val error = try {
+                val apk = File(directory, "$hash.apk")
                 val invalid = verifyIdentity(apk, size.toLong(), version)
                 if (invalid != null) invalid else {
                     val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {

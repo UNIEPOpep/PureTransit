@@ -32,6 +32,7 @@ android {
 
     defaultConfig {
         applicationId = "com.puretransit.app"
+        testInstrumentationRunner = "android.test.InstrumentationTestRunner"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -72,6 +73,14 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    // 原生回归测试使用系统自带的测试框架，不随应用打包。
+    val platform = "android-${flutter.compileSdkVersion}"
+    androidTestCompileOnly(files(androidComponents.sdkComponents.sdkDirectory.map {
+        it.file("platforms/$platform/optional/android.test.base.jar")
+    }))
 }
 
 flutter {
