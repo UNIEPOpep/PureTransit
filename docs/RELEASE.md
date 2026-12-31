@@ -22,7 +22,11 @@
 
 应用、出行公告和离线数据包分别发布。[首页](../README.md)的 Release 徽章根据 [GitHub Latest Release](https://github.com/UNIEPOpep/PureTransit/releases/latest) 自动更新，可能有短暂缓存。徽章不读取开发分支版本，也不检查是否存在 APK。只发布源码和说明时，请在发行页明确标注不提供安装包，不要更新主站的 APK 清单。以下步骤用于附带 APK 的正式发行。
 
-当前目标版本名是 `0.2.0`，Android 整数版本码为 `4`，目标标签是 `v0.2.0`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+本版使用 `0.2.0`、Android 版本码 `4` 和标签 `v0.2.0`。[本版发行说明](RELEASE-0.2.0.md)列出了最终签名包的大小、文件摘要和证书指纹。发布前请逐项比对：同版本重打的文件名和大小可能完全相同，不能代替 SHA-256 核对。若更换附件，须重新验签、核对摘要并同步更新发行说明和下载清单。
+
+在 GitHub 创建正式发行时，确认标签所指提交包含本版变更。上传验收过的 APK，勿勾选预发布，选择 **Set as the latest release**。发布后核对 [Latest 入口](https://github.com/UNIEPOpep/PureTransit/releases/latest) 指向本版，并检查附件名称和摘要；徽章缓存刷新后会跟随该入口。
+
+后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
 
 1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.0.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
