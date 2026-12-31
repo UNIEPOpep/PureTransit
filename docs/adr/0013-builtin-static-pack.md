@@ -47,9 +47,9 @@
 
 - **已实现**「内置保底 + 用户手动在线检查更新」：`RemotePackUpdater`（`app/lib/data/staticpack/remote_pack_updater.dart`）+ `PackUpdateController`（`app/lib/features/settings/pack_update_controller.dart`）+ 设置页「检查更新」按钮。决策细节见 Agent Note `docs/ai/notes/implemented/feature/2026-12-26-remote-pack-update.md`。
 - **索引地址来源**：通过可选编译期配置 `PACK_MANIFEST_URL` 注入 HTTPS 索引地址（`latest.json`），代码中无明文 URL（R1）。未配置或非 HTTPS 时 `isConfigured == false`，按钮禁用、状态显示「未配置更新源」，不发任何请求。
-- **触发时机**：**仅在用户主动点击设置页「检查更新」时请求**，不在 App 启动时自动拉索引。
+- **触发时机**：0.1.1 及以前仅由用户点击「检查更新」。从 0.1.2 起，已配置时默认在首页就绪或返回前台后每 24 小时最多自动尝试一次，发现新版自动下载并导入。开关与应用更新分开，手动检查始终可用。两个入口共用同一安装流程，不启动后台轮询。
 - **索引格式与校验顺序**：`latest.json` 含 `{"version":"2026.12.26","manifestUrl":"https://..."}`（`manifestUrl` 也支持相对路径，按 `latest.json` 地址解析）。客户端先用 `comparePackVersions` 比较版本，不高于本机就不下载任何文件；版本更新才下载 `manifest.json` **先用内置公钥验签**，再按 `files[]` 拉取各个 JSON 文件（不下 zip，限制单文件 ≤32MB、总量 ≤64MB，HTTP 200 才收），最后复用 `PackInstaller` 做二次验签、SHA-256 和单事务导入，事务内把旧 `pack_meta.isActive` 置 false、插入新行并置 true。
-- **失败语义**：任一步失败保留旧包可用，设置页如实显示「`<失败原因>` · 旧包仍可用」，绝不写「最新」。
+- **失败语义**：无法比较版本、签名清单与索引版本不一致、下载、校验或导入失败时保留旧包，设置页显示失败，不写「最新」。导入已提交但目录刷新失败时提示重启，不误报为旧包。
 
 ### 阶段二早期设想（2026-11-17 记录，已被上方实施订正取代）
 

@@ -32,7 +32,7 @@ enum AppUpdateSource { primary, github }
 typedef DownloadProgress = ({AppUpdateSource source, int received});
 
 /// 系统接手并不等于用户已确认安装。
-enum InstallOutcome { requested, permissionRequired, notForeground }
+enum InstallOutcome { requested, permissionRequired, notForeground, cancelled }
 
 abstract interface class AppUpdatePort {
   Future<String> installedVersion();

@@ -82,8 +82,10 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
       body: AnimatedBuilder(
-        animation: Listenable.merge(<Listenable>[theme, darkMap]),
+        animation: Listenable.merge(<Listenable?>[theme, darkMap, packUpdate]),
         builder: (BuildContext context, Widget? _) {
+          final version = packUpdate?.installed?.version ?? activePackVersion;
+          final count = packUpdate?.installed?.routeCount ?? routeCount;
           return ListView(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.pageHorizontal,
@@ -149,53 +151,61 @@ class SettingsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      activePackVersion == null ? '尚未安装离线数据包' : '$activePackVersion 版',
+                      version == null ? '尚未安装离线数据包' : '$version 版',
                       style: context.type.bodyStrong,
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      routeCount == null ? '线路条数未知' : '$routeCount 条线路方向',
-                      style: context.type.caption,
-                    ),
+                    Text(count == null ? '线路条数未知' : '$count 条线路方向', style: context.type.caption),
                     const SizedBox(height: AppSpacing.md),
-                    if (packUpdate case final PackUpdateController updater)
-                      AnimatedBuilder(
-                        animation: updater,
-                        builder: (BuildContext context, Widget? _) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    if (packUpdate case final PackUpdateController updater) ...[
+                      if (updater.isConfigured)
+                        Material(
+                          type: MaterialType.transparency,
+                          child: SwitchListTile.adaptive(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text('自动更新离线数据包', style: context.type.body),
+                            subtitle: Text(
+                              '每天最多自动检查一次，有新版会自动下载并更新，可能使用移动流量。',
+                              style: context.type.caption,
+                            ),
+                            value: updater.automatic,
+                            onChanged: updater.canToggle ? updater.setAutomatic : null,
+                          ),
+                        ),
+                      if (updater.preferenceError case final message?)
+                        BusBanner(message: message, tone: Tone.warn),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Row(
                             children: <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  BusButton(
-                                    label: updater.busy ? '检查中…' : '检查更新',
-                                    // 设计 §4.7：无版本清单来源时禁用，不装「点了没反应」的假按钮。
-                                    onPressed: updater.isConfigured && !updater.busy
-                                        ? () {
-                                            updater.checkNow();
-                                          }
-                                        : null,
-                                    variant: Variant.outlined,
-                                    size: ds.Size.small,
-                                  ),
-                                  const SizedBox(width: AppSpacing.md),
-                                  Flexible(
-                                    child: Text(
-                                      '状态：${updater.statusLabel}',
-                                      style: context.type.caption,
-                                    ),
-                                  ),
-                                ],
+                              BusButton(
+                                label: updater.busy ? '检查中…' : '检查更新',
+                                // 设计 §4.7：无版本清单来源时禁用，不装「点了没反应」的假按钮。
+                                onPressed: updater.isConfigured && !updater.busy
+                                    ? () {
+                                        updater.checkNow();
+                                      }
+                                    : null,
+                                variant: Variant.outlined,
+                                size: ds.Size.small,
                               ),
-                              if (updater.note case final String note) ...<Widget>[
-                                const SizedBox(height: AppSpacing.sm),
-                                Text(note, style: context.type.caption),
-                              ],
+                              const SizedBox(width: AppSpacing.md),
+                              Flexible(
+                                child: Text(
+                                  '状态：${updater.statusLabel}',
+                                  style: context.type.caption,
+                                ),
+                              ),
                             ],
-                          );
-                        },
-                      )
-                    else ...<Widget>[
+                          ),
+                          if (updater.note case final String note) ...<Widget>[
+                            const SizedBox(height: AppSpacing.sm),
+                            Text(note, style: context.type.caption),
+                          ],
+                        ],
+                      ),
+                    ] else ...<Widget>[
                       Row(
                         children: <Widget>[
                           const BusButton(

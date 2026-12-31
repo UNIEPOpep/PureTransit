@@ -91,8 +91,10 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       unawaited(_pages.appUpdate?.resume());
+      unawaited(_pages._packUpdate?.resume());
     } else {
       _pages.appUpdate?.pause();
+      _pages._packUpdate?.pause();
     }
   }
 
@@ -277,6 +279,7 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
           unawaited(_pages.appUpdate?.resume());
+          unawaited(_pages._packUpdate?.resume());
         }
       });
       // ETA 在首帧之后才取（`docs/UI-DESIGN.md` §5 的冷启动顺序）。放这里而
@@ -419,6 +422,7 @@ final class _LivePages implements RouterPages {
     );
     _packUpdate = PackUpdateController(
       port: deps.packUpdater,
+      preferences: deps.preferences,
       onInstalled: () => _reloadCatalog(deps),
     );
   }
@@ -426,10 +430,12 @@ final class _LivePages implements RouterPages {
   /// 远端离线包导入成功后：重读目录快照、重建换乘/终点站索引，并通知页面重绘。
   Future<void> _reloadCatalog(AppDependencies deps) async {
     if (!identical(_deps, deps)) return;
-    deps.activePackVersion = await deps.catalogDao.activePackVersion();
     await deps.reloadCatalog();
+    if (!identical(_deps, deps)) return;
     _stopTransfers = StopTransferIndex.fromDirections(deps.catalogDirections);
     _stopTermini = TerminusIndex(deps.catalogDirections);
+    // 路由持有已创建的页面，单独刷新根主题无法更新首页中的旧目录引用。
+    _router?.refresh();
     _refreshHome();
   }
 
@@ -488,6 +494,7 @@ final class _LivePages implements RouterPages {
 
   /// 释放组合根替页面建的可变对象（依赖本身由 `AppDependencies.dispose` 管）。
   void disposeControllers() {
+    _deps = null;
     _nearby?.removeListener(_onNearbyChanged);
     _nearby = null;
     _compare?.dispose();

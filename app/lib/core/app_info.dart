@@ -4,7 +4,7 @@
 // `test/core/app_info_test.dart` 比对构建清单，防止回退值与项目版本漂移。
 
 /// 当前应用版本，必须与 `app/pubspec.yaml` 的 `version:` 一致。
-const String kAppVersion = '0.1.1';
+const String kAppVersion = '0.1.2';
 
 /// 应用展示名（关于页与许可页用）。
 const String kAppName = '问津净途';

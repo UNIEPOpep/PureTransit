@@ -20,10 +20,11 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-import '../../../core/error/error_codes.dart';
-import '../../../core/error/failure.dart';
-import '../../../core/error/severity.dart';
-import '../../../domain/repositories/pack_update_port.dart';
+import '../../core/net/rate_limiter.dart';
+import '../../core/error/error_codes.dart';
+import '../../core/error/failure.dart';
+import '../../core/error/severity.dart';
+import '../../domain/repositories/pack_update_port.dart';
 import '../local/app_database.dart' as db;
 import 'builtin_pack.dart';
 import 'ed25519_verifier.dart';
@@ -49,10 +50,10 @@ final class RemoteGetResponse {
 
 /// GET 下载能力抽象。
 abstract interface class RemoteBytesGetter {
-  Future<RemoteGetResponse> get(Uri uri);
+  Future<RemoteGetResponse> get(Uri uri, {int maxBytes = maxRemoteFileBytes});
 }
 
-/// 基于 `dio` 的生产实现（`ResponseType.bytes` + 非 2xx 不抛异常交给上层判状态码）。
+/// 逐跳检查 HTTPS，按已签名的字节数限制流式读取，避免先下载完整的超限响应。
 final class DioRemoteBytesGetter implements RemoteBytesGetter {
   DioRemoteBytesGetter({Dio? dio})
     : _dio =
@@ -62,28 +63,74 @@ final class DioRemoteBytesGetter implements RemoteBytesGetter {
               connectTimeout: remoteFetchTimeout,
               receiveTimeout: remoteFetchTimeout,
               validateStatus: (int? status) => status != null,
-              // 只允许有限跳转；防清单被 302 到不可信明文地址。
-              followRedirects: true,
-              maxRedirects: 3,
+              followRedirects: false,
             ),
           );
 
   final Dio _dio;
 
+  final RateLimiter _limiter = RateLimiter();
+
   @override
-  Future<RemoteGetResponse> get(Uri uri) async {
+  Future<RemoteGetResponse> get(Uri uri, {int maxBytes = maxRemoteFileBytes}) async {
+    CancelToken? pending;
     try {
-      final Response<List<int>> response = await _dio.get<List<int>>(
-        uri.toString(),
-        options: Options(responseType: ResponseType.bytes),
-      );
-      return RemoteGetResponse(
-        statusCode: response.statusCode ?? 0,
-        body: Uint8List.fromList(response.data ?? const <int>[]),
-      );
-    } on DioException catch (error, stackTrace) {
-      // 只把脱敏后的错误交给上层（R6/R7：不打印完整 URL）。
-      throw Failure.fromException(ErrorCodes.packDownloadFailed, error, stackTrace);
+      var next = uri;
+      for (var hop = 0; hop <= 3; hop++) {
+        if (next.scheme != 'https' || next.host.isEmpty || next.userInfo.isNotEmpty) break;
+        await _limiter.acquire(priority: RateLimitPriority.background);
+        final token = CancelToken();
+        pending = token;
+        final response = await _dio.getUri<ResponseBody>(
+          next,
+          cancelToken: token,
+          onReceiveProgress: (received, total) {
+            // 取消底层流，而不仅仅停止消费 Dio 转发的字节。
+            if (received > maxBytes || total > maxBytes) token.cancel();
+          },
+          options: Options(
+            responseType: ResponseType.stream,
+            followRedirects: false,
+            validateStatus: (status) => status != null,
+          ),
+        );
+        final data = response.data;
+        final status = response.statusCode;
+        if (data == null) break;
+        if (status != 200 || data.contentLength > maxBytes) {
+          token.cancel();
+          await data.stream
+              .listen(
+                null,
+                onError: (Object _) {
+                  // 非成功响应已取消，调用方只看状态码，不读取响应正文。
+                },
+              )
+              .cancel();
+          if (status == 429) _limiter.onRateLimited(const Duration(minutes: 1));
+          final redirect = response.headers.value('location');
+          if (redirect == null || !const {301, 302, 303, 307, 308}.contains(status)) break;
+          next = next.resolve(redirect);
+          continue;
+        }
+        final bytes = BytesBuilder(copy: false);
+        await for (final chunk in data.stream.timeout(remoteFetchTimeout)) {
+          if (bytes.length + chunk.length > maxBytes) {
+            throw Failure.of(ErrorCodes.packDownloadFailed);
+          }
+          bytes.add(chunk);
+        }
+        pending = null;
+        return RemoteGetResponse(statusCode: 200, body: bytes.takeBytes());
+      }
+      throw Failure.of(ErrorCodes.packDownloadFailed);
+    } on Failure {
+      rethrow;
+    } on Object {
+      // 不把请求地址、位置头或带参数的异常回传给界面。
+      throw Failure.of(ErrorCodes.packDownloadFailed);
+    } finally {
+      pending?.cancel();
     }
   }
 }
@@ -118,7 +165,7 @@ final class RemotePackUpdater implements PackUpdatePort {
 
     try {
       // 第 1 步：拉取远端版本清单索引。
-      final Uint8List? indexBody = await _getOk(indexUri);
+      final Uint8List? indexBody = await _getOk(indexUri, maxBytes: 1024 * 1024);
       if (indexBody == null) {
         return PackUpdateFailed(
           Failure.of(ErrorCodes.packDownloadFailed, raw: '远端版本清单请求未成功', at: DateTime.now()),
@@ -128,7 +175,7 @@ final class RemotePackUpdater implements PackUpdatePort {
       final Uri? manifestUri;
       try {
         final Object? decoded = jsonDecode(utf8.decode(indexBody, allowMalformed: false));
-        if (decoded is! Map<String, dynamic>) {
+        if (decoded is! Map<String, Object?>) {
           throw const FormatException('索引顶层不是对象');
         }
         final Object? version = decoded['version'];
@@ -144,7 +191,9 @@ final class RemotePackUpdater implements PackUpdatePort {
           Failure.of(ErrorCodes.packDownloadFailed, raw: '远端版本清单格式不合法', at: DateTime.now()),
         );
       }
-      if (remoteVersion == null || manifestUri == null) {
+      if (remoteVersion == null ||
+          manifestUri == null ||
+          !RegExp(r'^[0-9]+(?:\.[0-9]+)*$').hasMatch(remoteVersion)) {
         return PackUpdateFailed(
           Failure.of(
             ErrorCodes.packDownloadFailed,
@@ -158,7 +207,10 @@ final class RemotePackUpdater implements PackUpdatePort {
       final String? currentVersion = await activePackVersion(database);
       if (currentVersion != null) {
         final int? order = comparePackVersions(remoteVersion, currentVersion);
-        if (order == null || order <= 0) {
+        if (order == null) {
+          return PackUpdateFailed(Failure.of(ErrorCodes.packVersionIncompatible));
+        }
+        if (order <= 0) {
           return PackUpdateUpToDate(currentVersion: currentVersion);
         }
       }
@@ -179,7 +231,7 @@ final class RemotePackUpdater implements PackUpdatePort {
         final Object? decodedManifest = jsonDecode(
           utf8.decode(manifestBytes, allowMalformed: false),
         );
-        if (decodedManifest is! Map<String, dynamic>) {
+        if (decodedManifest is! Map<String, Object?>) {
           throw const FormatException('manifest 顶层不是对象');
         }
         manifest = PackManifest.fromJson(decodedManifest);
@@ -203,6 +255,11 @@ final class RemotePackUpdater implements PackUpdatePort {
         );
       }
 
+      // 索引本身未签名，不能让它把旧的合法签名包伪装成新版。
+      if (manifest.version != remoteVersion) {
+        return PackUpdateFailed(Failure.of(ErrorCodes.packVersionIncompatible));
+      }
+
       // 第 4 步：签名可信后再按 manifest 拉取各文件到内存。
       final Map<String, Uint8List> files = <String, Uint8List>{};
       var totalBytes = manifestBytes.length;
@@ -217,7 +274,11 @@ final class RemotePackUpdater implements PackUpdatePort {
             ),
           );
         }
-        final Uint8List? bytes = await _getOk(fileUri, maxBytes: maxRemoteFileBytes);
+        if (entry.byteCount > maxRemoteFileBytes ||
+            entry.byteCount > maxRemoteTotalBytes - totalBytes) {
+          return PackUpdateFailed(Failure.of(ErrorCodes.packDownloadFailed));
+        }
+        final Uint8List? bytes = await _getOk(fileUri, maxBytes: entry.byteCount);
         if (bytes == null) {
           return PackUpdateFailed(
             Failure.of(
@@ -246,10 +307,11 @@ final class RemotePackUpdater implements PackUpdatePort {
         return PackUpdateFailed(outcome.failure ?? Failure.of(ErrorCodes.packImportFailed));
       }
       final PackImportResult? result = outcome.result;
+      if (result == null) return PackUpdateFailed(Failure.of(ErrorCodes.packImportFailed));
       return PackUpdateInstalled(
-        version: outcome.version ?? manifest.version,
-        routeCount: result?.routeCount ?? 0,
-        stopCount: result?.stopCount ?? 0,
+        version: result.version,
+        routeCount: result.directionCount,
+        stopCount: result.stopCount,
       );
     } on Failure catch (failure) {
       return PackUpdateFailed(failure);
@@ -262,7 +324,7 @@ final class RemotePackUpdater implements PackUpdatePort {
   }
 
   Future<Uint8List?> _getOk(Uri uri, {int maxBytes = maxRemoteFileBytes}) async {
-    final RemoteGetResponse response = await _getter.get(uri);
+    final RemoteGetResponse response = await _getter.get(uri, maxBytes: maxBytes);
     if (response.statusCode != 200 || response.body.length > maxBytes) {
       return null;
     }
@@ -273,7 +335,11 @@ final class RemotePackUpdater implements PackUpdatePort {
     final String trimmed = raw.trim();
     if (trimmed.isEmpty) return null;
     final Uri? parsed = base == null ? Uri.tryParse(trimmed) : base.resolve(trimmed);
-    if (parsed == null || parsed.scheme != 'https' || parsed.host.isEmpty) return null;
+    if (parsed == null ||
+        parsed.scheme != 'https' ||
+        parsed.host.isEmpty ||
+        parsed.userInfo.isNotEmpty)
+      return null;
     return parsed;
   }
 }

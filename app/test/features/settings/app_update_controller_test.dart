@@ -46,6 +46,16 @@ void main() {
     expect(port.checks, 3);
     expect(hints, hasLength(2));
   });
+  test('重启后即便自动检查已关，也从系统回读当前版本且不查询远端', () async {
+    prefs.values['appUpdate.auto'] = 'false';
+    port.current = '0.1.3';
+    final c = make();
+    await c.resume();
+    expect(c.installed, '0.1.3');
+    expect(port.checks, 0);
+    expect(c.phase, UpdatePhase.idle);
+  });
+
   test('关闭自动检查后跨会话生效，主动检查仍能发现更新', () async {
     final c = make();
     await c.resume();
@@ -138,6 +148,25 @@ void main() {
     expect(port.installs, 1);
     expect(c.phase, UpdatePhase.requested);
   });
+  test('系统取消安装不自动重试，手动再装复用下载文件并回读真实安装版本', () async {
+    final c = make();
+    port.outcome = InstallOutcome.cancelled;
+    await c.resume();
+    await c.download();
+    expect(c.phase, UpdatePhase.cancelled);
+    await c.resume();
+    expect(port.installs, 1);
+    expect(c.phase, UpdatePhase.cancelled);
+    port.outcome = InstallOutcome.requested;
+    port.current = '0.1.2';
+    await c.install();
+    expect(port.installs, 2);
+    expect(port.downloads, 1);
+    expect(c.installed, '0.1.2');
+    expect(c.release, isNull);
+    expect(c.phase, UpdatePhase.current);
+  });
+
   test('只有主动打开授权页才在返回时重验，拒绝不循环跳设置', () async {
     port.outcome = InstallOutcome.permissionRequired;
     final c = make();

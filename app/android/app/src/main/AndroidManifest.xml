@@ -22,15 +22,10 @@
              显式关闭 allowBackup，避免 Android Auto Backup 把本地库上传到用户
              Google/厂商云空间，或在换机/恢复时把旧缓存恢复到新环境。卸载重装
              会清空收藏与设置，已在 PRIVACY.md 明示。 -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.updates"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/app_update_paths" />
-        </provider>
+        <!-- 只有本应用创建的显式 PendingIntent 承接系统会话回调。 -->
+        <receiver
+            android:name=".AppInstallReceiver"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

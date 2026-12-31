@@ -18,6 +18,8 @@ import 'package:puretransit/core/error/error_codes.dart';
 import 'package:puretransit/core/error/failure.dart';
 import 'package:puretransit/design_system/design_system.dart';
 import 'package:puretransit/domain/repositories/preferences_repository.dart';
+import 'package:puretransit/domain/repositories/pack_update_port.dart';
+import 'package:puretransit/features/settings/pack_update_controller.dart';
 import 'package:puretransit/features/settings/settings_page.dart';
 import 'package:puretransit/features/settings/dark_map_filter_controller.dart';
 import 'package:puretransit/features/settings/theme_mode_controller.dart';
@@ -52,7 +54,45 @@ Widget _host(Widget child) {
   return MaterialApp(theme: AppTheme.light(), home: child);
 }
 
+final class _PackPort implements PackUpdatePort {
+  @override
+  bool get isConfigured => true;
+  @override
+  Future<PackUpdateResult> checkAndInstall() async =>
+      const PackUpdateInstalled(version: '2026.12.31', routeCount: 23, stopCount: 41);
+}
+
 void main() {
+  testWidgets('自动更新离线数据包可单独关闭，手动更新后立即切换版本和方向数', (tester) async {
+    final prefs = UpdatePrefs()..values['appUpdate.auto'] = 'true';
+    final pack = PackUpdateController(port: _PackPort(), preferences: prefs);
+    addTearDown(pack.dispose);
+    await pack.resume();
+    await tester.pumpWidget(
+      _host(
+        SettingsPage(
+          theme: ThemeModeController(preferences: prefs),
+          darkMap: DarkMapFilterController(preferences: prefs),
+          activePackVersion: '2026.12.26',
+          routeCount: 22,
+          packUpdate: pack,
+        ),
+      ),
+    );
+    final toggle = find.text('自动更新离线数据包');
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text('2026.12.31 版'), findsOneWidget);
+    expect(find.text('23 条线路方向'), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(prefs.values['packUpdate.auto'], 'false');
+    expect(prefs.values['appUpdate.auto'], 'true');
+    await tester.ensureVisible(find.text('检查更新'));
+    await tester.tap(find.text('检查更新'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('已更新到 2026.12.31'), findsOneWidget);
+  });
   testWidgets('手动检查可重试，切源重置进度，授权与离线数据包互不干扰', (tester) async {
     final prefs = UpdatePrefs()..values['appUpdate.auto'] = 'false';
     final port = UpdatePort()..failed = true;

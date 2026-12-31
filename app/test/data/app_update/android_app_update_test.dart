@@ -21,6 +21,7 @@ void main() {
   test('只交接固定版本的校验参数，不把安装请求当作升级成功', () async {
     for (final entry in {
       'permission': InstallOutcome.permissionRequired,
+      'cancelled': InstallOutcome.cancelled,
       'requested': InstallOutcome.requested,
       'background': InstallOutcome.notForeground,
     }.entries) {
@@ -30,6 +31,22 @@ void main() {
         return entry.key;
       });
       expect(await platform.install(target), entry.value);
+    }
+  });
+
+  test('系统拦截、冲突、无效包和空间不足分别提示，不把请求当安装成功', () async {
+    for (final entry in {
+      'blocked': '阻止',
+      'storage': '空间',
+      'incompatible': '兼容',
+      'conflict': '冲突',
+      'invalid': '无效',
+    }.entries) {
+      messenger.setMockMethodCallHandler(channel, (_) async => entry.key);
+      await expectLater(
+        platform.install(target),
+        throwsA(isA<Failure>().having((f) => f.message, '安装失败提示', contains(entry.value))),
+      );
     }
   });
 

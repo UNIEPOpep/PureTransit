@@ -20,18 +20,18 @@
 
 ## 应用版本与更新清单
 
-应用发布与下节离线数据包是两套流程。0.1.1 的公开版本名是 `0.1.1`，Android 整数版本码为 `2`，发布标签是 `v0.1.1`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+应用发布与下节离线数据包是两套流程。0.1.2 的公开版本名是 `0.1.2`，Android 整数版本码为 `3`，发布标签是 `v0.1.2`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
 
-1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。将待发布附件命名为 `puretransit-release-v0.1.1.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
+1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。将待发布附件命名为 `puretransit-release-v0.1.2.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
    ```bash
-   python tools/prepare_app_update.py ../dist/puretransit-release-v0.1.1.apk --version 0.1.1 --notes "新增应用内检查更新与下载" --output ../dist/latest.json
+   python tools/prepare_app_update.py ../dist/puretransit-release-v0.1.2.apk --version 0.1.2 --notes "改用系统安装会话，支持离线数据包自动更新" --output ../dist/latest.json
    ```
 
    工具只写新文件，不签名、不上传、不替代 APK 验签。输出 UTF-8 对象：`version` 为三段数字字符串，`size` 为 APK 实际字节数，`sha256` 为 64 位十六进制，`notes` 为可选纯文本（最多 600 字符）。不要上传示例摘要或给清单添加可执行下载地址。
-2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.1.1.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
+2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.1.2.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
 3. 确认两个来源都能下载且摘要相同，**最后**更新主站 `/app/latest.json`，设 JSON 类型和短缓存或重新验证。主站直接返回 200，不依赖网页或跳转；应用清单上限 1 MiB，APK 上限 256 MiB。清单勿覆盖离线包索引。未上线前不得声称双源已实测。
-4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。首版不含该入口，需先手动覆盖；从 0.1.1 起才可验证应用内升级至更高版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
+4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。首版不含该入口，需先手动覆盖；从 0.1.1 起才可验证应用内升级至更高版本。**从 0.1.1 升级到 0.1.2 走的是旧安装逻辑**；验证新 `PackageInstaller` 会话须从含新实现的版本发起，使用同证书、更高版本码的测试目标，分别测试取消、权限返回及重启后版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
 
 ## 1.1 离线数据包托管与版本清单格式（阶段二）
 
@@ -41,7 +41,7 @@
   ```
 - 客户端先拉 `latest.json` 比对版本，再拉 `manifest.json` **先验 Ed25519 签名**，通过后下载其余文件并复用 `PackInstaller` 逐文件验 SHA-256 与事务导入；失败保留旧包。
   - 索引与包文件地址要求：必须是 HTTPS 且最终请求返回 **HTTP 200**（`remote_pack_updater.dart` 只把 200 判为成功，最多跟随 3 次跳转；单文件上限 32 MB、整包上限 64 MB、单次连接/读取超时 20 秒）。`manifestUrl` 支持绝对 URL 或相对索引地址解析出的路径。
-  - 客户端只触发比较与拉取：由用户在设置页主动点「检查更新」，**启动时不自动请求远端索引**（与下文 ADR-0013 早期设想的「启动自动拉索引」不同，以实际代码为准）。
+  - 0.1.2 起配置后默认在首屏就绪或恢复前台时自动检查、下载并安装更高版本，每 24 小时至多自动尝试一次，失败也计入间隔。验收独立开关、重启限频、手动检查、索引与已签名版本不一致时拒绝导入。
 - **一键生成上传目录与 `latest.json`（纯本地脚本，不联网、不需要对象存储密钥）**：`python tools/prepare_pack_upload.py --public-base-url https://你的分发域名`（若 `latest.json` 放在桶根 `v1/` 同级目录，也可不传 `--public-base-url` 生成相对路径 `manifestUrl`，客户端会自动按 `latest.json` 所在地址解析）。默认输出到 `.dsh-tmp/pack-upload/`（已被 `.gitignore` 忽略），其中的 `upload_manifest.json` 列出每个文件的桶内 key、Content-Type、Cache-Control 和**上传顺序（`latest.json` 必须最后传）**。改传子目录加 `--prefix mypack`。
 - 对象存储注意：**腾讯云 COS 2024-01-01 后创建的桶用默认域名不支持下载 apk/ipa**；**阿里云 OSS 2025-03-20 后新用户大陆地域默认外网域名收紧直链分发**；大陆地域绑定自定义域名必须 ICP 备案。想免备案可用**中国香港地域桶 + 绑定自定义域名（不套中国大陆 CDN 节点）**，并关闭桶的公共列举。
 

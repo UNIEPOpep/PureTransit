@@ -32,7 +32,7 @@ final class PackUpdateInstalled extends PackUpdateResult {
   final int stopCount;
 }
 
-/// 远端包版本不高于本机生效版本（或版本格式无法判定新旧时保守视为无需更新）。
+/// 远端版本不高于本机生效版本。无法比较版本时返回失败，不能报告最新。
 final class PackUpdateUpToDate extends PackUpdateResult {
   const PackUpdateUpToDate({required this.currentVersion});
 

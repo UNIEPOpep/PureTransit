@@ -37,7 +37,7 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // 公开版本名只含三段数字；Android 覆盖安装所需的整数码独立递增。
-        versionCode = 2
+        versionCode = 3
         versionName = flutter.versionName
     }
 

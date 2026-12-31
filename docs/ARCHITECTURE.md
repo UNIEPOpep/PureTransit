@@ -99,7 +99,7 @@
 
 `features/shared/project_actions.dart` 供线路反馈与关于页共用。`puretransit/app` 平台通道承接两个固定 GitHub 页面的外部浏览器分发、本机版本与设备类别读取，以及应用更新的缓存目录、来源授权和系统安装交接。剪贴板由用户主动触发，不把运行环境附到外链上。
 
-应用更新独立于离线包。组合根注入 `AppUpdatePort`，首页就绪后和恢复前台时由 `AppUpdateController` 读取本地偏好 `appUpdate.auto`、`appUpdate.lastAttempt`，控制自动检查间隔。`data/app_update` 优先请求项目静态清单，失败才访问 GitHub Releases API；下载只取指定版本的 APK，切源重置进度，读取过程限制大小并计算摘要。Android 在工作线程重新核对私有缓存文件的摘要、应用标识、版本及证书，前台才交给系统安装器。见[分发约定](RELEASE.md#应用版本与更新清单)。
+应用更新独立于离线包。组合根注入 `AppUpdatePort`，首页就绪后和恢复前台时由 `AppUpdateController` 读取本地偏好 `appUpdate.auto`、`appUpdate.lastAttempt`，控制自动检查间隔。`data/app_update` 优先请求项目静态清单，失败才访问 GitHub Releases API；下载只取指定版本的 APK，切源重置进度，读取过程限制大小并计算摘要。Android 使用 `PackageInstaller.Session`，限定本应用包名并核对签名、版本和递增版本码；写入会话时核对字节数与摘要，前台提交，由系统请求用户确认。显式回调发给非导出接收器并按会话编号匹配，最终版本以系统回读为准。见[分发约定](RELEASE.md#应用版本与更新清单)。
 
 **`features/app/` 为什么存在**：数据库打开、组合根装配都是**可能失败**的异步操作，
 而 `main()` 里 `runApp()` 之前不能 `await`（会白屏且没有失败态可显示）。所以
@@ -240,18 +240,18 @@ Activity 视图树里叠原生静态图片：Flutter 首帧绘制前的预绘制
   → 走 PackInstaller：验 Ed25519 签名 → 逐文件 SHA-256 → Drift 单事务导入（失败回滚）
   → 若导入后仍无任何可用包：app_root 跳 `/startup-failure`（PACK_ABSENT），不放进空目录首页
 
-【阶段二：用户在设置页点「检查更新」（未配置 PACK_MANIFEST_URL 时按钮禁用）】
+【阶段二：首屏就绪或返回前台自动检查，或用户在设置页点「检查更新」】
   → RemotePackUpdater 仅允许 HTTPS 索引地址（未配置/非 HTTPS → 「未配置更新源」，不发请求）
   → GET 索引 latest.json（含 version、manifestUrl；manifestUrl 支持相对路径按索引 URL 解析）
-  → comparePackVersions：远端 version <= 本机版本或格式不可比较 → 返回「最新（当前 X 版）」
+  → comparePackVersions：无法比较则报错；远端版本不高于本机时不再下载
   → 版本更新才 GET manifest.json，先用内置 releasePublicKeyBase64 验 Ed25519（不信任索引哈希）
-  → 验签通过后按 files[] 下载各 JSON 文件到内存（单文件 ≤32MB、总量 ≤64MB，HTTP 200 才收）
+  → 验签通过且签名版本与索引一致才按 files[] 下载各 JSON 文件到内存（单文件 ≤32MB、总量 ≤64MB，HTTP 200 才收）
   → 交给同一个 PackInstaller 二次验签 + SHA-256 + Drift 单事务导入
      （成功后 isActive 切到新版本，旧 pack_meta 行保留；不触碰收藏/对比/偏好表）
-  → 任何失败：事务回滚保留旧包，设置页显示「<失败原因> · 旧包仍可用」
+  → 下载、校验或导入失败保留旧包；提交后重读目录失败时提示重启，不声称回滚
 ```
 
-**注意**：阶段二由用户在设置页**手动触发**，App 启动时**不会**自动请求远端索引；本客户端也不下载 zip 包，而是下载 `manifest.json` 及其 `files[]` 列出的 JSON 文件。远端包目录需保持文件相对路径与 `manifest.json` 所在目录一致。
+0.1.2 起独立记录 `packUpdate.auto` 和 `packUpdate.lastAttempt`。已配置时默认开启，自动尝试间隔 24 小时，失败也计入；读写偏好失败不自动联网。手动检查不受间隔限制，两个入口不能并发安装。新包提交后重读目录、接驳和版本并重建换乘与终点索引。客户端不下载 zip 包，而是下载 `manifest.json` 及其 `files[]` 列出的 JSON 文件。远端包目录需保持文件相对路径与 `manifest.json` 所在目录一致。
 
 ### 3.3 ETA
 

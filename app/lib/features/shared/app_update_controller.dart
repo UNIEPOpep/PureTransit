@@ -16,6 +16,7 @@ enum UpdatePhase {
   ready,
   permission,
   requested,
+  cancelled,
   failed,
 }
 
@@ -120,8 +121,23 @@ final class AppUpdateController extends ChangeNotifier {
         await install();
         return;
       }
-      if (_phase == UpdatePhase.permission || _phase == UpdatePhase.requested) return;
+      if (_phase == UpdatePhase.permission ||
+          _phase == UpdatePhase.requested ||
+          _phase == UpdatePhase.cancelled)
+        return;
       if (!_loaded) await _load();
+      if (_disposed || !_foreground || busy) return;
+      // 自更新成功可能终止旧进程；版本回读与自动联网开关、限频无关。
+      if (_installed == null) {
+        try {
+          _installed = await port.installedVersion();
+          if (_disposed) return;
+          notifyListeners();
+        } on Object catch (error) {
+          _fail(error, '无法读取当前应用版本');
+          return;
+        }
+      }
       if (_disposed || !_foreground || busy) return;
       await check(automatic: true);
     } finally {
@@ -157,7 +173,7 @@ final class AppUpdateController extends ChangeNotifier {
       }
     }
     try {
-      _installed = await port.installedVersion();
+      if (!automatic || _installed == null) _installed = await port.installedVersion();
       if (_disposed) return;
       if (automatic && (!_foreground || !this.automatic)) {
         _set(UpdatePhase.idle);
@@ -218,12 +234,30 @@ final class AppUpdateController extends ChangeNotifier {
     if (_disposed ||
         !_foreground ||
         target == null ||
-        !const {UpdatePhase.ready, UpdatePhase.permission, UpdatePhase.requested}.contains(_phase))
+        !const {
+          UpdatePhase.ready,
+          UpdatePhase.permission,
+          UpdatePhase.requested,
+          UpdatePhase.cancelled,
+        }.contains(_phase))
       return;
     _set(UpdatePhase.verifying);
     try {
       final result = await port.install(target);
+      if (_disposed) return;
+      if (result == InstallOutcome.requested) {
+        // 自更新会重启进程。即便旧进程收到了成功回调，也以系统实装版本为准。
+        final current = await port.installedVersion();
+        if (_disposed) return;
+        _installed = current;
+        if (compareAppVersions(current, target.version) >= 0) {
+          _release = null;
+          _set(UpdatePhase.current);
+          return;
+        }
+      }
       _set(switch (result) {
+        InstallOutcome.cancelled => UpdatePhase.cancelled,
         InstallOutcome.requested => UpdatePhase.requested,
         InstallOutcome.permissionRequired => UpdatePhase.permission,
         InstallOutcome.notForeground => UpdatePhase.ready,
