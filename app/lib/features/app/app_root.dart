@@ -54,6 +54,8 @@ import '../favorites/favorites_controller.dart';
 import '../../domain/usecases/toggle_favorite.dart';
 import '../favorites/favorites_sort_hint.dart';
 import '../settings/dark_map_filter_controller.dart';
+import '../shared/announcement_controller.dart';
+import '../shared/announcement_views.dart';
 import '../shared/app_update_controller.dart';
 import '../settings/pack_update_controller.dart';
 import '../../domain/entities/compare_route.dart';
@@ -92,7 +94,9 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       unawaited(_pages.appUpdate?.resume());
       unawaited(_pages._packUpdate?.resume());
+      unawaited(_pages.announcements?.resume());
     } else {
+      _pages.announcements?.pause();
       _pages.appUpdate?.pause();
       _pages._packUpdate?.pause();
     }
@@ -280,6 +284,7 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
         if (mounted && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
           unawaited(_pages.appUpdate?.resume());
           unawaited(_pages._packUpdate?.resume());
+          unawaited(_pages.announcements?.resume());
         }
       });
       // ETA 在首帧之后才取（`docs/UI-DESIGN.md` §5 的冷启动顺序）。放这里而
@@ -369,6 +374,7 @@ final class _LivePages implements RouterPages {
   _LivePages({required this.showToast, required this.onUpdate});
   final void Function(String) onUpdate;
   AppUpdateController? appUpdate;
+  AnnouncementController? announcements;
 
   /// 弹一条短提示。由 `_AppRootState` 注入 —— 这里没有 `BuildContext`。
   final void Function(String message) showToast;
@@ -415,6 +421,9 @@ final class _LivePages implements RouterPages {
     unawaited(_darkMap.load());
     _packUpdate?.dispose();
     appUpdate?.dispose();
+    announcements?.dispose();
+    announcements = AnnouncementController(port: deps.announcements, preferences: deps.preferences)
+      ..setCatalog(deps.catalogDirections);
     appUpdate = AppUpdateController(
       port: deps.appUpdater,
       preferences: deps.preferences,
@@ -434,6 +443,7 @@ final class _LivePages implements RouterPages {
     if (!identical(_deps, deps)) return;
     _stopTransfers = StopTransferIndex.fromDirections(deps.catalogDirections);
     _stopTermini = TerminusIndex(deps.catalogDirections);
+    announcements?.setCatalog(deps.catalogDirections);
     // 路由持有已创建的页面，单独刷新根主题无法更新首页中的旧目录引用。
     _router?.refresh();
     _refreshHome();
@@ -505,6 +515,8 @@ final class _LivePages implements RouterPages {
     _packUpdate = null;
     appUpdate?.dispose();
     appUpdate = null;
+    announcements?.dispose();
+    announcements = null;
   }
 
   void attachRouter(GoRouter router) => _router = router;
@@ -659,6 +671,7 @@ final class _LivePages implements RouterPages {
     }
     return HomeFeed(
       favorites: deps.favorites.controller,
+      announcements: announcements,
       termini: _stopTermini,
       transfers: _stopTransfers,
       favoriteActions: (
@@ -981,6 +994,14 @@ final class _LivePages implements RouterPages {
 
     return RouteDetailPage(
       direction: direction,
+      announcements: switch (announcements) {
+        final c? => RelatedAnnouncements(
+          controller: c,
+          matches: (n) =>
+              n.matchesRoute(direction.route.id, direction.direction, name: direction.route.name),
+        ),
+        null => null,
+      },
       getEtaForStops: deps.favorites.getEtaForStops,
       vehicleFetcher: deps.vehicleFetcherFor(direction),
       initialStationIndex: stationIndex,
@@ -1195,8 +1216,17 @@ final class _LivePages implements RouterPages {
     if (target.stop == null) {
       return StopDetailPlaceholderPage(args: args);
     }
+    final names = {for (final p in target.platforms) p.stop.id: p.stop.name};
+    final ids = names.keys.toSet();
     return StopDetailPage(
       target: target,
+      announcements: switch (announcements) {
+        final c? => RelatedAnnouncements(
+          controller: c,
+          matches: (n) => n.matchesStops(ids, names: names),
+        ),
+        null => null,
+      },
       getEtaForStops: deps.favorites.getEtaForStops,
       termini: _stopTermini,
       compareEntries: _compare?.routes ?? const <CompareRoute>[],

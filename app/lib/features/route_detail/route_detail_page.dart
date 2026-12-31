@@ -76,6 +76,7 @@ class RouteDetailPage extends StatefulWidget {
     this.onOpenSameStationRoute,
     this.onOpenStop,
     this.notice,
+    this.announcements,
     super.key,
   });
 
@@ -180,6 +181,7 @@ class RouteDetailPage extends StatefulWidget {
   /// 页首提示。用于两件**不能沉默**的事：URL 要的方向包里没有（已退回另一侧）、
   /// `view=map` 还没接上。不传就不显示 —— 正常路径下不该有横幅。
   final String? notice;
+  final Widget? announcements;
 
   @override
   State<RouteDetailPage> createState() => _RouteDetailPageState();
@@ -300,6 +302,7 @@ class _RouteDetailPageState extends State<RouteDetailPage> with RefreshVisibilit
         builder: (BuildContext context, Widget? _) {
           return Column(
             children: <Widget>[
+              if (widget.announcements case final entry?) entry,
               if (widget.notice case final String notice)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(

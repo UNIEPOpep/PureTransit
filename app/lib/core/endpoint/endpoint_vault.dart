@@ -20,6 +20,24 @@ import 'vault_data.dart';
 abstract final class EndpointVault {
   // 公开分发端点与公交上游分开，不接受版本清单下发的新主机。
   static String get appDistribution => ['puretransit', 'uniepopep', 'cn'].join('.');
+
+  /// 只复用离线索引的 HTTPS 源，绝不转发其路径、口令和查询参数。
+  static Iterable<Uri> announcementSources(String packIndex) sync* {
+    const path = '/announcements/latest.json';
+    final primary = Uri.https(appDistribution, path);
+    yield primary;
+    final index = Uri.tryParse(packIndex.trim());
+    if (index == null ||
+        index.scheme != 'https' ||
+        index.host.isEmpty ||
+        index.userInfo.isNotEmpty ||
+        index.port < 1 ||
+        index.port > 65535)
+      return;
+    final backup = Uri(scheme: 'https', host: index.host, port: index.port, path: path);
+    if (backup != primary) yield backup;
+  }
+
   static String get releaseApi => ['api', 'github', 'com'].join('.');
   static String get releaseSite => ['github', 'com'].join('.');
   static bool isReleaseAsset(String host) =>

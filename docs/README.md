@@ -4,10 +4,11 @@
 
 ## 乘客与反馈者
 
+- [0.2.0 发行说明](RELEASE-0.2.0.md)：出行公告使用方法、覆盖升级与安装包校验信息。
 - [从找站到等车](RIDER-GUIDE.md)：辨别同名站、选择方向、比较候选线路、读懂预测。
 - [平台支持与排错](../SUPPORT.md)：分清定位、底图和实时服务的问题，选择反馈模板。
 - [数据与隐私](../PRIVACY.md) · [安全报告](../SECURITY.md)：哪些信息不适合公开，如何处理误发。
-- [MVP 0.1.0 发布说明](../CHANGELOG.md) · [产品定义](PRODUCT.md) · [路线图](ROADMAP.md)：本版功能、产品边界与后续计划。
+- [最新正式版](https://github.com/UNIEPOpep/PureTransit/releases/latest) · [变更日志](../CHANGELOG.md) · [产品定义](PRODUCT.md) · [路线图](ROADMAP.md)：区分已发行版本、开发中改动与后续计划。
 
 ## 工程与数据
 
@@ -21,6 +22,8 @@
 | 发布构建与上线检查单 | [Android 发布检查单](RELEASE.md) | [Release 签名建库教程](RELEASE_SIGNING.md) · [地图与坐标](MAP.md) §5.3 · [数据与隐私](../PRIVACY.md) |
 
 ## 贡献与维护
+
+- [出行公告编辑器](../tools/announcements/README.md) · [分发和签名方案](decisions-announcements.md)
 
 - [贡献流程](../CONTRIBUTING.md) · [行为准则](../CODE_OF_CONDUCT.md) · [工作流评审稿](WORKFLOWS.md)
 - [代理入口](../AGENTS.md) · [代码约定](ai/CONVENTIONS.md) · [协作说明](ai/README.md) · [决策笔记](ai/notes/README.md)

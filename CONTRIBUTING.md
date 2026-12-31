@@ -14,7 +14,7 @@
 
 ## 0. 当前阶段
 
-> **[MVP 0.1.0 发布](CHANGELOG.md)**。欢迎提交 Issue 和 PR。反馈问题时请注明应用版本；涉及线路、站序或时刻表时，也请附上「设置 → 离线数据包」中的数据版本。
+> [最新正式版](https://github.com/UNIEPOpep/PureTransit/releases/latest) · [变更日志](CHANGELOG.md)。欢迎提交 Issue 和 PR。反馈问题时请注明应用版本；涉及线路、站序或时刻表时，也请附上「设置 → 离线数据包」中的数据版本。
 
 当前进度与下一步见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 

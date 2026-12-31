@@ -29,6 +29,8 @@ import '../../domain/entities/nearby_stop.dart';
 import '../../domain/entities/route_direction.dart';
 import '../compare/compare_controller.dart';
 import '../favorites/favorites_controller.dart';
+import '../shared/announcement_controller.dart';
+import '../shared/announcement_views.dart';
 import '../shared/nearby/nearby_controller.dart';
 import '../shared/nearby/nearby_eta_controller.dart';
 import '../shared/nearby/nearby_tab.dart';
@@ -48,6 +50,7 @@ import 'home_panel.dart' show CompareTab, FavoritesTab, FavoriteFeedActions;
 class HomeFeed extends StatelessWidget {
   const HomeFeed({
     required this.favorites,
+    this.announcements,
     this.clock = const SystemClock(),
     this.termini,
     this.transfers,
@@ -86,6 +89,7 @@ class HomeFeed extends StatelessWidget {
 
   final VoidCallback? onOpenSettings;
   final VoidCallback? onOpenAbout;
+  final AnnouncementController? announcements;
 
   /// 附近站点控制器。`null` = 这个构建没有接定位。
   final NearbyController? nearby;
@@ -135,6 +139,7 @@ class HomeFeed extends StatelessWidget {
           clock: clock,
           favorites: favorites,
           nearby: nearby,
+          announcements: announcements,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -149,11 +154,22 @@ class HomeFeed extends StatelessWidget {
                   slivers: [
                     SliverList.list(
                       children: <Widget>[
-                        _CityHeader(onOpenSettings: onOpenSettings, onOpenAbout: onOpenAbout),
+                        _CityHeader(
+                          onOpenSettings: onOpenSettings,
+                          onOpenAbout: onOpenAbout,
+                          announcements: announcements,
+                        ),
                         if (onOpenSearch case final VoidCallback openSearch) ...<Widget>[
                           const SizedBox(height: AppSpacing.md),
                           _SearchField(onTap: openSearch),
                         ],
+                        if (announcements case final c?)
+                          AnnouncementSummary(
+                            controller: c,
+                            favorites: favorites,
+                            keys: () => favorites.favorites.map((f) => f.key),
+                            catalog: catalog,
+                          ),
                         const SizedBox(height: AppSpacing.lg),
                         const _SectionHeader(title: '收藏'),
                         const SizedBox(height: AppSpacing.xs),
@@ -225,12 +241,14 @@ class _HomeRefresh extends StatefulWidget {
     required this.clock,
     required this.favorites,
     required this.nearby,
+    required this.announcements,
     required this.child,
   });
 
   final Clock clock;
   final FavoritesController favorites;
   final NearbyController? nearby;
+  final AnnouncementController? announcements;
   final Widget child;
 
   @override
@@ -249,19 +267,20 @@ class _HomeRefreshState extends State<_HomeRefresh> {
     await Future.wait([
       widget.favorites.refreshEta(),
       if (widget.nearby case final nearby?) nearby.refresh(),
+      if (widget.announcements case final notices?) notices.refresh(),
     ]);
   }
 
   @override
   Widget build(BuildContext context) => RefreshIndicator(
     onRefresh: _refresh,
-    semanticsLabel: '刷新收藏和附近站点',
+    semanticsLabel: widget.announcements?.port.configured == true ? '刷新收藏、附近站点和出行公告' : '刷新收藏和附近站点',
     color: context.colors.ink,
     child: widget.child,
   );
 }
 
-/// 顶部：「贵阳」城市标题 + 关于 + 设置。
+/// 顶部：城市名靠左，出行公告、关于和设置靠右。
 ///
 /// 城市标题是 trackr 的标志性元素之一，也是这一页唯一能一眼说明「数据属于
 /// 哪座城市」的地方 —— 静态包只覆盖贵阳，用户不该猜。
@@ -272,7 +291,8 @@ class _HomeRefreshState extends State<_HomeRefresh> {
 /// 二来 40pt 的中文是下面小节标题（20pt）的两倍，一进 App 就是两个字压满屏宽。
 /// 这里用 `title` 字阶（20/28 SemiBold），与小节标题同量级、靠字重区分。
 class _CityHeader extends StatelessWidget {
-  const _CityHeader({this.onOpenSettings, this.onOpenAbout});
+  const _CityHeader({this.onOpenSettings, this.onOpenAbout, this.announcements});
+  final AnnouncementController? announcements;
 
   final VoidCallback? onOpenSettings;
   final VoidCallback? onOpenAbout;
@@ -280,18 +300,17 @@ class _CityHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
+        Text('贵阳', style: context.type.cityTitle),
+        // 公告占用剩余宽度并贴右；未读数消失时留白在城市名一侧，不移动图标。
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(
-              '贵阳',
-              // 用专门的 `cityTitle`（24/32 Bold，不带 tnum）：`routeTitle`
-              // 是给线路名的、带等宽数字；`etaHero` 是 ETA 主数字。城市名两者
-              // 都不该复用（2026-12-11 真机缺陷）。
-              style: context.type.cityTitle,
-            ),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: switch (announcements) {
+              final c? => AnnouncementEntry(controller: c),
+              null => null,
+            },
           ),
         ),
         if (onOpenAbout case final VoidCallback about)

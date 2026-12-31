@@ -42,6 +42,7 @@ import 'stop_detail_lines.dart';
 class StopDetailPage extends StatefulWidget {
   const StopDetailPage({
     required this.target,
+    this.announcements,
     required this.getEtaForStops,
     this.onOpenRoute,
     this.termini,
@@ -55,6 +56,7 @@ class StopDetailPage extends StatefulWidget {
 
   /// 站台与经停线路的解析结果（见 `stop_detail_lines.dart`）。
   final StopDetailTarget target;
+  final Widget? announcements;
 
   final GetEtaForStops getEtaForStops;
 
@@ -213,6 +215,7 @@ class _StopDetailPageState extends State<StopDetailPage> with RefreshVisibility<
           }
           return Column(
             children: <Widget>[
+              if (widget.announcements case final entry?) entry,
               if (widget.target.missingStopIds.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(

@@ -8,6 +8,8 @@
 
 ## 1. 版本总览
 
+[0.2.0 · 出行公告](RELEASE-0.2.0.md)新增[应用内公告](RIDER-GUIDE.md#出行公告)及[本机编辑器](../tools/announcements/README.md)。这里的 0.2.0 是应用版本，与下表的早期里程碑编号不同。已发布的版本以 [GitHub Releases](https://github.com/UNIEPOpep/PureTransit/releases/latest) 为准。
+
 MVP 0.1.0 包含原计划 v0.1.0 至 v0.5.0 的主要功能。下表和各节沿用 2026-11-08 的里程碑编号，便于对照开发记录；各节的「进度注」只反映当时状态。
 
 | 原里程碑 | 主题 | 当前状态 |

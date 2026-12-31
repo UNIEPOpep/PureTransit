@@ -215,7 +215,10 @@ Android release 命令中的 `0.1.1-arm64` 是符号目录示例，**不是版�
 
 | 收尾规则 | 核对方式 |
 |---|---|
+| 未单独获准，不得改动真机全局设置；减弱动画优先用组件测试或模拟器 | 获准临时修改前先记录设置值和系统实际生效值，结束时复核两者。动画需看 `dumpsys window windows` 的 `Animation settings`；`settings get` 返回 `null` 不代表已恢复，未恢复要立即告知。 |
+| 首页下拉同时检查出行公告，已读和未读时右侧图标不移位 | [首页交互回归](app/test/features/home/home_title_scale_test.dart)实际下拉、打开公告后返回，并核对不同屏宽下的按钮位置。 |
 | 正式交付沿用 ARM64 单架构，包体小于 30 MB | [清单工具](tools/prepare_app_update.py)校验架构和大小；用[回归测试](tools/test_prepare_app_update.py)复核 |
+| 本地配置不是构建产物，即使已被 Git 忽略也不得清理 | 清理前后仅用文件元数据核对 `config/dev.json`、`config/prod.json` 和签名配置是否仍在；禁止清理 `config/`、密钥目录或批量删除忽略项。发现配置缺失或意外变化立即停止并报告。 |
 | 每次开发验收后清掉本次可再生成的产物，包括 debug 包、重复 APK、构建与测试缓存、临时日志及脚本 | 先核对实际路径、跟踪状态和符号备份，清理后复查成品摘要与源码差异。保留最终交付件、不可复现的符号、配置和用户文件；不跟随链接、不清全局缓存 |
 
 Android 应用标识（`applicationId` / `namespace`）为 `com.puretransit.app`，应用显示名为「问津净途」；

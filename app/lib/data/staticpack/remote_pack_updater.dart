@@ -15,6 +15,7 @@
 /// - 不打印完整 URL、响应体或签名，异常统一折成 `Failure`（R6/R7/R10）。
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -55,7 +56,7 @@ abstract interface class RemoteBytesGetter {
 
 /// 逐跳检查 HTTPS，按已签名的字节数限制流式读取，避免先下载完整的超限响应。
 final class DioRemoteBytesGetter implements RemoteBytesGetter {
-  DioRemoteBytesGetter({Dio? dio})
+  DioRemoteBytesGetter({Dio? dio, this.maxRedirects = 3, this.deadline})
     : _dio =
           dio ??
           Dio(
@@ -68,17 +69,22 @@ final class DioRemoteBytesGetter implements RemoteBytesGetter {
           );
 
   final Dio _dio;
+  final int maxRedirects;
+  final Duration? deadline;
 
   final RateLimiter _limiter = RateLimiter();
 
   @override
   Future<RemoteGetResponse> get(Uri uri, {int maxBytes = maxRemoteFileBytes}) async {
     CancelToken? pending;
+    final timeout = deadline;
+    final timer = timeout == null ? null : Timer(timeout, () => pending?.cancel());
     try {
       var next = uri;
-      for (var hop = 0; hop <= 3; hop++) {
+      for (var hop = 0; hop <= maxRedirects; hop++) {
         if (next.scheme != 'https' || next.host.isEmpty || next.userInfo.isNotEmpty) break;
         await _limiter.acquire(priority: RateLimitPriority.background);
+        if (timer?.isActive == false) break;
         final token = CancelToken();
         pending = token;
         final response = await _dio.getUri<ResponseBody>(
@@ -130,6 +136,7 @@ final class DioRemoteBytesGetter implements RemoteBytesGetter {
       // 不把请求地址、位置头或带参数的异常回传给界面。
       throw Failure.of(ErrorCodes.packDownloadFailed);
     } finally {
+      timer?.cancel();
       pending?.cancel();
     }
   }

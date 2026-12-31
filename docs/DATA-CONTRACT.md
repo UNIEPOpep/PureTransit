@@ -1,6 +1,6 @@
 # 数据契约
 
-> 版本 1.1 · 最后更新 2026-12-26
+> 版本 1.2 · 最后更新 2026-12-31
 > 本文保留客户端使用的数据语义和原章节编号，不公开第三方请求协议、原始响应或离线数据管道的实现。与实测冲突时，先带脱敏证据改本文件，再改代码（AGENTS.md R8）。
 
 本文件每条事实标注来源等级：
@@ -19,6 +19,25 @@
 实时车辆和到站信息来自第三方只读服务，线路、站序与历史统计来自签名静态包。使用边界见[数据来源与归属](../ATTRIBUTION.md)。
 
 部分数据应提供方要求不予公开，故本文件有残缺。
+
+### 出行公告 [源码]
+
+独立静态对象 `announcements/latest.json`，最多 1 MiB。外层为 JSON，`payload` 是原始 UTF-8 JSON 字节的标准 Base64，`signature` 是对**原始字节**的 Ed25519 签名的标准 Base64。先以独立公钥核签，再解析；不可把对象重排、转码或把 Base64 文本当成被签名原文。
+
+内层 `schema: 1`、正整数 `sequence`、`publishedAt`、`notices`（最多 200 条、ID 唯一）。这是完整快照，空数组表示已确认没有公告。序号随每次确认发布递增，不接收更低序号或同序号不同签名；补传原始字节。公钥、序号和缓存只说明客户端已核对的版本，不代表它一定是公网最新版本。
+
+| 字段 | 语义 |
+| --- | --- |
+| `id`、`revision` | 稳定标识与正整数修订号；更正、延期、撤回保留标识并递增修订。 |
+| `title`、`body`、`category`、`priority` | 纯文本标题和事实摘要。分类 `detour/suspension/route/stop/hours/holiday/new/recovery/other`；优先级 `normal/high/urgent`。 |
+| `citywide`、`routes`、`stops` | 全市为真时两个数组均为空，否则至少选一项。线路 `{id,name,direction}`，方向取 `upper/down/both`；站台 `{id,name}`。先匹配 ID，用名称复核是否被复用；同名不是替代标识。 |
+| `startsAt`、`endsAt` | 包含开始、不包含结束；未知结束为 `null`。到期是历史，不表示恢复。 |
+| `source`、`sourceUrl`、`sourcePublishedAt`、`updatedAt` | 必填发布单位、原文发布时间和整理时间；原文链接选填，未提供时写 `null`，读取时也接受缺省或空白。有链接时仍须为不含登录信息的公开 HTTPS 地址。全部时间采用带时区的 ISO 8601，展示按北京时间。 |
+| `withdrawn`、`relatedId` | 撤回立即退出提醒。恢复公告是新 ID，关联快照内的原 ID，普通公告为 `null`。 |
+
+`upper/down` 只用于匹配。选线与公告详情按该方向站序显示起点和终点，首尾同名时补途经站，缺资料时显示「方向未知」。修订后的客户端兼容既有带链接的快照；早期要求链接的开发构建会拒收包含无链接公告的整期快照，使用无链接公告前须先更新客户端。
+
+这里只定义维护者分发格式，不修改实时服务、离线包或 ETA 字段。见[维护说明](../tools/announcements/README.md)与[签名互通测试](../app/test/data/announcement_feed_test.dart)。
 
 ## 2. 实时数据
 

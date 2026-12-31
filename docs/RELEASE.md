@@ -20,18 +20,31 @@
 
 ## 应用版本与更新清单
 
-应用发布与下节离线数据包是两套流程。0.1.2 的公开版本名是 `0.1.2`，Android 整数版本码为 `3`，发布标签是 `v0.1.2`。后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+应用、出行公告和离线数据包分别发布。[首页](../README.md)的 Release 徽章根据 [GitHub Latest Release](https://github.com/UNIEPOpep/PureTransit/releases/latest) 自动更新，可能有短暂缓存。徽章不读取开发分支版本，也不检查是否存在 APK。只发布源码和说明时，请在发行页明确标注不提供安装包，不要更新主站的 APK 清单。以下步骤用于附带 APK 的正式发行。
 
-1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。将待发布附件命名为 `puretransit-release-v0.1.2.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
+本版使用 `0.2.0`、Android 版本码 `4` 和标签 `v0.2.0`。[本版发行说明](RELEASE-0.2.0.md)列出了最终签名包的大小、文件摘要和证书指纹。发布前请逐项比对：同版本重打的文件名和大小可能完全相同，不能代替 SHA-256 核对。若更换附件，须重新验签、核对摘要并同步更新发行说明和下载清单。
+
+在 GitHub 创建正式发行时，确认标签所指提交包含本版变更。上传验收过的 APK，勿勾选预发布，选择 **Set as the latest release**。发布后核对 [Latest 入口](https://github.com/UNIEPOpep/PureTransit/releases/latest) 指向本版，并检查附件名称和摘要；徽章缓存刷新后会跟随该入口。
+
+后续同时递增三段版本名与平台版本码，同步 `app/pubspec.yaml`、`app/lib/core/app_info.dart` 和 `app/android/app/build.gradle.kts`，不要给新版本名加构建后缀。首版 `v0.1.0+1` 的历史标签和附件不改。
+
+1. 按下文验证**正式签名的 ARM64 APK**、版本名、版本码、包名、签名证书、覆盖升级和对齐。正式附件须小于 30,000,000 字节，命名为 `puretransit-release-v0.2.0.apk`，放在仓库外的空分发目录。仅对核验过的最终文件生成清单。例如在仓库根执行：
 
    ```bash
-   python tools/prepare_app_update.py ../dist/puretransit-release-v0.1.2.apk --version 0.1.2 --notes "改用系统安装会话，支持离线数据包自动更新" --output ../dist/latest.json
+   python tools/prepare_app_update.py ../dist/puretransit-release-v0.2.0.apk --version 0.2.0 --notes "新增出行公告，查车时查看相关运营调整" --output ../dist/latest.json
    ```
 
    工具只写新文件，不签名、不上传、不替代 APK 验签。输出 UTF-8 对象：`version` 为三段数字字符串，`size` 为 APK 实际字节数，`sha256` 为 64 位十六进制，`notes` 为可选纯文本（最多 600 字符）。不要上传示例摘要或给清单添加可执行下载地址。
-2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.1.2.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
+2. 在项目 HTTPS 分发站的 `/app/` 下提供该文件，路径为 `/app/puretransit-release-v0.2.0.apk`；GitHub 同名正式标签挂载逐字节相同的附件。确认 GitHub 正式发行有对应 APK、正确的 `size` 和 `digest`，不要选草稿、预发布或数据包附件。
 3. 确认两个来源都能下载且摘要相同，**最后**更新主站 `/app/latest.json`，设 JSON 类型和短缓存或重新验证。主站直接返回 200，不依赖网页或跳转；应用清单上限 1 MiB，APK 上限 256 MiB。清单勿覆盖离线包索引。未上线前不得声称双源已实测。
 4. 从同证书旧版本验证前台检查、取消、同版切源、授权拒绝与恢复、系统安装确认和收藏保留。首版不含该入口，需先手动覆盖；从 0.1.1 起才可验证应用内升级至更高版本。**从 0.1.1 升级到 0.1.2 走的是旧安装逻辑**；验证新 `PackageInstaller` 会话须从含新实现的版本发起，使用同证书、更高版本码的测试目标，分别测试取消、权限返回及重启后版本。不得以卸载、清数据或调试签名覆盖正式版来代替升级验收。
+
+## 出行公告分发检查
+
+- 核对来源、分发权和[编辑器说明](../tools/announcements/README.md)。客户端仅配置 `ANNOUNCEMENT_PUBLIC_KEY` 公钥，未配置的构建不联网。不得将签名私钥或两个存储桶的凭据放进构建参数、客户端或公开附件。
+- 核对 R2 主域名及 `PACK_MANIFEST_URL` 同源 OSS 备站的 `/announcements/latest.json`，确保两端都有可验签、序号相同、逐字节一致的快照。无公告时使用已签名的空数组。不要覆盖应用清单或离线索引。
+- 在 `tools/announcements/` 执行 `npm ci --ignore-scripts` 和 `npm test`。日常运行 `npm start`，确认终端报告已启动后打开 `http://127.0.0.1:41735/`。密钥和上传配置只从仓库外的专用目录读取，见[一次性配置](../tools/announcements/README.md#发布前准备)。
+- 模拟测试不能代替生产验收。核对两端回读和公网缓存，验证冷启动、首页下拉、公告中心刷新、断网、主源失败、已读后更正和撤回。用一条没有原文链接的样例检查预览和详情，确保不显示无效复制入口。只有备站更新时必须补传主站。确认无通知权限或后台接收。
 
 ## 1.1 离线数据包托管与版本清单格式（阶段二）
 
@@ -55,6 +68,7 @@
    - `TIANDITU_KEY`：发布专用天地图浏览器端 key（**可提取凭据**，不是秘密，见 `docs/MAP.md` §5.3）；
    - `TRAFFIC_TILE_TEMPLATE` / `TRAFFIC_TILE_CREDIT`：可选路况图层，未获准授权则留空；
    - `PACK_MANIFEST_URL`：可选远端离线包版本清单索引地址（HTTPS，JSON 形如 `{"version":"2026.12.26","manifestUrl":"https://自定义域名/v1/manifest.json"}`），留空时设置页「检查更新」禁用、状态显示「未配置更新源」；托管域名与对象存储选择见上文 §1.1 与下文「隐私与合规要点」；
+   - `ANNOUNCEMENT_PUBLIC_KEY`：公告专用的 32 字节原始 Ed25519 公钥，以标准 Base64 编码。留空不请求公告；备用站仅复用 `PACK_MANIFEST_URL` 的有效 HTTPS 主机和端口。不得复用离线包公钥或填写私钥。
    - 上游端点不是 `--dart-define-from-file` 读取的键，不要手改端点配置生成物。
 3. **Android 发布签名**（超详细双路径教程见 [docs/RELEASE_SIGNING.md](RELEASE_SIGNING.md)）：
    - 默认读取 `app/android/key.properties`；发布机也可仅在本次构建进程中以 `PURETRANSIT_SIGNING_PROPERTIES` 指定已受控的外部配置文件绝对路径。显式路径无效会停止构建，未指定且默认配置不存在时产物未签名，不能直接安装。不要将真实路径或签名字段放进 Dart 构建参数。
