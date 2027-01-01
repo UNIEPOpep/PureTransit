@@ -147,7 +147,9 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: AnnouncementCenter(controller: controller)));
     await tester.tap(find.text('示例线临时绕行'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('同名站 → 乙站'), findsOneWidget);
+    // 线路和站台现在各自成行，分别核对方向和实际站序。
+    expect(find.text('同名站 → 乙站'), findsOneWidget);
+    expect(find.text('示例线 · 同名站 → 乙站 · 第 1 站'), findsOneWidget);
     expect(find.textContaining('上行'), findsNothing);
     expect(find.textContaining('同名站（A）'), findsNothing);
     expect(find.textContaining('示例公交'), findsWidgets);
@@ -155,7 +157,8 @@ void main() {
     expect(find.text('null'), findsNothing);
     controller.setCatalog([]);
     await tester.pump();
-    expect(find.textContaining('方向未知'), findsOneWidget);
+    expect(find.text('方向未知'), findsNWidgets(2));
+    expect(find.textContaining('同名站 → 乙站'), findsNothing);
     controller.pause();
   });
 
