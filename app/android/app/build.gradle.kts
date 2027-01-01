@@ -38,7 +38,7 @@ android {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // 公开版本名只含三段数字；Android 覆盖安装所需的整数码独立递增。
-        versionCode = 5
+        versionCode = 6
         versionName = flutter.versionName
         // 单独指定 ARM64 时，第三方 AAR 也只保留该架构；不使用会改写版本码的分包方式。
         if (project.findProperty("target-platform") == "android-arm64" &&
